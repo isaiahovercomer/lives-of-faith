@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>一生 · 聖經人物與召會歷史人物</title>
+<meta name="description" content="摩西、大衛、彼得、保羅、奧古斯丁、倪柝聲——六個人的一生，按聖經與史料展開，可播放、可暫停、可對照。">
+<style>
+:root{--bg:#fbf3e2;--bg2:#f6e9cd;--card:#fffaf0;--ink:#3a2c1d;--muted:#7d6c56;--accent:#a5763a;--accent2:#8a5a2b;--line:#e7d6b6;--soft:#f3e7cd;--green:#5f7d5a;--red:#a4553f}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"PingFang TC","Microsoft JhengHei","Noto Sans TC",sans-serif;line-height:1.75;font-size:16px}
+h1,h2,h3,.serif{font-family:"Songti TC","Noto Serif TC","PMingLiU",Georgia,serif}
+a{color:var(--accent2)}
+.wrap{max-width:720px;margin:0 auto;padding:0 18px 90px}
+header.top{position:sticky;top:0;z-index:20;background:rgba(251,243,226,.96);border-bottom:1px solid var(--line);backdrop-filter:blur(4px)}
+header.top .in{max-width:720px;margin:0 auto;padding:10px 18px;display:flex;align-items:baseline;gap:10px}
+header.top b{font-family:"Songti TC","Noto Serif TC",serif;font-size:20px;letter-spacing:2px}
+header.top b a{color:var(--ink);text-decoration:none}
+header.top span{color:var(--muted);font-size:12px}
+header.top nav{margin-left:auto;font-size:13px}
+header.top nav a{margin-left:12px;text-decoration:none;color:var(--muted)}
+.hero{padding:38px 0 8px;text-align:center}
+.hero .kicker{letter-spacing:4px;color:var(--accent);font-size:13px}
+.hero h1{font-size:38px;line-height:1.3;margin:10px 0 6px;letter-spacing:4px}
+.hero p{color:var(--muted);margin:6px 0}
+.hero .verse{margin:18px auto 0;max-width:560px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;font-family:"Songti TC","Noto Serif TC",serif;font-size:17px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:16px 0}
+.card h2{margin:0 0 6px;font-size:21px}
+.card h3{margin:0 0 4px;font-size:18px}
+.muted{color:var(--muted);font-size:14px}
+.small{font-size:13px;color:var(--muted)}
+.tag{display:inline-block;font-size:12px;border:1px solid var(--line);border-radius:999px;padding:2px 10px;margin:2px 4px 2px 0;color:var(--muted);background:#fffdf7}
+.tag.era{color:#fff;background:var(--accent);border-color:var(--accent)}
+.tag.kind-經文{background:#eef2e6;color:var(--green);border-color:#d3dec9}
+.tag.kind-史料{background:#e9eff5;color:#4a6b8a;border-color:#cfdde8}
+.tag.kind-推測{background:#fdf3d7;color:#8a6d1f;border-color:#ecd9a0}
+.tag.kind-傳統說法{background:#f6e3e3;color:var(--red);border-color:#e8c9c2}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.hero h1{font-size:32px}}
+.person{cursor:pointer;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.person:hover{border-color:var(--accent)}
+.person .name{font-family:"Songti TC","Noto Serif TC",serif;font-size:23px}
+.person .en{color:var(--muted);font-size:12px;letter-spacing:1px}
+.person .life{font-size:14px;margin:6px 0}
+.person .tagline{font-size:14px;color:var(--muted)}
+.btn{display:inline-block;border:1px solid var(--accent);background:var(--accent);color:#fff;border-radius:999px;padding:9px 20px;font-size:15px;cursor:pointer;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--accent2);border-color:var(--accent)}
+.btn.small{padding:6px 14px;font-size:13px}
+.btn:disabled{opacity:.45;cursor:default}
+input[type=text],textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:15px;font-family:inherit;background:#fffdf7;color:var(--ink)}
+.player{position:sticky;top:52px;z-index:15;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:14px 0}
+.player .age{font-family:"Songti TC","Noto Serif TC",serif;font-size:30px;line-height:1.2}
+.player .age small{font-size:14px;color:var(--muted)}
+.player input[type=range]{width:100%;accent-color:var(--accent)}
+.player .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.stage{border-left:3px solid var(--accent);padding:2px 0 2px 14px;margin:22px 0 8px}
+.stage h3{margin:0;font-size:20px}
+.stage .range{color:var(--muted);font-size:13px}
+.ev{padding:12px 14px;border:1px solid var(--line);border-radius:12px;margin:10px 0;background:#fffdf7}
+.ev.now{border-color:var(--accent);background:#fdf6e3;box-shadow:0 0 0 1px var(--accent)}
+.ev.done{opacity:.92}
+.ev .age-badge{font-family:"Songti TC","Noto Serif TC",serif;font-weight:700;color:var(--accent2)}
+.ev h4{margin:2px 0 4px;font-size:16px}
+.ev p{margin:4px 0;font-size:15px}
+.ev .meta{font-size:13px;color:var(--muted)}
+.pause-card{cursor:pointer}
+.pause-card .q{font-family:"Songti TC","Noto Serif TC",serif;font-size:17px}
+.modal-bg{position:fixed;inset:0;background:rgba(58,44,29,.55);z-index:50;display:flex;align-items:flex-end;justify-content:center}
+.modal{background:var(--bg);border-radius:18px 18px 0 0;max-width:720px;width:100%;padding:22px 20px 34px;max-height:86vh;overflow:auto}
+.modal h3{margin-top:0}
+.dec{border:1px solid var(--line);border-radius:12px;padding:14px;margin:10px 0;background:#fffdf7}
+.dec b{color:var(--accent2)}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:560px){.compare{grid-template-columns:1fr}}
+.compare .col h3{text-align:center}
+select{border:1px solid var(--line);border-radius:10px;padding:9px 10px;font-size:15px;background:#fffdf7;color:var(--ink);max-width:100%}
+.note{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px;color:var(--muted)}
+footer{border-top:1px solid var(--line);margin-top:36px;padding-top:18px;color:var(--muted);font-size:13px}
+.pill{display:inline-block;background:var(--soft);border-radius:999px;padding:3px 10px;font-size:12px;color:var(--muted);margin-right:6px}
+.saved{font-size:14px;border-left:3px solid var(--accent);padding:6px 10px;margin:8px 0;background:#fffdf7}
+</style>
+</head>
+<body>
+<header class="top"><div class="in"><b><a href="#/">一生</a></b><span>聖經人物 · 召會歷史人物</span><nav><a href="#/">人物</a><a href="#/compare">對照</a><a href="#/sources">資料來源</a></nav></div></header>
+<div class="wrap" id="app"></div>
+<script>
+"use strict";
+/* 資料標籤：經文 / 史料 / 推測 / 傳統說法 —— 不確定的不寫成定論 */
+var PEOPLE=[
+{id:"moses",name:"摩西",en:"Moses",era:"舊約",years:"約主前 15 世紀或 13 世紀（兩說並存）",lifespan:120,birth:"生於埃及，利未人的兒子",tagline:"從法老宮廷到曠野，從曠野到西乃山——一生三個四十年。",verse:"摩西為人極其謙和，勝過世上的眾人。",verseRef:"民數記 12:3",intro:"摩西生在法老下令殺害希伯來男嬰的年代，卻在法老的宮廷長大。他的絕對年代有兩說：按王上 6:1 推算約主前 1446 年（早說），按出埃及記 1:11 蘭塞城推算約主前 13 世紀（晚說）。本頁年齡按聖經明記的三個四十年展開，絕對年份只寫約數。",stages:[
+{title:"出生與家世",range:"0–40 歲 · 埃及王子",events:[
+{age:0,year:"出生",title:"生在殺嬰令之下",text:"法老吩咐將希伯來男嬰丟在河裡。摩西生在利未人家中，母親把他藏了三個月。",place:"埃及",ref:"出埃及記 1:15–2:2",kind:"經文"},
+{age:0.25,year:"三個月大",title:"法老女兒的兒子",text:"母親把他放在蒲草箱裡，放在河邊蘆荻中。法老的女兒收養了他，給他起名叫摩西，意思是「從水中拉出來」。他的母親受雇作他的乳母。",place:"尼羅河邊",ref:"出埃及記 2:3–10",kind:"經文"},
+{age:20,year:"青年",title:"學了埃及人一切的學問",text:"摩西在法老宮廷長大，說話行事都有能力。這段宮廷生活的細節聖經沒有多記。",place:"法老宮廷",ref:"使徒行傳 7:22",kind:"經文"},
+{age:40,year:"40 歲",title:"殺了埃及人，逃往米甸",text:"他看見埃及人欺壓希伯來弟兄，就打死那埃及人。第二天被人揭發，法老要殺他，他逃往米甸，在井旁坐下。",place:"埃及 → 米甸",ref:"出埃及記 2:11–15；使徒行傳 7:23–29",kind:"經文"}]},
+{title:"成長與呼召",range:"40–80 歲 · 曠野牧羊",events:[
+{age:40,year:"40–80 歲",title:"在米甸牧羊四十年",text:"他在米甸祭司葉忒羅家裡住下，娶了西坡拉為妻，生了革舜。從王子變成牧羊人。",place:"米甸",ref:"出埃及記 2:16–22；3:1",kind:"經文"},
+{age:80,year:"80 歲",title:"荊棘裡的火燄",text:"他在何烈山看見荊棘被火燒著，卻沒有燒毀。神在荊棘中呼召他：「我是自有永有的。」摩西推辭了五次，最後接受了。",place:"何烈山（西乃山）",ref:"出埃及記 3:1–4:17；使徒行傳 7:30",kind:"經文"}]},
+{title:"關鍵轉折",range:"80–120 歲 · 帶領出埃及",events:[
+{age:80,year:"80 歲",title:"回到埃及，十災",text:"摩西和亞倫去見法老，法老心裡剛硬。十災之後，法老終於放以色列人走。",place:"埃及",ref:"出埃及記 5–12 章",kind:"經文"},
+{age:80,year:"80 歲",title:"逾越節與過紅海",text:"正月十四日逾越節的晚上，以色列人出埃及。紅海分開，他們走乾地過去，埃及軍兵被水淹沒。",place:"蘭塞 → 紅海",ref:"出埃及記 12–14 章",kind:"經文"},
+{age:81,year:"約 81 歲",title:"西乃山領受十誡",text:"出埃及第三個月，他們到了西乃山。摩西上山四十晝夜，領受兩塊法版。山下百姓卻鑄了金牛犢，摩西為百姓代求。",place:"西乃山",ref:"出埃及記 19–20、31–34 章",kind:"經文"},
+{age:81,year:"81–120 歲",title:"曠野漂流四十年",text:"因探子的不信，那一代以色列人要在曠野漂流四十年。會幕立起來，律法、祭司與節期都在這段日子確立。",place:"西乃曠野 → 加低斯",ref:"民數記 13–14 章；申命記",kind:"經文"}]},
+{title:"晚年與離世",range:"約 118–120 歲 · 尼波山",events:[
+{age:118,year:"晚年（約數）",title:"擊打磐石",text:"在米利巴，百姓爭鬧缺水。摩西沒有照神所吩咐的向磐石說話，而是擊打磐石兩次，因此不得帶領百姓進迦南。",place:"加低斯的米利巴",ref:"民數記 20:1–13",kind:"經文"},
+{age:120,year:"120 歲",title:"尼波山上望迦南",text:"摩西上了尼波山，神讓他遠遠觀看應許之地。他死在摩押地，眼睛沒有昏花，精神沒有衰敗。百姓為他哀哭三十天。",place:"尼波山（毗斯迦山頂）",ref:"申命記 34:1–8",kind:"經文"}]}],
+pauses:[
+{age:0,q:"摩西一出生就遇上殺嬰令。你出生那年，世界是什麼樣子？你的家為你做了什麼選擇？",note:"出生無法選擇，家卻為他冒險。"},
+{age:40,q:"40 歲的摩西以為憑自己的手可以救同胞，結果逃亡了。你有沒有過「好心辦壞事」的一次？那之後你去了哪裡？",note:"王子 → 逃犯，一夜之間。"},
+{age:80,q:"80 歲，牧羊四十年，神才在荊棘中呼召他。如果呼召在你以為「已經太遲」的時候來，你還認得出來嗎？",note:"神的時間不是人的時間。"},
+{age:81,q:"百姓拜金牛犢的時候，摩西選擇站在破口代求。你曾經為別人站在破口裡嗎？那是什麼感覺？",note:"領袖不是發號施令，是代求。"},
+{age:120,q:"摩西一生帶領百姓，卻自己不得進迦南。你怎麼看「一生努力，卻看不見結果」這件事？",note:"他望見了，卻沒有進去。"}],
+decisions:[
+{age:40,title:"選擇與同胞同受苦",choice:"摩西寧可和神的百姓同受苦害，也不願暫時享受罪中之樂；他看為基督受的凌辱，比埃及的財物更寶貴。",alt:"另一條路：留在宮廷，作法老女兒的兒子，一生榮華。",outcome:"他失去了王子的身分，卻走上了神呼召他的路。",ref:"希伯來書 11:24–26"},
+{age:80,title:"蒙召時推辭了五次",choice:"「我是誰，竟能去見法老？」「我素來不是能言的人。」神一一回答，最後他說：「主啊，願你打發你所要打發的人去。」",alt:"另一條路：繼續在米甸安穩牧羊，不回埃及。",outcome:"神給他亞倫作口，他回去了。呼召不是因為他夠格，而是因為神與他同在。",ref:"出埃及記 3:11–4:17"},
+{age:81,title:"為拜金牛犢的百姓代求",choice:"神說要滅絕百姓，摩西求神記念亞伯拉罕、以撒、雅各，神就後悔了，不把所說的災禍降與百姓。",alt:"另一條路：接受神的提議——滅絕他們，從摩西另立大國。",outcome:"百姓存活下來。代求改變了歷史的走向。",ref:"出埃及記 32:11–14"}],
+sources:["聖經：出埃及記、利未記、民數記、申命記、使徒行傳 7 章、希伯來書 11 章","年代兩說：早說按王上 6:1 推算約主前 1446 年；晚說按出 1:11 蘭塞城推算約主前 13 世紀，多數學者傾向晚說","年齡：三個四十年見使徒行傳 7:23、30；出埃及記 7:7 記摩西見法老時 80 歲；申命記 34:7 記死時 120 歲"]},
+{id:"david",name:"大衛",en:"David",era:"舊約",years:"約主前 1040–970 年（推算）",lifespan:70,birth:"生於伯利恆，耶西最小的兒子",tagline:"牧童、詩人、逃亡者、君王——一顆合神心意的心，也會跌倒。",verse:"耶和華不像人看人，人是看外貌，耶和華是看內心。",verseRef:"撒母耳記上 16:7",intro:"大衛的出生年聖經沒有明記，約主前 1040 年是推算：由所羅門約主前 970 年去世，倒推大衛在位 40 年、登基時 30 歲而得。受膏與打歌利亞時的年齡也未明記，約 15–19 歲是推測。本頁只把聖經明記的數字寫成定數，其餘標為推測。",stages:[
+{title:"出生與家世",range:"0–約 17 歲 · 伯利恆牧童",events:[
+{age:0,year:"約主前 1040 年（推算）",title:"耶西最小的兒子",text:"大衛生在伯利恆，是耶西的第八個兒子。哥哥們都長大了，只有他還在野地牧羊。",place:"伯利恆",ref:"撒母耳記上 16:10–11；17:12",kind:"經文"},
+{age:15,year:"約 15–19 歲（推測）",title:"在野地受膏",text:"撒母耳奉差去伯利恆膏立新王。耶西的七個兒子都經過，神都說不是。最後找來在野地牧羊的大衛，膏油倒在他頭上，耶和華的靈就大大感動他。",place:"伯利恆",ref:"撒母耳記上 16:1–13",kind:"經文"}]},
+{title:"成長與呼召",range:"約 17–30 歲 · 少年勇士與逃亡者",events:[
+{age:17,year:"約 17–19 歲（推測）",title:"面對歌利亞",text:"非利士人歌利亞罵陣四十天，無人敢應戰。大衛只帶著甩石的機弦與五塊光滑石子就去了。他說：「你來攻擊我是靠著刀槍，我來攻擊你是靠著萬軍之耶和華的名。」",place:"以拉谷",ref:"撒母耳記上 17 章",kind:"經文"},
+{age:20,year:"約 20 歲起",title:"掃羅宮廷與約拿單之約",text:"大衛為掃羅彈琴驅散惡魔，與掃羅的兒子約拿單立約，結為生死之交。掃羅卻因嫉妒開始追殺他。",place:"基比亞王宮",ref:"撒母耳記上 18–20 章",kind:"經文"},
+{age:23,year:"約 23–30 歲",title:"逃亡七年",text:"大衛逃往亞杜蘭洞、基伊拉、隱基底的曠野，帶著一群受窘迫、欠債、心裡苦惱的人。兩次有機會殺掃羅，他都沒有下手，說：「我不敢伸手害耶和華的受膏者。」",place:"猶大曠野",ref:"撒母耳記上 22–26 章",kind:"經文"}]},
+{title:"關鍵轉折",range:"30–約 50 歲 · 作王",events:[
+{age:30,year:"30 歲",title:"在希伯崙作猶大王",text:"掃羅死後，大衛在希伯崙受膏作猶大王。這時他還不是全以色列的王。",place:"希伯崙",ref:"撒母耳記下 2:1–4；5:4",kind:"經文"},
+{age:37,year:"約 37 歲半",title:"作全以色列的王",text:"以色列眾支派來到希伯崙，膏大衛作全以色列的王。他在希伯崙作王七年半，在耶路撒冷作王三十三年。",place:"希伯崙 → 耶路撒冷",ref:"撒母耳記下 5:1–5",kind:"經文"},
+{age:38,year:"作王初期",title:"攻取耶路撒冷，迎回約櫃",text:"大衛攻取耶布斯人的保障錫安，定都耶路撒冷。他迎約櫃進城，在神面前極力跳舞。第一次用牛車運約櫃出了事，後來照律法由利未人抬著。",place:"耶路撒冷",ref:"撒母耳記下 5:6–10；6 章；歷代志上 15 章",kind:"經文"}]},
+{title:"晚年與離世",range:"約 50–70 歲 · 跌倒與回轉",events:[
+{age:50,year:"約 50 歲（約數）",title:"拔示巴與烏利亞",text:"大衛在王宮平頂上看見拔示巴沐浴，召她來，後來設計讓她的丈夫烏利亞戰死沙場。先知拿單來責備他：「你就是那人。」",place:"耶路撒冷王宮",ref:"撒母耳記下 11–12 章",kind:"經文"},
+{age:51,year:"認罪之後",title:"詩篇第五十一篇",text:"大衛認罪：「神啊，求你為我造清潔的心，使我裡面重新有正直的靈。」孩子死了，神卻應許他與拔示巴所生的所羅門將接續王位。",place:"耶路撒冷",ref:"撒母耳記下 12:13–25；詩篇 51 篇",kind:"經文"},
+{age:60,year:"晚年",title:"押沙龍叛變",text:"兒子押沙龍起兵叛變，大衛逃出耶路撒冷。押沙龍戰死，大衛哀哭：「我兒押沙龍啊，我恨不得替你死。」",place:"耶路撒冷 → 約旦河東",ref:"撒母耳記下 15–18 章",kind:"經文"},
+{age:70,year:"約 70 歲",title:"遺命與離世",text:"大衛年紀老邁，立所羅門為王，囑咐他遵守耶和華的道，然後與列祖同睡，葬在大衛城。他在位共四十年。",place:"耶路撒冷",ref:"列王紀上 1–2 章；撒母耳記下 5:5",kind:"經文"}]}],
+pauses:[
+{age:15,q:"受膏那天，大衛還在野地牧羊，連父親都差點忘了他。你有沒有過「被遺忘在野地」的時候？那時你在做什麼？",note:"最小的兒子，最先被膏。"},
+{age:17,q:"面對歌利亞，大衛沒有穿掃羅的盔甲，用的是自己牧羊時練熟的機弦。你手邊有什麼「不起眼卻練熟了」的東西？",note:"他用自己的方式上場。"},
+{age:23,q:"逃亡時兩次可以殺掃羅，大衛都住了手。報復的機會擺在眼前時，你會怎麼選？",note:"「我不敢伸手害耶和華的受膏者。」"},
+{age:50,q:"拿單說「你就是那人」的那一刻，大衛認了罪。你上一次認真認錯，是什麼時候？",note:"詩篇 51 篇就是那次認罪寫的。"},
+{age:70,q:"大衛一生有戰功、有詩篇，也有無法收回的錯。臨終時，他囑咐所羅門「遵守耶和華的道」。如果只留一句話，你會留什麼？",note:"約 70 歲，在位四十年。"}],
+decisions:[
+{age:23,title:"兩次不殺掃羅",choice:"在隱基底的洞裡、在西弗曠野的營中，大衛都有機會殺掃羅。他只割下掃羅外袍的一角，說：「我不敢伸手害耶和華的受膏者。」",alt:"另一條路：殺了追殺自己的人，立刻登基，結束逃亡。",outcome:"他多逃了幾年，卻保住了自己的手乾淨，也保住了日後作王的正當性。",ref:"撒母耳記上 24、26 章"},
+{age:38,title:"約櫃怎麼運",choice:"第一次用新牛車運約櫃，烏撒伸手扶約櫃被擊殺。大衛懼怕，後來照律法由利未人用槓抬著，歡歡喜喜迎進耶路撒冷。",alt:"另一條路：照自己的方便繼續用牛車。",outcome:"他學會了：敬拜神要照神的方法，不是照自己的方法。",ref:"撒母耳記下 6 章；歷代志上 15 章"},
+{age:50,title:"犯罪之後認罪",choice:"拿單責備之後，大衛沒有狡辯、沒有殺先知滅口，他說：「我得罪耶和華了。」寫下詩篇 51 篇。",alt:"另一條路：王有權力掩蓋一切。",outcome:"孩子還是死了，罪的後果沒有取消；但神稱他為「合我心意的人」，所羅門仍從他而出。",ref:"撒母耳記下 12:13；詩篇 51 篇"}],
+sources:["聖經：撒母耳記上、下，列王紀上 1–2 章，歷代志上，詩篇","年代推算：出生年約主前 1040 年由所羅門約主前 970 年去世倒推，非聖經明記","數字：30 歲登基、在位 40 年見撒母耳記下 5:4–5；希伯崙七年六個月＋耶路撒冷三十三年見撒母耳記下 5:5，故「40 年」為約數，死時約 70 歲"]},
+{id:"peter",name:"彼得",en:"Peter",era:"新約",years:"約主前 1 年–主後 64–68 年（殉道年份為傳統說法）",lifespan:66,birth:"生於伯賽大，加利利的漁夫",tagline:"衝動的漁夫，變成磐石——跌倒過，才懂得堅固弟兄。",verse:"你是彼得，我要把我的召會建造在這磐石上。",verseRef:"馬太福音 16:18",intro:"彼得原名西門，是加利利的漁夫。他的生年聖經沒有明記，約主前 1 年是推算；殉道年份約主後 64–68 年是傳統說法，倒釘十字架更是傳統說法（源於二世紀《彼得行傳》），聖經只暗示他將殉道，未記方式與細節。",stages:[
+{title:"出生與家世",range:"0–約 30 歲 · 加利利漁夫",events:[
+{age:0,year:"約主前 1 年（推算）",title:"伯賽大的漁夫",text:"西門生在加利利海邊的伯賽大，父親約拿也是漁夫。他有妻子，岳母曾患熱病得醫治。",place:"伯賽大、迦百農",ref:"約翰福音 1:44；馬可福音 1:29–31",kind:"經文"},
+{age:30,year:"約 30 歲",title:"撇下漁網跟從耶穌",text:"耶穌在加利利海邊看見西門和安得烈撒網，就說：「來跟從我，我要叫你們得人如得魚。」他們立刻撇下網，跟從了他。",place:"加利利海",ref:"馬太福音 4:18–20",kind:"經文"}]},
+{title:"成長與呼召",range:"約 30–33 歲 · 跟隨主的三年",events:[
+{age:31,year:"跟隨期間",title:"認信：你是基督",text:"在該撒利亞腓立比，耶穌問：「你們說我是誰？」彼得回答：「你是基督，是永生神的兒子。」耶穌說：「你是彼得，我要把我的召會建造在這磐石上。」",place:"該撒利亞腓立比",ref:"馬太福音 16:13–19",kind:"經文"},
+{age:32,year:"跟隨期間",title:"變像山上與「撒但，退去吧」",text:"同一個彼得，六天前認信，後來卻攔阻主上十字架，主說：「撒但，退去吧。」他又在變像山上看見主的榮耀，提議搭三座棚。",place:"變像山",ref:"馬太福音 16:21–23；17:1–8",kind:"經文"},
+{age:33,year:"約 33 歲",title:"三次不認主",text:"最後的晚餐上，彼得說：「我就是必須和你同死，也總不能不認你。」那夜雞叫以先，他三次不認主。主轉過身來看他，他出去痛哭。",place:"耶路撒冷大祭司院子",ref:"馬太福音 26:31–35、69–75",kind:"經文"}]},
+{title:"關鍵轉折",range:"約 33–40 歲 · 跌倒與恢復",events:[
+{age:33,year:"復活後",title:"加利利海邊：你愛我嗎？",text:"復活的主在提比哩亞海邊向門徒顯現。主三次問彼得：「你愛我嗎？」三次託付他：「你餵養我的羊。」不認主三次，恢復也三次。",place:"提比哩亞海邊",ref:"約翰福音 21:15–19",kind:"經文"},
+{age:33,year:"五旬節",title:"站起來講道，三千人受浸",text:"五旬節聖靈降臨，曾經不認主的彼得站起來講道。那天約有三千人受浸，召會誕生了。",place:"耶路撒冷",ref:"使徒行傳 2:14–41",kind:"經文"},
+{age:40,year:"約主後 40 年（約數）",title:"哥尼流家：跨越界線",text:"彼得在約帕看見異象，神說：「神所潔淨的，你不可當作俗物。」他進了外邦百夫長哥尼流的家，聖靈降在外邦人身上。福音的門向外邦人打開了。",place:"約帕 → 該撒利亞",ref:"使徒行傳 10 章",kind:"經文"}]},
+{title:"晚年與離世",range:"約 40–66 歲 · 牧養與殉道",events:[
+{age:44,year:"約主後 44 年",title:"希律囚禁，天使救出",text:"希律王殺了雅各，又把彼得下在監裡。召會切切為他禱告，夜裡天使領他走出監獄，鐵門自己開了。",place:"耶路撒冷監獄",ref:"使徒行傳 12:1–17",kind:"經文"},
+{age:49,year:"約主後 49 年",title:"耶路撒冷會議",text:"猶太與外邦信徒為割禮爭論。彼得站起來說，神藉著他叫外邦人聽見福音而信，神也賜聖靈給他們。會議定下：外邦人不必受割禮。",place:"耶路撒冷",ref:"使徒行傳 15:6–11",kind:"經文"},
+{age:60,year:"晚年",title:"寫信給分散的聖徒",text:"彼得寫前後書給分散在小亞細亞的聖徒，勉勵他們在苦難中仍要聖潔、彼此相愛、作群羊的榜樣。",place:"羅馬（傳統）",ref:"彼得前書 1:1；彼得後書",kind:"經文"},
+{age:66,year:"約主後 64–68 年（傳統說法）",title:"在羅馬殉道",text:"按傳統說法，彼得在尼祿逼迫時於羅馬殉道。倒釘十字架的說法源於二世紀《彼得行傳》，聖經沒有記載方式與細節，只在約翰福音 21:18–19 暗示他將被人帶到不願意去的地方。",place:"羅馬",ref:"約翰福音 21:18–19；傳統說法",kind:"傳統說法"}]}],
+pauses:[
+{age:30,q:"彼得撇下漁網就跟從了，連魚都沒收好。你有沒有過「立刻」跟上的一次？那次你放下了什麼？",note:"「立刻撇下網，跟從了他。」"},
+{age:31,q:"認信之後，彼得馬上又攔阻主上十字架，被罵「撒但，退去吧」。你有沒有過「前一刻很屬靈，下一刻就跌倒」的經驗？",note:"同一個人，同一章裡。"},
+{age:33,q:"雞叫以先三次不認主。主轉身看他的那一眼，你覺得是什麼眼神？",note:"他出去痛哭。"},
+{age:33,q:"主三次問「你愛我嗎」，三次託付「餵養我的羊」。你覺得被恢復需要幾次？一次夠嗎？",note:"不認三次，恢復也三次。"},
+{age:66,q:"彼得晚年寫信說：「務要牧養神的群羊。」如果你只能留一句話給下一代，會是什麼？",note:"約主後 64–68 年殉道（傳統）。"}],
+decisions:[
+{age:30,title:"撇下漁網",choice:"耶穌一句「來跟從我」，彼得就撇下網跟從了。他本來可以繼續作加利利海的漁夫，一生衣食無憂。",alt:"另一條路：留在船上，等打魚收成。",outcome:"他成了「得人的漁夫」。跟從的代價是立刻的，果效卻是一生的。",ref:"馬太福音 4:18–20"},
+{age:40,title:"走進哥尼流的家",choice:"按猶太規矩，彼得本不該進外邦人的家。但他順服異象，去了。聖靈降在外邦人身上，福音的門打開了。",alt:"另一條路：守住界線，只向猶太人傳福音。",outcome:"召會從此不再是猶太人的召會。一次順服，改寫了福音的版圖。",ref:"使徒行傳 10 章"},
+{age:33,title:"痛哭之後回來",choice:"不認主之後，彼得沒有躲起來不見人。他回到門徒中間，在海邊接受主三次的恢復，重新站起來。",alt:"另一條路：像猶大一樣絕望離開。",outcome:"跌倒沒有成為他的終點。五旬節那天，是他站起來講道。",ref:"約翰福音 21 章；使徒行傳 2 章"}],
+sources:["聖經：四福音書、使徒行傳、彼得前後書","殉道年份：大英百科寫約主後 64 年，維基與多數學者寫 64–68 年，耶柔米、優西比烏寫 67–68 年，本頁寫約 64–68 年","倒釘十字架：傳統說法，源於二世紀《彼得行傳》，聖經未記方式與細節"]},
+{id:"paul",name:"保羅",en:"Paul",era:"新約",years:"約主後 5–10 年–64–67 年（皆為約數，殉道為傳統說法）",lifespan:60,birth:"生於基利家的大數，羅馬公民",tagline:"從逼迫召會的人，到為福音坐監的人——大馬士革路上的光，照了一生。",verse:"我活著就是基督，我死了就有益處。",verseRef:"腓立比書 1:21",intro:"保羅生於大數，生年約主後 5–10 年，是範圍不是定數；大馬士革路上的年份約主後 32–36 年，是推測；殉道約主後 64–67 年在羅馬被斬首，是傳統說法（羅馬公民不釘十字架）。三次旅行佈道的年份按使徒行傳的順序標為約數。",stages:[
+{title:"出生與家世",range:"0–約 30 歲 · 法利賽人",events:[
+{age:0,year:"約主後 5–10 年（約數）",title:"生於大數的羅馬公民",text:"保羅生在基利家的大數，出生就是羅馬公民，父親是法利賽人。他原名掃羅，是希伯來人所生的希伯來人。",place:"大數",ref:"使徒行傳 22:3、28；腓立比書 3:5",kind:"經文"},
+{age:15,year:"少年",title:"迦瑪列門下",text:"他在耶路撒冷，在迦瑪列門下受教，按祖宗嚴緊的律法受訓。律法上，他是無可指摘的法利賽人。",place:"耶路撒冷",ref:"使徒行傳 22:3；腓立比書 3:5–6",kind:"經文"},
+{age:30,year:"約 30 歲（約數）",title:"逼迫召會",text:"司提反殉道時，眾人把衣裳放在掃羅腳前。掃羅贊同他的死，隨後殘害召會，拉著男女下在監裡。",place:"耶路撒冷",ref:"使徒行傳 7:58；8:1–3",kind:"經文"}]},
+{title:"成長與呼召",range:"約 32–46 歲 · 大馬士革路上",events:[
+{age:32,year:"約主後 32–36 年（推測）",title:"大馬士革路上的光",text:"掃羅去大馬士革捉拿信主的人，路上忽然有光從天上四面照著他，他仆倒在地，聽見聲音說：「掃羅，掃羅，你為什麼逼迫我？」他瞎了三天，在大馬士革受浸，立刻傳揚耶穌是神的兒子。",place:"大馬士革路上",ref:"使徒行傳 9:1–22",kind:"經文"},
+{age:35,year:"蒙召之後",title:"亞拉伯與安提阿",text:"保羅沒有立刻與人商量，往亞拉伯去，後來回到大馬士革，又到耶路撒冷見彼得。十多年後，安提阿召會差他出去，福音開始向外邦人廣傳。",place:"亞拉伯、大馬士革、安提阿",ref:"加拉太書 1:15–24；使徒行傳 13:1–3",kind:"經文"}]},
+{title:"關鍵轉折",range:"約 46–57 歲 · 三次旅行佈道",events:[
+{age:46,year:"約主後 46–48 年",title:"第一次旅行佈道",text:"保羅與巴拿巴從安提阿出發，經過居比路，到了小亞細亞。在路司得，他被石頭打，人以為他死了，把他拖到城外，他卻起來又進城去。",place:"安提阿 → 居比路 → 小亞細亞",ref:"使徒行傳 13–14 章",kind:"經文"},
+{age:49,year:"約主後 49–52 年",title:"第二次旅行：馬其頓的呼聲",text:"夜裡有異象，一個馬其頓人站著求他：「請你過到馬其頓來幫助我們。」保羅過海到腓立比、帖撒羅尼迦、哥林多，在哥林多住了年半。",place:"馬其頓、亞該亞",ref:"使徒行傳 15:36–18:22",kind:"經文"},
+{age:53,year:"約主後 53–57 年",title:"第三次旅行：以弗所兩年",text:"保羅在以弗所住了兩年多，天天在推喇奴的學房辯論，神藉他的手行了非常的奇事。後來他向耶路撒冷去，明知捆鎖與患難等候他。",place:"以弗所 → 耶路撒冷",ref:"使徒行傳 19–20 章",kind:"經文"}]},
+{title:"晚年與離世",range:"約 57–60 歲 · 囚禁與殉道",events:[
+{age:57,year:"約主後 57 年",title:"耶路撒冷被捕",text:"保羅在聖殿被捉拿，險些被眾人打死。夜裡主站在他旁邊說：「放心吧，你怎樣在耶路撒冷為我作見證，也必怎樣在羅馬為我作見證。」",place:"耶路撒冷",ref:"使徒行傳 21:27–33；23:11",kind:"經文"},
+{age:60,year:"約主後 60–62 年",title:"羅馬被囚，寫信",text:"保羅在羅馬租了房子，住了兩年，凡來見他的人，他都接待，放膽傳講神的國。這段日子寫下以弗所書、腓立比書、歌羅西書、腓利門書。",place:"羅馬",ref:"使徒行傳 28:30–31",kind:"經文"},
+{age:60,year:"約主後 64–67 年（傳統說法）",title:"那美好的仗我已經打過了",text:"按傳統說法，保羅在尼祿逼迫時於羅馬被斬首。他臨終前寫給提摩太：「那美好的仗我已經打過了，當跑的路我已經跑盡了，所信的道我已經守住了。」",place:"羅馬",ref:"提摩太後書 4:6–8；傳統說法",kind:"傳統說法"}]}],
+pauses:[
+{age:32,q:"大馬士革路上，一道光就改變了保羅的一生。你生命中有沒有一道「光」——一句話、一個人、一次事件，讓你轉了向？",note:"逼迫者 → 傳揚者，一夜之間。"},
+{age:46,q:"在路司得被石頭打到以為死了，保羅起來又進城去。被人誤會、被人打擊之後，你還願意回去嗎？",note:"使徒行傳 14:19–20。"},
+{age:53,q:"保羅明知耶路撒冷有捆鎖等候他，還是去了。什麼事情是你「明知很難」卻還是要去做的？",note:"「我不以性命為念。」（徒 20:24）"},
+{age:60,q:"在羅馬監獄裡，保羅寫腓立比書說「我所遭遇的事，更是叫福音興旺」。你的低谷裡，有沒有長出什麼好東西？",note:"監獄書信是在捆鎖中寫的。"},
+{age:60,q:"「當跑的路我已經跑盡了。」跑到終點時，你希望自己能這樣說嗎？還缺什麼？",note:"提摩太後書 4:7。"}],
+decisions:[
+{age:32,title:"從逼迫者到傳揚者",choice:"大馬士革路上之後，保羅沒有回耶路撒冷討好使徒，也沒有回大數過安穩日子。他立刻在大馬士革傳揚耶穌是神的兒子。",alt:"另一條路：裝作沒發生，繼續逼迫召會，保住法利賽人的地位。",outcome:"他失去了從前的世界，得著了全新的使命。過去逼迫的，成了他一生傳揚的。",ref:"使徒行傳 9:20–22"},
+{age:49,title:"過到馬其頓去",choice:"保羅本想往亞西亞、庇推尼去，聖靈都禁止。夜裡看見馬其頓人的異象，他立刻過海。福音第一次踏上歐洲。",alt:"另一條路：照原計畫走，留在小亞細亞。",outcome:"腓立比、帖撒羅尼迦、哥林多的召會因此建立。順服異象，比堅持計畫更重要。",ref:"使徒行傳 16:6–12"},
+{age:57,title:"明知捆鎖，仍上耶路撒冷",choice:"眾人哭著勸他不要上去，保羅說：「我不以性命為念，也不看為寶貴，只要行完我的路程。」",alt:"另一條路：留在以弗所，繼續教導，安全又受敬重。",outcome:"他在耶路撒冷被捕，卻因此一路作見證到羅馬。捆鎖沒有攔住福音，反而成了福音的路。",ref:"使徒行傳 20:22–24；21:13"}],
+sources:["聖經：使徒行傳、羅馬書、哥林多前後書、加拉太書、腓立比書、提摩太後書等保羅書信","生年：約主後 5–10 年為多數資料的範圍，非確切年份；大馬士革路上約主後 32–36 年為推測","殉道：傳統說法約主後 64–67 年在羅馬被斬首（羅馬公民不釘十字架），常見寫法為 67 年"]},
+{id:"augustine",name:"奧古斯丁",en:"Augustine",era:"召會歷史",years:"354 年 11 月 13 日–430 年 8 月 28 日",lifespan:76,birth:"生於北非塔加斯特，母親莫尼加是基督徒",tagline:"「我們的心若不安息在你懷中，便不得安寧。」——從偷梨的少年到希坡主教。",verse:"你為自己造了我們，我們的心若不安息在你懷中，便不得安寧。",verseRef:"《懺悔錄》卷一",intro:"奧古斯丁的生平有他自己寫的《懺悔錄》為證，年代清楚。兩處容易寫錯：受浸是 387 年復活節，不是 386 年（386 年是花園悔改）；主教是 395 年任副主教、396 年繼任，不是 395 年就繼任。本頁按修正後的寫法。",stages:[
+{title:"出生與家世",range:"0–16 歲 · 塔加斯特少年",events:[
+{age:0,year:"354 年 11 月 13 日",title:"生於塔加斯特",text:"奧古斯丁生在北非努米底亞的塔加斯特。母親莫尼加是虔誠的基督徒，天天為他禱告；父親帕特里修是異教徒，晚年才信主。",place:"塔加斯特（今阿爾及利亞）",ref:"《懺悔錄》卷一；波西丟《奧古斯丁傳》",kind:"史料"},
+{age:16,year:"370 年",title:"偷梨",text:"十六歲那年，他和一群少年偷了鄰家梨樹上的梨，不是因為餓，也不是因為好吃，只因為「做壞事本身」讓他快樂。多年後他在《懺悔錄》裡細細剖析這件事：人犯罪，愛的不是果子，是罪本身。",place:"塔加斯特",ref:"《懺悔錄》卷二",kind:"史料"}]},
+{title:"成長與呼召",range:"16–32 歲 · 求學與迷失",events:[
+{age:16,year:"370 年",title:"到迦太基求學",text:"父親變賣家產送他到迦太基讀修辭學。他在那裡有了同居的情人，生了兒子阿德奧達圖斯，開始尋找真理，卻越找越遠。",place:"迦太基",ref:"《懺悔錄》卷三至四",kind:"史料"},
+{age:19,year:"373 年",title:"加入摩尼教九年",text:"十九歲讀了西塞羅的《霍滕修斯》，立志尋求智慧，卻加入了摩尼教，在裡面待了九年。母親莫尼加不放棄為他禱告，一位主教對她說：「這樣一位母親的兒子，是不可能滅亡的。」",place:"迦太基",ref:"《懺悔錄》卷三、五",kind:"史料"},
+{age:30,year:"384 年",title:"到米蘭，聽安波羅修講道",text:"三十歲到米蘭任修辭學教授。他去聽主教安波羅修講道，本想挑他的修辭毛病，卻被道的內容打動。摩尼教的答案一個個站不住腳了。",place:"米蘭",ref:"《懺悔錄》卷五至六",kind:"史料"}]},
+{title:"關鍵轉折",range:"32–33 歲 · 花園悔改與受浸",events:[
+{age:32,year:"386 年夏",title:"花園裡的聲音：拿起來讀",text:"他在花園裡痛苦掙扎，聽見隔壁孩子唱：「拿起來，讀吧！拿起來，讀吧！」他拿起保羅書信，讀到羅馬書 13:13–14：「不可荒宴醉酒……總要披戴主耶穌基督。」一讀完，心裡的黑暗就散了。",place:"米蘭花園",ref:"《懺悔錄》卷八",kind:"史料"},
+{age:32,year:"387 年復活節",title:"受浸",text:"悔改之後的第二年復活節，奧古斯丁在米蘭由安波羅修施浸，兒子阿德奧達圖斯同時受浸。受浸不是 386 年，386 年是悔改，387 年才是受浸。",place:"米蘭",ref:"《懺悔錄》卷九",kind:"史料"}]},
+{title:"晚年與離世",range:"33–76 歲 · 希坡主教",events:[
+{age:34,year:"388 年",title:"回到非洲",text:"受浸後他回到塔加斯特，變賣家產，過簡樸的團體生活。母親莫尼加在回程中去世，臨終說：「把我的身體葬在哪裡都不要緊，只求你在祭壇前記念我。」",place:"奧斯提亞 → 塔加斯特",ref:"《懺悔錄》卷九",kind:"史料"},
+{age:37,year:"391 年",title:"在希坡被按立為神父",text:"他到希坡探望朋友，在聚會中被會眾擁立為神父。他本想安靜讀書寫作，神卻把他推上講台。",place:"希坡",ref:"波西丟《奧古斯丁傳》",kind:"史料"},
+{age:41,year:"395 年",title:"任副主教，396 年繼任主教",text:"395 年他被按立為副主教（coadjutor），協助年邁的老主教；396 年老主教去世，他繼任希坡主教，牧養直到去世。",place:"希坡",ref:"教會史；多數學者寫 395/396 年",kind:"史料"},
+{age:43,year:"397–400 年",title:"寫《懺悔錄》",text:"他寫下自己的悔改史《懺悔錄》，從偷梨寫到花園，成為教會歷史上最著名的自傳。此後又寫《上帝之城》，回應羅馬陷落後的質問。",place:"希坡",ref:"《懺悔錄》；《上帝之城》",kind:"史料"},
+{age:75,year:"430 年 8 月 28 日",title:"死於汪達爾圍城中",text:"汪達爾人圍攻希坡三個月，奧古斯丁在城中去世，享年七十五歲。他臨終時讓人把悔罪的詩篇貼在牆上，躺在床上讀著禱告。",place:"希坡",ref:"波西丟《奧古斯丁傳》",kind:"史料"}]}],
+pauses:[
+{age:16,q:"偷梨那件事，奧古斯丁多年後還在剖析：他愛的不是梨，是「做壞事本身」。你有沒有做過一件明知不對、卻因為「就是想做」而做的事？",note:"《懺悔錄》卷二。"},
+{age:19,q:"摩尼教給了他九年的答案，卻填不滿他。什麼東西你曾經以為是答案，後來發現不是？",note:"九年，不是九天。"},
+{age:30,q:"他去聽道本想挑修辭毛病，卻被內容打動。你有沒有過「本來只想看看，結果被打動」的經驗？",note:"安波羅修的講道。"},
+{age:32,q:"「拿起來，讀吧！」一句孩子的歌聲，改變了一生。你的生命裡，有沒有一句話是在關鍵時刻出現的？",note:"羅馬書 13:13–14。"},
+{age:75,q:"圍城之中，奧古斯丁還在寫作、禱告。臨終時你希望自己在做什麼？",note:"430 年 8 月 28 日，希坡。"}],
+decisions:[
+{age:28,title:"離開摩尼教",choice:"在摩尼教九年後，他發現領袖浮士德答不出他的問題。失望之餘，他沒有放棄尋求真理，而是繼續往前找，到了米蘭。",alt:"另一條路：留在摩尼教裡作教師，地位、收入都有了。",outcome:"離開一個錯誤的答案，是找到正確答案的第一步。",ref:"《懺悔錄》卷五"},
+{age:32,title:"花園裡的悔改",choice:"他聽見「拿起來，讀吧」，打開羅馬書，讀到「總要披戴主耶穌基督」，就信了。母親莫尼加三十多年的禱告，在那一刻得著答應。",alt:"另一條路：再等一等，「等我更有把握再信」。",outcome:"他後來寫道：「你為自己造了我們，我們的心若不安息在你懷中，便不得安寧。」",ref:"《懺悔錄》卷八"},
+{age:37,title:"回北非服事，而非留在義大利",choice:"受浸後他回到非洲，在希坡牧養。米蘭有更大的舞台、更好的生活，他卻回到故鄉服事。",alt:"另一條路：留在米蘭，作名教授、寫文章。",outcome:"希坡成了他一生的工場，《懺悔錄》與《上帝之城》都在那裡寫成。",ref:"波西丟《奧古斯丁傳》"}],
+sources:["奧古斯丁《懺悔錄》（卷一至九）","波西丟《奧古斯丁傳》","教會史：受浸為 387 年復活節（非 386 年）；主教為 395 年副主教、396 年繼任"]},
+{id:"nee",name:"倪柝聲",en:"Watchman Nee",era:"召會歷史",years:"1903 年 11 月 4 日–1972 年 5 月 30 日",lifespan:68,birth:"生於汕頭，福州長大；原名倪述祖",tagline:"十七歲得救，二十多年盡職，二十年監禁——「基督是我們的生命。」",verse:"基督是我們的生命。",verseRef:"歌羅西書 3:4",intro:"倪柝聲的出生地常被寫錯：他生於汕頭，在福州長大，家世根在福州，不代表出生地在福州。1925 年他改名倪柝聲。被捕是 1952 年 4 月 10 日（地點說法不一，本頁只寫日期）；1956 年 6 月 21 日判刑十五年，刑滿未獲釋，實際在獄約二十年，1972 年 5 月 30 日離世於安徽白茅嶺勞改農場，6 月 1 日火化。",stages:[
+{title:"出生與家世",range:"0–17 歲 · 汕頭出生，福州長大",events:[
+{age:0,year:"1903 年 11 月 4 日",title:"生於汕頭",text:"倪柝聲生於廣東汕頭，原名倪述祖，在福州長大。父親倪文修是官員，母親倪林和平是基督徒，家裡重視教育，也重視男嗣。",place:"汕頭 → 福州",ref:"傳記；維基百科",kind:"史料"},
+{age:14,year:"1917 年起",title:"聖馬可中學",text:"他在福州聖馬可中學讀書，英文很好，也愛讀書。母親盼望他出人頭地，為他禱告多年。",place:"福州",ref:"傳記",kind:"史料"}]},
+{title:"成長與呼召",range:"17–25 歲 · 得救與改名",events:[
+{age:17,year:"1920 年 4 月 28 日晚",title:"得救",text:"余慈度來福州佈道，倪柝聲在聚會後得救。那夜他回到房裡禱告，接受主作救主。十七歲的少年，從此走上另一條路。",place:"福州",ref:"倪柝聲文集；傳記",kind:"史料"},
+{age:18,year:"1920 年起",title:"開始傳福音、辦《基督徒報》",text:"得救後他立刻開始傳福音，帶同學信主，創辦《基督徒報》，寫文章、講信息，勤讀聖經。",place:"福州",ref:"倪柝聲文集",kind:"史料"},
+{age:21,year:"1925 年",title:"改名倪柝聲",text:"他把名字從倪述祖改為倪柝聲，取「柝」為更夫報曉的梆子聲，意思是作一個在黑夜裡向人報曉的人。",place:"福州",ref:"傳記",kind:"史料"}]},
+{title:"關鍵轉折",range:"24–46 歲 · 上海工作與各地召會",events:[
+{age:24,year:"1927–1928 年",title:"到上海工作",text:"他到上海開展工作，講解聖經，出版刊物，帶領召會。上海成了他此後二十多年工作的主要基地。",place:"上海",ref:"倪柝聲文集；傳記",kind:"史料"},
+{age:30,year:"1930 年代",title:"寫作與各地召會",text:"他寫下《屬靈人》等著作，在各地帶領召會，強調基督是生命、召會是基督的身體。他的信息透過刊物傳到各地，也傳到海外。",place:"上海、各地",ref:"倪柝聲文集",kind:"史料"},
+{age:46,year:"1949 年",title:"選擇留在中國",text:"政權更替之際，許多人離開中國。倪柝聲選擇留下來，與國內的聖徒同在。這個選擇，決定了他後半生的路。",place:"上海",ref:"傳記",kind:"史料"}]},
+{title:"晚年與離世",range:"48–68 歲 · 監禁二十年",events:[
+{age:48,year:"1952 年 4 月 10 日",title:"被捕",text:"倪柝聲被捕，隨後被控告、審訊。被捕地點說法不一，本頁只記日期。",place:"（地點說法不一）",ref:"傳記；維基百科",kind:"史料"},
+{age:52,year:"1956 年 6 月 21 日",title:"判刑十五年",text:"他被判處有期徒刑十五年。刑期本應在約 1967–1971 年間屆滿，但他被認定「未改造」，未獲釋出獄。",place:"上海",ref:"傳記；維基百科",kind:"史料"},
+{age:68,year:"1972 年 5 月 30 日",title:"離世於安徽白茅嶺",text:"倪柝聲在安徽白茅嶺勞改農場離世，享年六十八歲，6 月 1 日火化。從被捕到離世，他在獄中約二十年。",place:"安徽白茅嶺勞改農場",ref:"傳記；維基百科",kind:"史料"}]}],
+pauses:[
+{age:17,q:"十七歲那一晚，倪柝聲得救了。你十七歲的時候在想什麼？如果那時有人問你「你的人生要往哪裡去」，你會怎麼答？",note:"1920 年 4 月 28 日晚，福州。"},
+{age:21,q:"他把名字改成「柝聲」——黑夜裡報曉的聲音。如果給你一次改名的機會，你會取什麼名字？為什麼？",note:"柝，是更夫的梆子聲。"},
+{age:46,q:"1949 年，留下還是離開？他選擇留下。你有沒有過一次「留下」的選擇——明知很難，還是留下來？",note:"留下來，與聖徒同在。"},
+{age:48,q:"被捕那天，他 48 歲，工作正當盛年。如果是你，人生的下半場忽然被拿走，你會怎麼想？",note:"1952 年 4 月 10 日。"},
+{age:68,q:"二十年監禁，沒有講台、沒有刊物、沒有會眾。一個人的一生，什麼都拿走了之後，還剩下什麼？",note:"1972 年 5 月 30 日，安徽。"}],
+decisions:[
+{age:17,title:"接受呼召，放棄前途",choice:"得救之後，他放棄了原來出人頭地的路，開始傳福音、辦刊物、講信息。母親原本盼望他作大官，他卻走了另一條路。",alt:"另一條路：好好讀書，出國深造，作一個有地位的人。",outcome:"他成了二十世紀華人召會最有影響力的工人之一。",ref:"倪柝聲文集；傳記"},
+{age:46,title:"1949 年選擇留在中國",choice:"政權更替，許多人離開。他選擇留下來，與國內的聖徒同在，繼續服事。",alt:"另一條路：離開中國，到海外繼續自由地講道寫作。",outcome:"留下的代價是二十年監禁。他在獄中沒有講台，卻用一生作了見證。",ref:"傳記"},
+{age:52,title:"獄中持守",choice:"判刑十五年，刑滿仍未獲釋。他在獄中持守信仰，直到離世。晚年情形的細節記載不多，本頁不補寫沒有根據的情節。",alt:"（無從得知的另一條路，本頁不虛構。）",outcome:"1972 年離世時，他在獄中已約二十年。",ref:"傳記；維基百科"}],
+sources:["倪柝聲文集（台灣福音書房）","傳記與維基百科：1903 年 11 月 4 日生於汕頭，1925 年改名倪柝聲","1952 年 4 月 10 日被捕；1956 年 6 月 21 日判刑十五年；1972 年 5 月 30 日離世於安徽白茅嶺，6 月 1 日火化"]},
+];
+var SECOND_BATCH=[["馬丁路德","Martin Luther","1483–1546","九十五條論綱，沃木斯會議"],["約翰衛斯理","John Wesley","1703–1791","循道運動，巡迴佈道"],["戴德生","Hudson Taylor","1832–1905","中國內地會，來華宣教"],["約瑟","Joseph","約 110 歲","被賣、為奴、下監、作宰相"],["約翰","John","約主後 6–100 年（傳統）","拔摩海島，晚年以弗所"],["以斯帖","Esther","生卒年不詳","波斯王后，以死相救同胞"]];
+var PAIRS=[["moses","david","摩西 × 大衛","兩位領袖，兩種起點：一個在宮廷長大，一個在野地牧羊。"],["peter","paul","彼得 × 保羅","同代使徒：一個是漁夫，一個是法利賽人；一個牧養猶太人，一個走向外邦。"],["augustine","nee","奧古斯丁 × 倪柝聲","相隔一千五百年：一個在花園悔改，一個在監獄持守。"]];
+/* ---------- app ---------- */
+var app=document.getElementById("app");
+var state={id:null,age:0,playing:false,speed:1,timer:null,shown:{},cmpA:"peter",cmpB:"paul"};
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+function byId(id){for(var i=0;i<PEOPLE.length;i++)if(PEOPLE[i].id===id)return PEOPLE[i];return null}
+function ls(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function lsSet(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function tag(kind){return '<span class="tag kind-'+kind+'">'+kind+'</span>'}
+function evHTML(p,ev,now){var cls=now?"ev now":(state.age>=ev.age?"ev done":"ev");return '<div class="'+cls+'"><span class="age-badge">'+ev.age+' 歲</span> · <span class="muted">'+esc(ev.year)+'</span> '+tag(ev.kind)+'<h4>'+esc(ev.title)+'</h4><p>'+esc(ev.text)+'</p><div class="meta">'+esc(ev.place)+'　·　'+esc(ev.ref)+'</div></div>'}
+function currentStage(p){for(var i=p.stages.length-1;i>=0;i--){var st=p.stages[i];if(st.events.length&&state.age>=st.events[0].age)return st}return p.stages[0]}
+function stopPlay(){state.playing=false;if(state.timer){clearInterval(state.timer);state.timer=null}}
+function startPlay(){if(state.playing)return;if(state.age>=state.id?0:0){}var p=byId(state.id);if(!p)return;if(state.age>=p.lifespan){state.age=0;state.shown={}}state.playing=true;state.timer=setInterval(function(){var p2=byId(state.id);if(!p2){stopPlay();return}state.age=Math.min(p2.lifespan,state.age+p2.lifespan/900*state.speed);var ps=p2.pauses;for(var i=0;i<ps.length;i++){if(state.age>=ps[i].age&&!state.shown[ps[i].age]){state.shown[ps[i].age]=1;stopPlay();showPause(p2,ps[i]);renderPerson();return}}if(state.age>=p2.lifespan){stopPlay()}renderPerson()},100)}
+function showPause(p,ps){var key="life-note-"+p.id+"-"+ps.age;var old=ls(key)||"";var bg=document.createElement("div");bg.className="modal-bg";bg.innerHTML='<div class="modal"><div class="small">'+esc(p.name)+' · '+ps.age+' 歲</div><h3>停下來，想一想</h3><p class="serif" style="font-size:19px">'+esc(ps.q)+'</p><p class="muted">'+esc(ps.note)+'</p><textarea id="pause-note" rows="3" placeholder="留下一行字，給這個人，也給自己……">'+esc(old)+'</textarea><div style="display:flex;gap:8px;margin-top:12px"><button class="btn" id="pause-save">存下這行字</button><button class="btn ghost" id="pause-go">繼續他的人生</button></div></div>';document.body.appendChild(bg);document.getElementById("pause-save").onclick=function(){lsSet(key,document.getElementById("pause-note").value);document.getElementById("pause-save").textContent="已存下";renderPerson()};document.getElementById("pause-go").onclick=function(){document.body.removeChild(bg)};bg.onclick=function(e){if(e.target===bg)document.body.removeChild(bg)}}
+function renderPerson(){var p=byId(state.id);if(!p)return;var st=currentStage(p);var prog=Math.round(state.age/p.lifespan*100);var h="";
+h+='<p style="margin:14px 0 0"><a href="#/">← 回人物列表</a></p>';
+h+='<div class="card" style="text-align:center"><span class="tag era">'+p.era+'</span><span class="tag">'+esc(p.years)+'</span><h2 style="font-size:30px;margin:8px 0 0">'+p.name+' <span class="small">'+esc(p.en)+'</span></h2><p class="muted">'+esc(p.birth)+'　·　一生活了 '+p.lifespan+' 歲</p><p class="serif" style="font-size:18px">'+esc(p.tagline)+'</p><p class="muted" style="font-size:15px">「'+esc(p.verse)+'」<br>—— '+esc(p.verseRef)+'</p><p style="text-align:left;font-size:15px">'+esc(p.intro)+'</p></div>';
+h+='<div class="player"><div style="display:flex;justify-content:space-between;align-items:baseline"><span class="age">'+state.age.toFixed(0)+' <small>歲 / '+p.lifespan+' 歲</small></span><span class="muted">'+esc(st.title)+' · '+prog+'%</span></div><input type="range" min="0" max="'+p.lifespan+'" step="0.5" value="'+state.age+'" id="scrub"><div class="row"><button class="btn" id="play-btn">'+(state.playing?"暫停":"▶ 播放他的一生")+'</button><span class="small">速度</span>'+[1,4,16].map(function(s){return '<button class="btn small '+(state.speed===s?"":"ghost")+'" data-speed="'+s+'">'+s+'×</button>'}).join("")+'<span class="small">1× 約 90 秒走完一生</span></div></div>';
+p.stages.forEach(function(s){h+='<div class="stage"><h3>'+esc(s.title)+'</h3><div class="range">'+esc(s.range)+'</div></div>';s.events.forEach(function(ev){var now=false;for(var i=0;i<p.stages.length;i++){var evs=p.stages[i].events;for(var j=0;j<evs.length;j++){if(state.age>=evs[j].age){var nx=evs[j+1]||(p.stages[i+1]&&p.stages[i+1].events[0]);if(!nx||state.age<nx.age){now=(evs[j]===ev)}}}}h+=evHTML(p,ev,now)})});
+h+='<div class="card"><h2>人生暫停點</h2><p class="muted">播放到這些年歲時會自動停下來，問你一個問題。也可以直接點開。</p>';
+p.pauses.forEach(function(ps){var saved=ls("life-note-"+p.id+"-"+ps.age);h+='<div class="card pause-card" data-pause="'+ps.age+'" style="margin:10px 0"><span class="pill">'+ps.age+' 歲</span><div class="q">'+esc(ps.q)+'</div>'+(saved?'<div class="saved">你留下的字：'+esc(saved)+'</div>':"")+'</div>'});
+h+='</div>';
+h+='<div class="card"><h2>抉擇點</h2><p class="muted">只寫歷史上真實發生過的抉擇，不寫架空的平行人生。</p>';
+p.decisions.forEach(function(d){h+='<div class="dec"><span class="pill">'+d.age+' 歲</span><b>'+esc(d.title)+'</b><p>'+esc(d.choice)+'</p><p class="muted">另一條路：'+esc(d.alt)+'</p><p>結果：'+esc(d.outcome)+'</p><p class="small">'+esc(d.ref)+'</p></div>'});
+h+='</div>';
+h+='<div class="card"><h2>對照一個人</h2><p class="muted">和同時代或同主題的人並排比較一生。對照以年齡對齊，不以年份對齊。</p><select id="cmp-sel">'+PEOPLE.filter(function(x){return x.id!==p.id}).map(function(x){return '<option value="'+x.id+'">'+x.name+'</option>'}).join("")+'</select><div id="cmp-out" style="margin-top:10px"></div></div>';
+h+='<div class="card"><h2>結尾 · 留一句話</h2><p class="muted">走完他的一生，留一句話給這個人，也留一句話給自己。只存在你自己的手機或瀏覽器裡。</p><textarea id="final-note" rows="3" placeholder="例如：摩西，謝謝你沒有放棄那四十年。"></textarea><div style="margin-top:10px"><button class="btn" id="final-save">存下這句話</button></div><div id="final-list"></div></div>';
+h+='<div class="card"><h2>資料來源與標示</h2><p>'+tag("經文")+' 聖經明記　'+tag("史料")+' 傳記、史料　'+tag("推測")+' 由年代倒推或未明記的年齡　'+tag("傳統說法")+' 教會傳統，非聖經明記</p>'+p.sources.map(function(s){return '<p class="small">· '+esc(s)+'</p>'}).join("")+'</div>';
+app.innerHTML=h;
+document.getElementById("scrub").oninput=function(e){stopPlay();state.age=parseFloat(e.target.value);renderPerson()};
+document.getElementById("play-btn").onclick=function(){if(state.playing){stopPlay();renderPerson()}else{startPlay();renderPerson()}};
+var sb=document.querySelectorAll("[data-speed]");for(var i=0;i<sb.length;i++){sb[i].onclick=function(e){state.speed=parseInt(e.target.getAttribute("data-speed"));renderPerson()}};
+var pc=document.querySelectorAll("[data-pause]");for(var j=0;j<pc.length;j++){pc[j].onclick=function(e){var age=parseFloat(e.currentTarget.getAttribute("data-pause"));for(var k=0;k<p.pauses.length;k++)if(p.pauses[k].age===age){state.shown[age]=1;showPause(p,p.pauses[k]);break}}};
+function renderFinal(){var list=[];try{list=JSON.parse(ls("life-final-"+p.id)||"[]")}catch(e){list=[]}document.getElementById("final-list").innerHTML=list.map(function(t){return '<div class="saved">'+esc(t)+'</div>'}).join("")}
+renderFinal();
+document.getElementById("final-save").onclick=function(){var v=document.getElementById("final-note").value.trim();if(!v)return;var list=[];try{list=JSON.parse(ls("life-final-"+p.id)||"[]")}catch(e){list=[]}list.push(v);lsSet("life-final-"+p.id,JSON.stringify(list));document.getElementById("final-note").value="";renderFinal()};
+var sel=document.getElementById("cmp-sel");sel.value=PEOPLE.filter(function(x){return x.id!==p.id})[0].id;
+function renderCmp(){var q=byId(sel.value);if(!q)return;var cols=function(pp){var s="";pp.stages.forEach(function(st){s+='<div class="stage"><h3 style="font-size:16px">'+esc(st.title)+'</h3></div>';st.events.forEach(function(ev){s+='<p style="font-size:14px;margin:8px 0"><b>'+ev.age+' 歲</b>　'+esc(ev.title)+'</p>'})});return s};document.getElementById("cmp-out").innerHTML='<div class="compare"><div class="col"><h3>'+p.name+'</h3>'+cols(p)+'</div><div class="col"><h3>'+q.name+'</h3>'+cols(q)+'</div></div>'}
+sel.onchange=renderCmp;renderCmp();
+window.scrollTo(0,0);
+}
+function renderHome(){var h="";
+h+='<div class="hero"><div class="kicker">你無法選擇生在哪個時代</div><h1>一生</h1><p>六個人的一生，按聖經與史料展開。<br>選一個人，把他的一生走到最後。</p><div class="verse">「耶和華不像人看人，人是看外貌，耶和華是看內心。」<br><span class="small">—— 撒母耳記上 16:7</span></div></div>';
+h+='<div class="card"><h2>怎麼走</h2><p style="font-size:15px">1 · 選一個人　2 · 按播放，看他的一生在約 90 秒裡展開，可以暫停、加速、拖動年齡　3 · 到暫停點時停下來想一想，留一行字　4 · 走完後留一句話給他，也可以和另一個人並排對照。</p><p class="small">每段內容都標示出處：經文、史料、推測、傳統說法。不確定的地方不寫成定論。</p></div>';
+["舊約","新約","召會歷史"].forEach(function(era){h+='<h2 style="margin:26px 0 4px">'+era+'</h2><div class="grid">'+PEOPLE.filter(function(p){return p.era===era}).map(function(p){return '<button class="person" data-id="'+p.id+'"><span class="tag era">'+p.era+'</span><div class="name">'+p.name+'</div><div class="en">'+esc(p.en)+' · '+esc(p.years)+'</div><div class="life">一生活了 '+p.lifespan+' 歲 · '+esc(p.birth)+'</div><div class="tagline">'+esc(p.tagline)+'</div></button>'}).join("")+'</div>'});
+h+='<div class="card"><h2>第二批 · 敬請期待</h2><p class="muted">第一版先做上面六位。下面六位正在準備，內容核對好就上線：</p>'+SECOND_BATCH.map(function(b){return '<p style="font-size:15px;margin:8px 0"><b>'+b[0]+'</b> <span class="small">'+b[1]+' · '+b[2]+'</span><br><span class="muted">'+b[3]+'</span></p>'}).join("")+'</div>';
+h+='<div class="card"><h2>為什麼是這六個人</h2><p style="font-size:15px">挑的原則只有一個：聖經敘述夠完整，或傳記、史料夠完整，不靠編造補一生。摩西的三個四十年、大衛的三十歲登基、彼得的三次不認與三次恢復、保羅的三次旅行、奧古斯丁的《懺悔錄》、倪柝聲的二十年監禁——每一處都有出處可查。</p></div>';
+app.innerHTML=h;
+var btns=document.querySelectorAll("[data-id]");for(var i=0;i<btns.length;i++){btns[i].onclick=function(e){location.hash="#/p/"+e.currentTarget.getAttribute("data-id")}};
+window.scrollTo(0,0);
+}
+function renderCompare(){var h='<div class="hero" style="padding-top:26px"><h1 style="font-size:30px">人物對照</h1><p>同時代的兩個人，並排比較一生。對照以年齡對齊，不以年份對齊。</p></div>';
+h+='<div class="card"><h2>預設對照</h2>'+PAIRS.map(function(pr){return '<p style="font-size:15px;margin:10px 0"><a href="#/compare/'+pr[0]+'/'+pr[1]+'"><b>'+esc(pr[2])+'</b></a><br><span class="muted">'+esc(pr[3])+'</span></p>'}).join("")+'</div>';
+h+='<div class="card"><h2>自選兩個人</h2><div style="display:flex;gap:10px;flex-wrap:wrap"><select id="ca">'+PEOPLE.map(function(p){return '<option value="'+p.id+'"'+(p.id===state.cmpA?" selected":"")+'>'+p.name+'</option>'}).join("")+'</select><select id="cb">'+PEOPLE.map(function(p){return '<option value="'+p.id+'"'+(p.id===state.cmpB?" selected":"")+'>'+p.name+'</option>'}).join("")+'</select></div><div id="cout" style="margin-top:14px"></div></div>';
+app.innerHTML=h;
+function draw(){var a=byId(document.getElementById("ca").value),b=byId(document.getElementById("cb").value);if(!a||!b)return;var cols=function(pp){var s="";pp.stages.forEach(function(st){s+='<div class="stage"><h3 style="font-size:16px">'+esc(st.title)+'</h3><div class="range">'+esc(st.range)+'</div></div>';st.events.forEach(function(ev){s+='<p style="font-size:14px;margin:8px 0"><b>'+ev.age+' 歲</b>　'+esc(ev.title)+'<br><span class="muted">'+esc(ev.text)+'</span></p>'})});return s};document.getElementById("cout").innerHTML='<div class="compare"><div class="col"><h3>'+a.name+'（'+a.lifespan+' 歲）</h3>'+cols(a)+'</div><div class="col"><h3>'+b.name+'（'+b.lifespan+' 歲）</h3>'+cols(b)+'</div></div>'}
+document.getElementById("ca").onchange=draw;document.getElementById("cb").onchange=draw;draw();
+window.scrollTo(0,0);
+}
+function renderComparePair(aid,bid){state.cmpA=aid;state.cmpB=bid;renderCompare()}
+function renderSources(){var h='<div class="hero" style="padding-top:26px"><h1 style="font-size:30px">資料來源</h1><p>內容務求有根有據。不確定的地方標示為推測或傳統說法，不編造。</p></div><div class="card"><h2>標示說明</h2><p>'+tag("經文")+' 聖經明記的敘述與數字　'+tag("史料")+' 傳記、史料與教會史記載　'+tag("推測")+' 聖經未明記、由年代倒推或學者推算　'+tag("傳統說法")+' 教會傳統流傳，非聖經明記</p></div>';
+PEOPLE.forEach(function(p){h+='<div class="card"><h3>'+p.name+' <span class="small">'+esc(p.years)+'</span></h3>'+p.sources.map(function(s){return '<p class="small">· '+esc(s)+'</p>'}).join("")+'</div>'});
+h+='<div class="card"><h2>總說明</h2><p class="small">摩西的絕對年代有早說（約主前 1446 年）與晚說（約主前 13 世紀）兩說並存；大衛出生年約主前 1040 年為推算；彼得、保羅的殉道年份與方式為傳統說法；奧古斯丁受浸為 387 年復活節、396 年繼任主教；倪柝聲生於汕頭、1952 年 4 月 10 日被捕、1972 年 5 月 30 日離世於安徽白茅嶺。</p><p class="small">聖經引文以和合本為主。歷史人物的傳記細節以公開傳記與教會史為準，細節記載不一之處只寫各方一致的部分。</p></div>';
+app.innerHTML=h;window.scrollTo(0,0);
+}
+function route(){stopPlay();var h=location.hash||"#/";if(h.indexOf("#/p/")===0){var id=h.slice(4).split("/")[0];if(byId(id)){state.id=id;state.age=0;state.shown={};renderPerson();return}}if(h.indexOf("#/compare/")===0){var parts=h.slice(10).split("/");if(byId(parts[0])&&byId(parts[1])){renderComparePair(parts[0],parts[1]);return}}if(h==="#/compare"){renderCompare();return}if(h==="#/sources"){renderSources();return}state.id=null;renderHome()}
+window.addEventListener("hashchange",route);route();
+</script>
+</body>
+</html>
