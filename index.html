@@ -6,89 +6,123 @@
 <title>一生 · 聖經人物與召會歷史人物</title>
 <meta name="description" content="摩西、大衛、彼得、保羅、奧古斯丁、倪柝聲——六個人的一生，按聖經與史料展開，可播放、可暫停、可對照。">
 <style>
-:root{--bg:#fbf3e2;--bg2:#f6e9cd;--card:#fffaf0;--ink:#3a2c1d;--muted:#7d6c56;--accent:#a5763a;--accent2:#8a5a2b;--line:#e7d6b6;--soft:#f3e7cd;--green:#5f7d5a;--red:#a4553f}
+:root{--bg:#EBF0ED;--card:#F7FAF8;--ink:#122029;--muted:#5c6f66;--accent:#8C1D3C;--accent2:#6d142e;--teal:#0F6E68;--line:#d5e0d9;--soft:#DCEDEA;--green:#2B7A4E;--gold:#9C7020;--dark:#0E191F}
+[data-theme="dark"]{--bg:#122029;--card:#1a2b26;--ink:#e8efec;--muted:#9db3a8;--line:#2c423a;--soft:#1e3a34}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"PingFang TC","Microsoft JhengHei","Noto Sans TC",sans-serif;line-height:1.75;font-size:16px}
 h1,h2,h3,.serif{font-family:"Songti TC","Noto Serif TC","PMingLiU",Georgia,serif}
-a{color:var(--accent2)}
+a{color:var(--teal)}
 .wrap{max-width:720px;margin:0 auto;padding:0 18px 90px}
-header.top{position:sticky;top:0;z-index:20;background:rgba(251,243,226,.96);border-bottom:1px solid var(--line);backdrop-filter:blur(4px)}
+.mono{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;letter-spacing:1px}
+header.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
 header.top .in{max-width:720px;margin:0 auto;padding:10px 18px;display:flex;align-items:baseline;gap:10px}
 header.top b{font-family:"Songti TC","Noto Serif TC",serif;font-size:20px;letter-spacing:2px}
 header.top b a{color:var(--ink);text-decoration:none}
 header.top span{color:var(--muted);font-size:12px}
 header.top nav{margin-left:auto;font-size:13px}
 header.top nav a{margin-left:12px;text-decoration:none;color:var(--muted)}
-.hero{padding:38px 0 8px;text-align:center}
-.hero .kicker{letter-spacing:4px;color:var(--accent);font-size:13px}
-.hero h1{font-size:38px;line-height:1.3;margin:10px 0 6px;letter-spacing:4px}
-.hero p{color:var(--muted);margin:6px 0}
-.hero .verse{margin:18px auto 0;max-width:560px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;font-family:"Songti TC","Noto Serif TC",serif;font-size:17px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:16px 0}
+.topmicro{max-width:720px;margin:0 auto;padding:8px 18px 0;color:var(--teal);font-size:12px}
+.hero{padding:30px 0 8px}
+.hero .kicker{color:var(--teal);font-size:12px;letter-spacing:2px}
+.hero h1{font-size:64px;line-height:1.15;margin:8px 0;letter-spacing:6px}
+.hero h1 .rd{color:var(--accent)}
+.hero p{color:var(--muted);margin:6px 0;font-size:17px;line-height:1.7}
+.hero .verse{margin:18px 0 0;max-width:560px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px;font-family:"Songti TC","Noto Serif TC",serif;font-size:17px}
+@media(max-width:560px){.hero h1{font-size:48px}}
+.hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:16px;align-items:start}
+@media(max-width:640px){.hero-grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px;margin:16px 0}
 .card h2{margin:0 0 6px;font-size:21px}
 .card h3{margin:0 0 4px;font-size:18px}
 .muted{color:var(--muted);font-size:14px}
 .small{font-size:13px;color:var(--muted)}
-.tag{display:inline-block;font-size:12px;border:1px solid var(--line);border-radius:999px;padding:2px 10px;margin:2px 4px 2px 0;color:var(--muted);background:#fffdf7}
+.tag{display:inline-block;font-size:12px;border:1px solid var(--line);border-radius:6px;padding:2px 10px;margin:2px 4px 2px 0;color:var(--muted);background:var(--card)}
 .tag.era{color:#fff;background:var(--accent);border-color:var(--accent)}
-.tag.kind-經文{background:#eef2e6;color:var(--green);border-color:#d3dec9}
-.tag.kind-史料{background:#e9eff5;color:#4a6b8a;border-color:#cfdde8}
-.tag.kind-推測{background:#fdf3d7;color:#8a6d1f;border-color:#ecd9a0}
-.tag.kind-傳統說法{background:#f6e3e3;color:var(--red);border-color:#e8c9c2}
+.tag.kind-經文{background:#e6f0e9;color:var(--green);border-color:#c4d9c9}
+.tag.kind-史料{background:var(--soft);color:var(--teal);border-color:#bcdcd6}
+.tag.kind-推測{background:#f7efdc;color:var(--gold);border-color:#e5d3a8}
+.tag.kind-傳統說法{background:#f7e3e6;color:var(--accent);border-color:#e3bcc4}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-@media(max-width:560px){.grid{grid-template-columns:1fr}.hero h1{font-size:32px}}
-.person{cursor:pointer;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+@media(max-width:560px){.grid{grid-template-columns:1fr}}
+.person{cursor:pointer;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px}
 .person:hover{border-color:var(--accent)}
 .person .name{font-family:"Songti TC","Noto Serif TC",serif;font-size:23px}
 .person .en{color:var(--muted);font-size:12px;letter-spacing:1px}
 .person .life{font-size:14px;margin:6px 0}
 .person .tagline{font-size:14px;color:var(--muted)}
-.btn{display:inline-block;border:1px solid var(--accent);background:var(--accent);color:#fff;border-radius:999px;padding:9px 20px;font-size:15px;cursor:pointer;text-decoration:none}
-.btn.ghost{background:transparent;color:var(--accent2);border-color:var(--accent)}
-.btn.small{padding:6px 14px;font-size:13px}
+.btn{display:inline-block;border:1px solid var(--accent);background:var(--accent);color:#fff;border-radius:6px;padding:12px 22px;font-size:16px;font-family:"Songti TC","Noto Serif TC",serif;cursor:pointer;text-decoration:none}
+.btn.ghost{background:var(--card);color:var(--ink);border-color:var(--line)}
+.btn.small{padding:7px 14px;font-size:13px;font-family:inherit}
 .btn:disabled{opacity:.45;cursor:default}
-input[type=text],textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:15px;font-family:inherit;background:#fffdf7;color:var(--ink)}
-.player{position:sticky;top:52px;z-index:15;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:14px 0}
-.player .age{font-family:"Songti TC","Noto Serif TC",serif;font-size:30px;line-height:1.2}
+input[type=text],textarea{width:100%;border:1px solid var(--accent);border-radius:6px;padding:10px 12px;font-size:15px;font-family:inherit;background:#fff;color:var(--ink)}
+[data-theme="dark"] input[type=text],[data-theme="dark"] textarea{background:#22332d;color:var(--ink)}
+.player{position:sticky;top:52px;z-index:15;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:14px 0}
+.player .age{font-family:"Songti TC","Noto Serif TC",serif;font-size:48px;line-height:1.1}
 .player .age small{font-size:14px;color:var(--muted)}
+.player .agebar{height:2px;background:var(--line);margin-top:6px}
+.player .agebar i{display:block;height:2px;background:var(--accent)}
 .player input[type=range]{width:100%;accent-color:var(--accent)}
-.player .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px}
-.stage{border-left:3px solid var(--accent);padding:2px 0 2px 14px;margin:22px 0 8px}
+.player .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.speed{min-width:44px;padding:7px 10px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;font-size:13px}
+[data-theme="dark"] .speed{background:#22332d}
+.speed.on{background:var(--dark);color:#fff;border-color:var(--dark)}
+.stage{border-left:3px solid var(--teal);padding:2px 0 2px 14px;margin:22px 0 8px}
 .stage h3{margin:0;font-size:20px}
 .stage .range{color:var(--muted);font-size:13px}
-.ev{padding:12px 14px;border:1px solid var(--line);border-radius:12px;margin:10px 0;background:#fffdf7}
-.ev.now{border-color:var(--accent);background:#fdf6e3;box-shadow:0 0 0 1px var(--accent)}
+.ev{padding:12px 4px;border-bottom:1px solid var(--line);margin:0}
+.ev.now{border-left:3px solid var(--accent);background:var(--card);padding-left:12px}
 .ev.done{opacity:.92}
-.ev .age-badge{font-family:"Songti TC","Noto Serif TC",serif;font-weight:700;color:var(--accent2)}
+.ev .age-badge{font-family:"Songti TC","Noto Serif TC",serif;font-weight:700;color:var(--accent)}
 .ev h4{margin:2px 0 4px;font-size:16px}
 .ev p{margin:4px 0;font-size:15px}
 .ev .meta{font-size:13px;color:var(--muted)}
 .pause-card{cursor:pointer}
 .pause-card .q{font-family:"Songti TC","Noto Serif TC",serif;font-size:17px}
-.modal-bg{position:fixed;inset:0;background:rgba(58,44,29,.55);z-index:50;display:flex;align-items:flex-end;justify-content:center}
-.modal{background:var(--bg);border-radius:18px 18px 0 0;max-width:720px;width:100%;padding:22px 20px 34px;max-height:86vh;overflow:auto}
-.modal h3{margin-top:0}
-.dec{border:1px solid var(--line);border-radius:12px;padding:14px;margin:10px 0;background:#fffdf7}
-.dec b{color:var(--accent2)}
+.modal-bg{position:fixed;inset:0;background:rgba(18,32,41,.55);z-index:50;display:flex;align-items:center;justify-content:center;padding:18px}
+.modal{background:var(--card);border-radius:14px;max-width:560px;width:100%;padding:22px 22px 26px;max-height:86vh;overflow:auto}
+.modal h3{margin-top:0;font-size:28px}
+.modal .toprow{display:flex;justify-content:space-between;color:var(--accent);font-size:13px}
+.quote{border-left:4px solid var(--teal);background:var(--soft);padding:10px 14px;border-radius:0 6px 6px 0;font-size:14px;color:var(--muted)}
+.dec{border:1px solid var(--line);border-radius:10px;padding:14px;margin:10px 0;background:var(--card)}
+.dec b{color:var(--accent)}
 .compare{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 @media(max-width:560px){.compare{grid-template-columns:1fr}}
 .compare .col h3{text-align:center}
-select{border:1px solid var(--line);border-radius:10px;padding:9px 10px;font-size:15px;background:#fffdf7;color:var(--ink);max-width:100%}
-.note{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px;color:var(--muted)}
+select{border:1px solid var(--line);border-radius:6px;padding:9px 10px;font-size:15px;background:var(--card);color:var(--ink);max-width:100%}
+.note{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:14px;color:var(--muted)}
 footer{border-top:1px solid var(--line);margin-top:36px;padding-top:18px;color:var(--muted);font-size:13px}
 .pill{display:inline-block;background:var(--soft);border-radius:999px;padding:3px 10px;font-size:12px;color:var(--muted);margin-right:6px}
-.saved{font-size:14px;border-left:3px solid var(--accent);padding:6px 10px;margin:8px 0;background:#fffdf7}
+.saved{font-size:14px;border-left:3px solid var(--teal);padding:6px 10px;margin:8px 0;background:var(--soft)}
+.lifemap{display:grid;grid-template-columns:repeat(auto-fill,minmax(11px,1fr));gap:3px;margin:10px 0}
+.lifemap i{display:block;aspect-ratio:1;border-radius:2px;background:#dfe7e1}
+.lifemap i.done{background:var(--green)}
+.lifemap i.now{background:var(--card);border:2px solid var(--accent)}
+.cert{border-top:6px solid var(--accent)}
+.cert .fields{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px;margin-top:12px;font-size:14px}
+.cert .fields b{display:block;font-size:12px;color:var(--muted);font-weight:400}
+.bar-row{display:grid;grid-template-columns:64px 1fr 44px;gap:8px;align-items:center;font-size:13px;margin:8px 0}
+.bar-row .track{height:10px;background:var(--line);border-radius:2px}
+.bar-row .track i{display:block;height:10px;background:var(--teal);border-radius:2px}
+.drawoverlay{position:fixed;inset:0;background:var(--bg);z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px}
+.drawoverlay .big{font-family:"Songti TC","Noto Serif TC",serif;font-size:56px;line-height:1.2}
+.drawoverlay .cols{display:flex;gap:24px;margin-top:28px;font-size:13px;color:var(--muted)}
+.drawoverlay .cols b{display:block;color:var(--muted);font-size:12px;font-weight:400}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center}
+@media(max-width:560px){.stats{grid-template-columns:repeat(2,1fr)}}
+.stats b{display:block;font-family:"Songti TC","Noto Serif TC",serif;font-size:26px;color:var(--ink)}
+.stats span{font-size:12px;color:var(--muted)}
 </style>
 </head>
 <body>
-<header class="top"><div class="in"><b><a href="#/">一生</a></b><span>聖經人物 · 召會歷史人物</span><nav><a href="#/">人物</a><a href="#/compare">對照</a><a href="#/sources">資料來源</a></nav></div></header>
+<header class="top"><div class="in"><b><a href="#/">一生</a></b><span>聖經人物 · 召會歷史人物</span><nav><a href="#/">人物</a><a href="#/compare">對照</a><a href="#/sources">資料來源</a><button class="btn small ghost" id="theme-btn" style="margin-left:12px">◐ 亮度</button></nav></div></header>
+<div class="topmicro mono">免費 · 6 位人物 · 內容以聖經與史料為本</div>
 <div class="wrap" id="app"></div>
 <script>
 "use strict";
 /* 資料標籤：經文 / 史料 / 推測 / 傳統說法 —— 不確定的不寫成定論 */
 var PEOPLE=[
-{id:"moses",name:"摩西",en:"Moses",era:"舊約",years:"約主前 15 世紀或 13 世紀（兩說並存）",lifespan:120,birth:"生於埃及，利未人的兒子",tagline:"從法老宮廷到曠野，從曠野到西乃山——一生三個四十年。",verse:"摩西為人極其謙和，勝過世上的眾人。",verseRef:"民數記 12:3",intro:"摩西生在法老下令殺害希伯來男嬰的年代，卻在法老的宮廷長大。他的絕對年代有兩說：按王上 6:1 推算約主前 1446 年（早說），按出埃及記 1:11 蘭塞城推算約主前 13 世紀（晚說）。本頁年齡按聖經明記的三個四十年展開，絕對年份只寫約數。",stages:[
+{id:"moses",name:"摩西",en:"Moses",era:"舊約",years:"約主前 15 世紀或 13 世紀（兩說並存）",lifespan:120,role:"先知 · 領袖",birth:"生於埃及，利未人的兒子",tagline:"從法老宮廷到曠野，從曠野到西乃山——一生三個四十年。",verse:"摩西為人極其謙和，勝過世上的眾人。",verseRef:"民數記 12:3",intro:"摩西生在法老下令殺害希伯來男嬰的年代，卻在法老的宮廷長大。他的絕對年代有兩說：按王上 6:1 推算約主前 1446 年（早說），按出埃及記 1:11 蘭塞城推算約主前 13 世紀（晚說）。本頁年齡按聖經明記的三個四十年展開，絕對年份只寫約數。",stages:[
 {title:"出生與家世",range:"0–40 歲 · 埃及王子",events:[
 {age:0,year:"出生",title:"生在殺嬰令之下",text:"法老吩咐將希伯來男嬰丟在河裡。摩西生在利未人家中，母親把他藏了三個月。",place:"埃及",ref:"出埃及記 1:15–2:2",kind:"經文"},
 {age:0.25,year:"三個月大",title:"法老女兒的兒子",text:"母親把他放在蒲草箱裡，放在河邊蘆荻中。法老的女兒收養了他，給他起名叫摩西，意思是「從水中拉出來」。他的母親受雇作他的乳母。",place:"尼羅河邊",ref:"出埃及記 2:3–10",kind:"經文"},
@@ -116,7 +150,7 @@ decisions:[
 {age:80,title:"蒙召時推辭了五次",choice:"「我是誰，竟能去見法老？」「我素來不是能言的人。」神一一回答，最後他說：「主啊，願你打發你所要打發的人去。」",alt:"另一條路：繼續在米甸安穩牧羊，不回埃及。",outcome:"神給他亞倫作口，他回去了。呼召不是因為他夠格，而是因為神與他同在。",ref:"出埃及記 3:11–4:17"},
 {age:81,title:"為拜金牛犢的百姓代求",choice:"神說要滅絕百姓，摩西求神記念亞伯拉罕、以撒、雅各，神就後悔了，不把所說的災禍降與百姓。",alt:"另一條路：接受神的提議——滅絕他們，從摩西另立大國。",outcome:"百姓存活下來。代求改變了歷史的走向。",ref:"出埃及記 32:11–14"}],
 sources:["聖經：出埃及記、利未記、民數記、申命記、使徒行傳 7 章、希伯來書 11 章","年代兩說：早說按王上 6:1 推算約主前 1446 年；晚說按出 1:11 蘭塞城推算約主前 13 世紀，多數學者傾向晚說","年齡：三個四十年見使徒行傳 7:23、30；出埃及記 7:7 記摩西見法老時 80 歲；申命記 34:7 記死時 120 歲"]},
-{id:"david",name:"大衛",en:"David",era:"舊約",years:"約主前 1040–970 年（推算）",lifespan:70,birth:"生於伯利恆，耶西最小的兒子",tagline:"牧童、詩人、逃亡者、君王——一顆合神心意的心，也會跌倒。",verse:"耶和華不像人看人，人是看外貌，耶和華是看內心。",verseRef:"撒母耳記上 16:7",intro:"大衛的出生年聖經沒有明記，約主前 1040 年是推算：由所羅門約主前 970 年去世，倒推大衛在位 40 年、登基時 30 歲而得。受膏與打歌利亞時的年齡也未明記，約 15–19 歲是推測。本頁只把聖經明記的數字寫成定數，其餘標為推測。",stages:[
+{id:"david",name:"大衛",en:"David",era:"舊約",years:"約主前 1040–970 年（推算）",lifespan:70,role:"君王 · 詩人",birth:"生於伯利恆，耶西最小的兒子",tagline:"牧童、詩人、逃亡者、君王——一顆合神心意的心，也會跌倒。",verse:"耶和華不像人看人，人是看外貌，耶和華是看內心。",verseRef:"撒母耳記上 16:7",intro:"大衛的出生年聖經沒有明記，約主前 1040 年是推算：由所羅門約主前 970 年去世，倒推大衛在位 40 年、登基時 30 歲而得。受膏與打歌利亞時的年齡也未明記，約 15–19 歲是推測。本頁只把聖經明記的數字寫成定數，其餘標為推測。",stages:[
 {title:"出生與家世",range:"0–約 17 歲 · 伯利恆牧童",events:[
 {age:0,year:"約主前 1040 年（推算）",title:"耶西最小的兒子",text:"大衛生在伯利恆，是耶西的第八個兒子。哥哥們都長大了，只有他還在野地牧羊。",place:"伯利恆",ref:"撒母耳記上 16:10–11；17:12",kind:"經文"},
 {age:15,year:"約 15–19 歲（推測）",title:"在野地受膏",text:"撒母耳奉差去伯利恆膏立新王。耶西的七個兒子都經過，神都說不是。最後找來在野地牧羊的大衛，膏油倒在他頭上，耶和華的靈就大大感動他。",place:"伯利恆",ref:"撒母耳記上 16:1–13",kind:"經文"}]},
@@ -144,7 +178,7 @@ decisions:[
 {age:38,title:"約櫃怎麼運",choice:"第一次用新牛車運約櫃，烏撒伸手扶約櫃被擊殺。大衛懼怕，後來照律法由利未人用槓抬著，歡歡喜喜迎進耶路撒冷。",alt:"另一條路：照自己的方便繼續用牛車。",outcome:"他學會了：敬拜神要照神的方法，不是照自己的方法。",ref:"撒母耳記下 6 章；歷代志上 15 章"},
 {age:50,title:"犯罪之後認罪",choice:"拿單責備之後，大衛沒有狡辯、沒有殺先知滅口，他說：「我得罪耶和華了。」寫下詩篇 51 篇。",alt:"另一條路：王有權力掩蓋一切。",outcome:"孩子還是死了，罪的後果沒有取消；但神稱他為「合我心意的人」，所羅門仍從他而出。",ref:"撒母耳記下 12:13；詩篇 51 篇"}],
 sources:["聖經：撒母耳記上、下，列王紀上 1–2 章，歷代志上，詩篇","年代推算：出生年約主前 1040 年由所羅門約主前 970 年去世倒推，非聖經明記","數字：30 歲登基、在位 40 年見撒母耳記下 5:4–5；希伯崙七年六個月＋耶路撒冷三十三年見撒母耳記下 5:5，故「40 年」為約數，死時約 70 歲"]},
-{id:"peter",name:"彼得",en:"Peter",era:"新約",years:"約主前 1 年–主後 64–68 年（殉道年份為傳統說法）",lifespan:66,birth:"生於伯賽大，加利利的漁夫",tagline:"衝動的漁夫，變成磐石——跌倒過，才懂得堅固弟兄。",verse:"你是彼得，我要把我的召會建造在這磐石上。",verseRef:"馬太福音 16:18",intro:"彼得原名西門，是加利利的漁夫。他的生年聖經沒有明記，約主前 1 年是推算；殉道年份約主後 64–68 年是傳統說法，倒釘十字架更是傳統說法（源於二世紀《彼得行傳》），聖經只暗示他將殉道，未記方式與細節。",stages:[
+{id:"peter",name:"彼得",en:"Peter",era:"新約",years:"約主前 1 年–主後 64–68 年（殉道年份為傳統說法）",lifespan:66,role:"使徒",birth:"生於伯賽大，加利利的漁夫",tagline:"衝動的漁夫，變成磐石——跌倒過，才懂得堅固弟兄。",verse:"你是彼得，我要把我的召會建造在這磐石上。",verseRef:"馬太福音 16:18",intro:"彼得原名西門，是加利利的漁夫。他的生年聖經沒有明記，約主前 1 年是推算；殉道年份約主後 64–68 年是傳統說法，倒釘十字架更是傳統說法（源於二世紀《彼得行傳》），聖經只暗示他將殉道，未記方式與細節。",stages:[
 {title:"出生與家世",range:"0–約 30 歲 · 加利利漁夫",events:[
 {age:0,year:"約主前 1 年（推算）",title:"伯賽大的漁夫",text:"西門生在加利利海邊的伯賽大，父親約拿也是漁夫。他有妻子，岳母曾患熱病得醫治。",place:"伯賽大、迦百農",ref:"約翰福音 1:44；馬可福音 1:29–31",kind:"經文"},
 {age:30,year:"約 30 歲",title:"撇下漁網跟從耶穌",text:"耶穌在加利利海邊看見西門和安得烈撒網，就說：「來跟從我，我要叫你們得人如得魚。」他們立刻撇下網，跟從了他。",place:"加利利海",ref:"馬太福音 4:18–20",kind:"經文"}]},
@@ -172,7 +206,7 @@ decisions:[
 {age:40,title:"走進哥尼流的家",choice:"按猶太規矩，彼得本不該進外邦人的家。但他順服異象，去了。聖靈降在外邦人身上，福音的門打開了。",alt:"另一條路：守住界線，只向猶太人傳福音。",outcome:"召會從此不再是猶太人的召會。一次順服，改寫了福音的版圖。",ref:"使徒行傳 10 章"},
 {age:33,title:"痛哭之後回來",choice:"不認主之後，彼得沒有躲起來不見人。他回到門徒中間，在海邊接受主三次的恢復，重新站起來。",alt:"另一條路：像猶大一樣絕望離開。",outcome:"跌倒沒有成為他的終點。五旬節那天，是他站起來講道。",ref:"約翰福音 21 章；使徒行傳 2 章"}],
 sources:["聖經：四福音書、使徒行傳、彼得前後書","殉道年份：大英百科寫約主後 64 年，維基與多數學者寫 64–68 年，耶柔米、優西比烏寫 67–68 年，本頁寫約 64–68 年","倒釘十字架：傳統說法，源於二世紀《彼得行傳》，聖經未記方式與細節"]},
-{id:"paul",name:"保羅",en:"Paul",era:"新約",years:"約主後 5–10 年–64–67 年（皆為約數，殉道為傳統說法）",lifespan:60,birth:"生於基利家的大數，羅馬公民",tagline:"從逼迫召會的人，到為福音坐監的人——大馬士革路上的光，照了一生。",verse:"我活著就是基督，我死了就有益處。",verseRef:"腓立比書 1:21",intro:"保羅生於大數，生年約主後 5–10 年，是範圍不是定數；大馬士革路上的年份約主後 32–36 年，是推測；殉道約主後 64–67 年在羅馬被斬首，是傳統說法（羅馬公民不釘十字架）。三次旅行佈道的年份按使徒行傳的順序標為約數。",stages:[
+{id:"paul",name:"保羅",en:"Paul",era:"新約",years:"約主後 5–10 年–64–67 年（皆為約數，殉道為傳統說法）",lifespan:60,role:"使徒",birth:"生於基利家的大數，羅馬公民",tagline:"從逼迫召會的人，到為福音坐監的人——大馬士革路上的光，照了一生。",verse:"我活著就是基督，我死了就有益處。",verseRef:"腓立比書 1:21",intro:"保羅生於大數，生年約主後 5–10 年，是範圍不是定數；大馬士革路上的年份約主後 32–36 年，是推測；殉道約主後 64–67 年在羅馬被斬首，是傳統說法（羅馬公民不釘十字架）。三次旅行佈道的年份按使徒行傳的順序標為約數。",stages:[
 {title:"出生與家世",range:"0–約 30 歲 · 法利賽人",events:[
 {age:0,year:"約主後 5–10 年（約數）",title:"生於大數的羅馬公民",text:"保羅生在基利家的大數，出生就是羅馬公民，父親是法利賽人。他原名掃羅，是希伯來人所生的希伯來人。",place:"大數",ref:"使徒行傳 22:3、28；腓立比書 3:5",kind:"經文"},
 {age:15,year:"少年",title:"迦瑪列門下",text:"他在耶路撒冷，在迦瑪列門下受教，按祖宗嚴緊的律法受訓。律法上，他是無可指摘的法利賽人。",place:"耶路撒冷",ref:"使徒行傳 22:3；腓立比書 3:5–6",kind:"經文"},
@@ -199,7 +233,7 @@ decisions:[
 {age:49,title:"過到馬其頓去",choice:"保羅本想往亞西亞、庇推尼去，聖靈都禁止。夜裡看見馬其頓人的異象，他立刻過海。福音第一次踏上歐洲。",alt:"另一條路：照原計畫走，留在小亞細亞。",outcome:"腓立比、帖撒羅尼迦、哥林多的召會因此建立。順服異象，比堅持計畫更重要。",ref:"使徒行傳 16:6–12"},
 {age:57,title:"明知捆鎖，仍上耶路撒冷",choice:"眾人哭著勸他不要上去，保羅說：「我不以性命為念，也不看為寶貴，只要行完我的路程。」",alt:"另一條路：留在以弗所，繼續教導，安全又受敬重。",outcome:"他在耶路撒冷被捕，卻因此一路作見證到羅馬。捆鎖沒有攔住福音，反而成了福音的路。",ref:"使徒行傳 20:22–24；21:13"}],
 sources:["聖經：使徒行傳、羅馬書、哥林多前後書、加拉太書、腓立比書、提摩太後書等保羅書信","生年：約主後 5–10 年為多數資料的範圍，非確切年份；大馬士革路上約主後 32–36 年為推測","殉道：傳統說法約主後 64–67 年在羅馬被斬首（羅馬公民不釘十字架），常見寫法為 67 年"]},
-{id:"augustine",name:"奧古斯丁",en:"Augustine",era:"召會歷史",years:"354 年 11 月 13 日–430 年 8 月 28 日",lifespan:76,birth:"生於北非塔加斯特，母親莫尼加是基督徒",tagline:"「我們的心若不安息在你懷中，便不得安寧。」——從偷梨的少年到希坡主教。",verse:"你為自己造了我們，我們的心若不安息在你懷中，便不得安寧。",verseRef:"《懺悔錄》卷一",intro:"奧古斯丁的生平有他自己寫的《懺悔錄》為證，年代清楚。兩處容易寫錯：受浸是 387 年復活節，不是 386 年（386 年是花園悔改）；主教是 395 年任副主教、396 年繼任，不是 395 年就繼任。本頁按修正後的寫法。",stages:[
+{id:"augustine",name:"奧古斯丁",en:"Augustine",era:"召會歷史",years:"354 年 11 月 13 日–430 年 8 月 28 日",lifespan:76,role:"主教 · 神學家",birth:"生於北非塔加斯特，母親莫尼加是基督徒",tagline:"「我們的心若不安息在你懷中，便不得安寧。」——從偷梨的少年到希坡主教。",verse:"你為自己造了我們，我們的心若不安息在你懷中，便不得安寧。",verseRef:"《懺悔錄》卷一",intro:"奧古斯丁的生平有他自己寫的《懺悔錄》為證，年代清楚。兩處容易寫錯：受浸是 387 年復活節，不是 386 年（386 年是花園悔改）；主教是 395 年任副主教、396 年繼任，不是 395 年就繼任。本頁按修正後的寫法。",stages:[
 {title:"出生與家世",range:"0–16 歲 · 塔加斯特少年",events:[
 {age:0,year:"354 年 11 月 13 日",title:"生於塔加斯特",text:"奧古斯丁生在北非努米底亞的塔加斯特。母親莫尼加是虔誠的基督徒，天天為他禱告；父親帕特里修是異教徒，晚年才信主。",place:"塔加斯特（今阿爾及利亞）",ref:"《懺悔錄》卷一；波西丟《奧古斯丁傳》",kind:"史料"},
 {age:16,year:"370 年",title:"偷梨",text:"十六歲那年，他和一群少年偷了鄰家梨樹上的梨，不是因為餓，也不是因為好吃，只因為「做壞事本身」讓他快樂。多年後他在《懺悔錄》裡細細剖析這件事：人犯罪，愛的不是果子，是罪本身。",place:"塔加斯特",ref:"《懺悔錄》卷二",kind:"史料"}]},
@@ -227,7 +261,7 @@ decisions:[
 {age:32,title:"花園裡的悔改",choice:"他聽見「拿起來，讀吧」，打開羅馬書，讀到「總要披戴主耶穌基督」，就信了。母親莫尼加三十多年的禱告，在那一刻得著答應。",alt:"另一條路：再等一等，「等我更有把握再信」。",outcome:"他後來寫道：「你為自己造了我們，我們的心若不安息在你懷中，便不得安寧。」",ref:"《懺悔錄》卷八"},
 {age:37,title:"回北非服事，而非留在義大利",choice:"受浸後他回到非洲，在希坡牧養。米蘭有更大的舞台、更好的生活，他卻回到故鄉服事。",alt:"另一條路：留在米蘭，作名教授、寫文章。",outcome:"希坡成了他一生的工場，《懺悔錄》與《上帝之城》都在那裡寫成。",ref:"波西丟《奧古斯丁傳》"}],
 sources:["奧古斯丁《懺悔錄》（卷一至九）","波西丟《奧古斯丁傳》","教會史：受浸為 387 年復活節（非 386 年）；主教為 395 年副主教、396 年繼任"]},
-{id:"nee",name:"倪柝聲",en:"Watchman Nee",era:"召會歷史",years:"1903 年 11 月 4 日–1972 年 5 月 30 日",lifespan:68,birth:"生於汕頭，福州長大；原名倪述祖",tagline:"十七歲得救，二十多年盡職，二十年監禁——「基督是我們的生命。」",verse:"基督是我們的生命。",verseRef:"歌羅西書 3:4",intro:"倪柝聲的出生地常被寫錯：他生於汕頭，在福州長大，家世根在福州，不代表出生地在福州。1925 年他改名倪柝聲。被捕是 1952 年 4 月 10 日（地點說法不一，本頁只寫日期）；1956 年 6 月 21 日判刑十五年，刑滿未獲釋，實際在獄約二十年，1972 年 5 月 30 日離世於安徽白茅嶺勞改農場，6 月 1 日火化。",stages:[
+{id:"nee",name:"倪柝聲",en:"Watchman Nee",era:"召會歷史",years:"1903 年 11 月 4 日–1972 年 5 月 30 日",lifespan:68,role:"傳道人 · 作家",birth:"生於汕頭，福州長大；原名倪述祖",tagline:"十七歲得救，二十多年盡職，二十年監禁——「基督是我們的生命。」",verse:"基督是我們的生命。",verseRef:"歌羅西書 3:4",intro:"倪柝聲的出生地常被寫錯：他生於汕頭，在福州長大，家世根在福州，不代表出生地在福州。1925 年他改名倪柝聲。被捕是 1952 年 4 月 10 日（地點說法不一，本頁只寫日期）；1956 年 6 月 21 日判刑十五年，刑滿未獲釋，實際在獄約二十年，1972 年 5 月 30 日離世於安徽白茅嶺勞改農場，6 月 1 日火化。",stages:[
 {title:"出生與家世",range:"0–17 歲 · 汕頭出生，福州長大",events:[
 {age:0,year:"1903 年 11 月 4 日",title:"生於汕頭",text:"倪柝聲生於廣東汕頭，原名倪述祖，在福州長大。父親倪文修是官員，母親倪林和平是基督徒，家裡重視教育，也重視男嗣。",place:"汕頭 → 福州",ref:"傳記；維基百科",kind:"史料"},
 {age:14,year:"1917 年起",title:"聖馬可中學",text:"他在福州聖馬可中學讀書，英文很好，也愛讀書。母親盼望他出人頭地，為他禱告多年。",place:"福州",ref:"傳記",kind:"史料"}]},
@@ -259,6 +293,7 @@ var SECOND_BATCH=[["馬丁路德","Martin Luther","1483–1546","九十五條論
 var PAIRS=[["moses","david","摩西 × 大衛","兩位領袖，兩種起點：一個在宮廷長大，一個在野地牧羊。"],["peter","paul","彼得 × 保羅","同代使徒：一個是漁夫，一個是法利賽人；一個牧養猶太人，一個走向外邦。"],["augustine","nee","奧古斯丁 × 倪柝聲","相隔一千五百年：一個在花園悔改，一個在監獄持守。"]];
 /* ---------- app ---------- */
 var app=document.getElementById("app");
+(function(){var t=null;try{t=localStorage.getItem("life-theme")}catch(e){}if(t==="dark")document.documentElement.setAttribute("data-theme","dark");var b=document.getElementById("theme-btn");if(b)b.onclick=function(){var d=document.documentElement.getAttribute("data-theme")==="dark";if(d){document.documentElement.removeAttribute("data-theme");try{localStorage.setItem("life-theme","light")}catch(e){}}else{document.documentElement.setAttribute("data-theme","dark");try{localStorage.setItem("life-theme","dark")}catch(e){}}}})();
 var state={id:null,age:0,playing:false,speed:1,timer:null,shown:{},cmpA:"peter",cmpB:"paul"};
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
 function byId(id){for(var i=0;i<PEOPLE.length;i++)if(PEOPLE[i].id===id)return PEOPLE[i];return null}
@@ -269,11 +304,15 @@ function evHTML(p,ev,now){var cls=now?"ev now":(state.age>=ev.age?"ev done":"ev"
 function currentStage(p){for(var i=p.stages.length-1;i>=0;i--){var st=p.stages[i];if(st.events.length&&state.age>=st.events[0].age)return st}return p.stages[0]}
 function stopPlay(){state.playing=false;if(state.timer){clearInterval(state.timer);state.timer=null}}
 function startPlay(){if(state.playing)return;var p=byId(state.id);if(!p)return;if(state.age>=p.lifespan){state.age=0;state.shown={}}state.playing=true;state.timer=setInterval(function(){var p2=byId(state.id);if(!p2){stopPlay();return}state.age=Math.min(p2.lifespan,state.age+p2.lifespan/900*state.speed);var ps=p2.pauses;for(var i=0;i<ps.length;i++){if(state.age>=ps[i].age&&!state.shown[ps[i].age]){state.shown[ps[i].age]=1;stopPlay();showPause(p2,ps[i]);renderPerson();return}}if(state.age>=p2.lifespan){stopPlay()}renderPerson()},100)}
-function showPause(p,ps){var key="life-note-"+p.id+"-"+ps.age;var old=ls(key)||"";var bg=document.createElement("div");bg.className="modal-bg";bg.innerHTML='<div class="modal"><div class="small">'+esc(p.name)+' · '+ps.age+' 歲</div><h3>停下來，想一想</h3><p class="serif" style="font-size:19px">'+esc(ps.q)+'</p><p class="muted">'+esc(ps.note)+'</p><textarea id="pause-note" rows="3" placeholder="留下一行字，給這個人，也給自己……">'+esc(old)+'</textarea><div style="display:flex;gap:8px;margin-top:12px"><button class="btn" id="pause-save">存下這行字</button><button class="btn ghost" id="pause-go">繼續他的人生</button></div></div>';document.body.appendChild(bg);document.getElementById("pause-save").onclick=function(){lsSet(key,document.getElementById("pause-note").value);document.getElementById("pause-save").textContent="已存下";renderPerson()};document.getElementById("pause-go").onclick=function(){document.body.removeChild(bg)};bg.onclick=function(e){if(e.target===bg)document.body.removeChild(bg)}}
+function showPause(p,ps){var key="life-note-"+p.id+"-"+ps.age;var old=ls(key)||"";var bg=document.createElement("div");bg.className="modal-bg";bg.innerHTML='<div class="modal"><div class="toprow"><span>暫停片刻</span><span>'+ps.age+' 歲 · '+esc(p.name)+'</span></div><h3>'+esc(ps.q)+'</h3><div class="quote">'+esc(ps.note)+'</div><p class="muted" style="margin-top:12px">請用一行字寫下今年留在心裡的事。</p><textarea id="pause-note" rows="3" placeholder="留下一行字，給這個人，也給自己……">'+esc(old)+'</textarea><div style="display:flex;gap:8px;margin-top:12px"><button class="btn" id="pause-save">留下</button><button class="btn ghost" id="pause-go">繼續他的人生</button></div><p class="small" style="margin-top:14px">這裡依每個人的一生，停在屬於他的年歲，而不是固定的 5、15、30、50、70 歲。</p></div>';document.body.appendChild(bg);document.getElementById("pause-save").onclick=function(){lsSet(key,document.getElementById("pause-note").value);document.getElementById("pause-save").textContent="已存下";renderPerson()};document.getElementById("pause-go").onclick=function(){document.body.removeChild(bg)};bg.onclick=function(e){if(e.target===bg)document.body.removeChild(bg)}}
 function renderPerson(){var p=byId(state.id);if(!p)return;var st=currentStage(p);var prog=Math.round(state.age/p.lifespan*100);var h="";
 h+='<p style="margin:14px 0 0"><a href="#/">← 回人物列表</a></p>';
-h+='<div class="card" style="text-align:center"><span class="tag era">'+p.era+'</span><span class="tag">'+esc(p.years)+'</span><h2 style="font-size:30px;margin:8px 0 0">'+p.name+' <span class="small">'+esc(p.en)+'</span></h2><p class="muted">'+esc(p.birth)+'　·　一生活了 '+p.lifespan+' 歲</p><p class="serif" style="font-size:18px">'+esc(p.tagline)+'</p><p class="muted" style="font-size:15px">「'+esc(p.verse)+'」<br>—— '+esc(p.verseRef)+'</p><p style="text-align:left;font-size:15px">'+esc(p.intro)+'</p></div>';
-h+='<div class="player"><div style="display:flex;justify-content:space-between;align-items:baseline"><span class="age">'+state.age.toFixed(0)+' <small>歲 / '+p.lifespan+' 歲</small></span><span class="muted">'+esc(st.title)+' · '+prog+'%</span></div><input type="range" min="0" max="'+p.lifespan+'" step="0.5" value="'+state.age+'" id="scrub"><div class="row"><button class="btn" id="play-btn">'+(state.playing?"暫停":"▶ 播放他的一生")+'</button><span class="small">速度</span>'+[1,4,16].map(function(s){return '<button class="btn small '+(state.speed===s?"":"ghost")+'" data-speed="'+s+'">'+s+'×</button>'}).join("")+'<span class="small">1× 約 90 秒走完一生</span><button class="btn small ghost" id="replay-btn">↻ 重跑一次</button><button class="btn small ghost" id="showall-btn">'+(state.showAll?"跑一生模式":"顯示全部時間軸")+'</button></div></div>';
+var places={};p.stages.forEach(function(s){s.events.forEach(function(ev){places[ev.place]=1})});var placeCount=Object.keys(places).length;var evCount=p.stages.reduce(function(n,s){return n+s.events.length},0);
+h+='<div class="card cert"><div class="toprow" style="display:flex;justify-content:space-between;color:var(--accent);font-size:13px"><span>人物檔案</span><span>'+p.era+'</span></div><h2 style="font-size:32px;margin:8px 0 0">'+p.name+' <span class="small">'+esc(p.en)+'</span></h2><p class="serif" style="font-size:18px">'+esc(p.tagline)+'</p><p class="muted" style="font-size:15px">「'+esc(p.verse)+'」<br>—— '+esc(p.verseRef)+'</p><div class="fields"><div><b>出生</b>'+esc(p.birth)+'</div><div><b>年代</b>'+esc(p.years)+'</div><div><b>身分</b>'+esc(p.role)+'</div><div><b>壽數</b>'+p.lifespan+' 歲</div></div><p style="text-align:left;font-size:15px;margin-top:14px">'+esc(p.intro)+'</p></div>';
+h+='<div class="card"><div class="stats"><div><b>'+p.lifespan+'</b><span>歲 · 一生的長度</span></div><div><b>'+evCount+'</b><span>個事件</span></div><div><b>'+p.pauses.length+'</b><span>個暫停點</span></div><div><b>'+placeCount+'</b><span>個足跡地點</span></div></div></div>';
+h+='<div class="player"><div style="display:flex;justify-content:space-between;align-items:baseline"><span class="age">'+state.age.toFixed(0)+' <small>歲 / '+p.lifespan+' 歲</small></span><span class="muted">'+esc(st.title)+' · '+prog+'%</span></div><div class="agebar"><i style="width:'+prog+'%"></i></div><div class="muted" style="margin-top:6px">今年的重心：'+esc(st.title)+'</div><input type="range" min="0" max="'+p.lifespan+'" step="0.5" value="'+state.age+'" id="scrub"><div class="row"><button class="btn" id="play-btn">'+(state.playing?"暫停":"▶ 播放他的一生")+'</button><span class="small">速度</span>'+[1,4,16].map(function(s){return '<button class="speed'+(state.speed===s?" on":"")+'" data-speed="'+s+'">'+s+'×</button>'}).join("")+'<span class="small">1× 約 90 秒走完一生</span><button class="btn small ghost" id="replay-btn">↻ 重跑一次</button><button class="btn small ghost" id="next-pause-btn">快轉到下一個暫停點 »</button><button class="btn small ghost" id="showall-btn">'+(state.showAll?"跑一生模式":"顯示全部時間軸")+'</button></div></div>';
+var mapHtml='<div class="card"><h3>人生地圖</h3><p class="muted">一格是一年。走過的填綠色，現在這一年是酒紅框，還沒到的留白。</p><div class="lifemap">';for(var yy=0;yy<p.lifespan;yy++){var cc=yy<Math.floor(state.age)?"done":(yy===Math.floor(state.age)?"now":"");mapHtml+='<i class="'+cc+'"></i>'}mapHtml+='</div><p class="small">已走 '+Math.floor(state.age)+' 年 · 還剩 '+(p.lifespan-Math.floor(state.age))+' 年</p></div>';
+h+=mapHtml;
 p.stages.forEach(function(s){h+='<div class="stage"><h3>'+esc(s.title)+'</h3><div class="range">'+esc(s.range)+'</div></div>';s.events.forEach(function(ev){if(!state.showAll&&state.age<ev.age){h+='<div class="ev" style="opacity:.6"><span class="age-badge">'+ev.age+' 歲</span> · <span class="muted">還沒走到這裡</span><h4>？</h4><p class="muted">把他的一生繼續跑下去，就會看到這一年發生了什麼。</p></div>';return}var now=false;for(var i=0;i<p.stages.length;i++){var evs=p.stages[i].events;for(var j=0;j<evs.length;j++){if(state.age>=evs[j].age){var nx=evs[j+1]||(p.stages[i+1]&&p.stages[i+1].events[0]);if(!nx||state.age<nx.age){now=(evs[j]===ev)}}}}h+=evHTML(p,ev,now)})});
 h+='<div class="card"><h2>人生暫停點</h2><p class="muted">播放到這些年歲時會自動停下來，問你一個問題。也可以直接點開。</p>';
 p.pauses.forEach(function(ps){var saved=ls("life-note-"+p.id+"-"+ps.age);h+='<div class="card pause-card" data-pause="'+ps.age+'" style="margin:10px 0"><span class="pill">'+ps.age+' 歲</span><div class="q">'+esc(ps.q)+'</div>'+(saved?'<div class="saved">你留下的字：'+esc(saved)+'</div>':"")+'</div>'});
@@ -289,26 +328,28 @@ document.getElementById("scrub").oninput=function(e){stopPlay();state.age=parseF
 document.getElementById("play-btn").onclick=function(){if(state.playing){stopPlay();renderPerson()}else{startPlay();renderPerson()}};
 document.getElementById("replay-btn").onclick=function(){stopPlay();state.age=0;state.shown={};startPlay();renderPerson()};
 document.getElementById("showall-btn").onclick=function(){state.showAll=!state.showAll;renderPerson()};
+document.getElementById("next-pause-btn").onclick=function(){var nx=null;for(var k=0;k<p.pauses.length;k++){if(p.pauses[k].age>state.age){nx=p.pauses[k];break}}if(!nx){stopPlay();state.age=p.lifespan;renderPerson();return}state.age=nx.age;state.shown[nx.age]=1;showPause(p,nx);renderPerson()};
 var sb=document.querySelectorAll("[data-speed]");for(var i=0;i<sb.length;i++){sb[i].onclick=function(e){state.speed=parseInt(e.target.getAttribute("data-speed"));renderPerson()}};
 var pc=document.querySelectorAll("[data-pause]");for(var j=0;j<pc.length;j++){pc[j].onclick=function(e){var age=parseFloat(e.currentTarget.getAttribute("data-pause"));for(var k=0;k<p.pauses.length;k++)if(p.pauses[k].age===age){state.shown[age]=1;showPause(p,p.pauses[k]);break}}};
 function renderFinal(){var list=[];try{list=JSON.parse(ls("life-final-"+p.id)||"[]")}catch(e){list=[]}document.getElementById("final-list").innerHTML=list.map(function(t){return '<div class="saved">'+esc(t)+'</div>'}).join("")}
 renderFinal();
 document.getElementById("final-save").onclick=function(){var v=document.getElementById("final-note").value.trim();if(!v)return;var list=[];try{list=JSON.parse(ls("life-final-"+p.id)||"[]")}catch(e){list=[]}list.push(v);lsSet("life-final-"+p.id,JSON.stringify(list));document.getElementById("final-note").value="";renderFinal()};
-var sel=document.getElementById("cmp-sel");sel.value=PEOPLE.filter(function(x){return x.id!==p.id})[0].id;
+var sel=document.getElementById("cmp-sel");var pairPartner=null;PAIRS.forEach(function(pr){if(pr[0]===p.id)pairPartner=pr[1];if(pr[1]===p.id)pairPartner=pr[0]});sel.value=pairPartner||PEOPLE.filter(function(x){return x.id!==p.id})[0].id;
 function renderCmp(){var q=byId(sel.value);if(!q)return;var cols=function(pp){var s="";pp.stages.forEach(function(st){s+='<div class="stage"><h3 style="font-size:16px">'+esc(st.title)+'</h3></div>';st.events.forEach(function(ev){s+='<p style="font-size:14px;margin:8px 0"><b>'+ev.age+' 歲</b>　'+esc(ev.title)+'</p>'})});return s};document.getElementById("cmp-out").innerHTML='<div class="compare"><div class="col"><h3>'+p.name+'</h3>'+cols(p)+'</div><div class="col"><h3>'+q.name+'</h3>'+cols(q)+'</div></div>'}
 sel.onchange=renderCmp;renderCmp();
 window.scrollTo(0,0);
 }
 function renderHome(){var h="";
-h+='<div class="hero"><div class="kicker">你無法選擇生在哪個時代</div><h1>一生</h1><p>六個人的一生，按聖經與史料展開。<br>選一個人，把他的一生走到最後。</p><div class="verse">「耶和華不像人看人，人是看外貌，耶和華是看內心。」<br><span class="small">—— 撒母耳記上 16:7</span></div></div>';
+h+='<div class="hero"><div class="mono kicker">你無法選擇生在哪個時代 · 也無法選擇生在哪個家</div><div class="hero-grid"><div><h1>一<span class="rd">生</span></h1><p>六個人的一生，按聖經與史料展開。選一個人，把他的一生走到最後。</p><p class="small"><b id="born-count" style="color:var(--ink);font-size:16px">0</b> 你打開這個頁面後出生的嬰兒<br><b id="died-count" style="color:var(--ink);font-size:16px">0</b> 同一段時間裡離世的人<br><span class="small">每秒約 4 人出生、約 2 人離世（約數）</span></p></div><div class="card" style="margin-top:8px"><h3>六個人的一生有多長</h3>'+PEOPLE.map(function(pp){return '<div class="bar-row"><span>'+pp.name+'</span><span class="track"><i style="width:'+Math.round(pp.lifespan/120*100)+'%"></i></span><span>'+pp.lifespan+' 歲</span></div>'}).join("")+'<p class="small">摩西 120 歲最長，保羅約 60 歲最短（皆為約數）。</p></div></div><div class="verse">「耶和華不像人看人，人是看外貌，耶和華是看內心。」<br><span class="small">—— 撒母耳記上 16:7</span></div></div>';
 h+='<div class="card"><h2>怎麼走</h2><p style="font-size:15px">1 · 選一個人，或按「隨機抽一生」抽一個　2 · 按播放，看他的一生在約 90 秒裡展開，可以暫停、加速、拖動年齡；還沒走到的年份先鎖住　3 · 到暫停點時停下來想一想，留一行字　4 · 走完後留一句話給他，也可以和另一個人並排對照。</p><p class="small">每段內容都標示出處：經文、史料、推測、傳統說法。不確定的地方不寫成定論。</p></div>';
-h+='<div class="card" style="text-align:center"><h2>不知道要看誰？</h2><p class="muted">像抽籤一樣，隨機抽一個人，把他的一生走完。</p><button class="btn" id="draw-btn">🎲 隨機抽一生</button><div id="draw-out" style="min-height:30px;margin-top:12px"></div><p class="small">從已上線的 6 位中抽 · 抽中後自動開始跑他的一生</p></div>';
+h+='<div class="card" style="text-align:center"><h2>不知道要看誰？</h2><p class="muted">像抽籤一樣，隨機抽一個人，把他的一生走完。</p><button class="btn" id="draw-btn">🎲 隨機抽一生</button><p class="small" style="margin-top:10px">從已上線的 6 位中抽 · 抽中後自動開始跑他的一生</p></div>';
 ["舊約","新約","召會歷史"].forEach(function(era){h+='<h2 style="margin:26px 0 4px">'+era+'</h2><div class="grid">'+PEOPLE.filter(function(p){return p.era===era}).map(function(p){return '<button class="person" data-id="'+p.id+'"><span class="tag era">'+p.era+'</span><div class="name">'+p.name+'</div><div class="en">'+esc(p.en)+' · '+esc(p.years)+'</div><div class="life">一生活了 '+p.lifespan+' 歲 · '+esc(p.birth)+'</div><div class="tagline">'+esc(p.tagline)+'</div></button>'}).join("")+'</div>'});
 h+='<div class="card"><h2>第二批 · 敬請期待</h2><p class="muted">第一版先做上面六位。下面六位正在準備，內容核對好就上線：</p>'+SECOND_BATCH.map(function(b){return '<p style="font-size:15px;margin:8px 0"><b>'+b[0]+'</b> <span class="small">'+b[1]+' · '+b[2]+'</span><br><span class="muted">'+b[3]+'</span></p>'}).join("")+'</div>';
 h+='<div class="card"><h2>為什麼是這六個人</h2><p style="font-size:15px">挑的原則只有一個：聖經敘述夠完整，或傳記、史料夠完整，不靠編造補一生。摩西的三個四十年、大衛的三十歲登基、彼得的三次不認與三次恢復、保羅的三次旅行、奧古斯丁的《懺悔錄》、倪柝聲的二十年監禁——每一處都有出處可查。</p></div>';
 app.innerHTML=h;
 var btns=document.querySelectorAll("[data-id]");for(var i=0;i<btns.length;i++){btns[i].onclick=function(e){location.hash="#/p/"+e.currentTarget.getAttribute("data-id")}};
-var drawBtn=document.getElementById("draw-btn");if(drawBtn){drawBtn.onclick=function(){drawBtn.disabled=true;var out=document.getElementById("draw-out");var names=PEOPLE.map(function(p){return p.name});var picked=PEOPLE[Math.floor(Math.random()*PEOPLE.length)];var n=0;var iv=setInterval(function(){n++;out.innerHTML='<div class="serif" style="font-size:26px">'+names[Math.floor(Math.random()*names.length)]+'</div>';if(n>=16){clearInterval(iv);out.innerHTML='<div class="serif" style="font-size:26px">抽中了：'+picked.name+'</div><p class="muted">'+esc(picked.tagline)+'</p>';setTimeout(function(){window.__autoPlay=1;location.hash="#/p/"+picked.id},1200)}},90)}};
+var drawBtn=document.getElementById("draw-btn");if(drawBtn){drawBtn.onclick=function(){drawBtn.disabled=true;var ov=document.createElement("div");ov.className="drawoverlay";ov.innerHTML='<div class="mono" style="color:var(--teal);font-size:12px;letter-spacing:2px">正在抽一個人</div><div class="big" id="draw-name"></div><div class="cols" id="draw-cols"></div>';document.body.appendChild(ov);var names=PEOPLE.map(function(p){return p.name});var picked=PEOPLE[Math.floor(Math.random()*PEOPLE.length)];var n=0;var nm=document.getElementById("draw-name");var iv=setInterval(function(){n++;nm.textContent=names[Math.floor(Math.random()*names.length)];if(n>=16){clearInterval(iv);nm.textContent=picked.name;document.getElementById("draw-cols").innerHTML='<div><b>時代</b>'+esc(picked.era)+'</div><div><b>出生</b>'+esc(picked.birth)+'</div><div><b>壽數</b>'+picked.lifespan+' 歲</div><div><b>身分</b>'+esc(picked.role)+'</div>';setTimeout(function(){ov.remove();drawBtn.disabled=false;window.__autoPlay=1;location.hash="#/p/"+picked.id},1400)}},90)}};
+var born=0,died=0;var bc=document.getElementById("born-count"),dc=document.getElementById("died-count");if(window.__homeTimer)clearInterval(window.__homeTimer);window.__homeTimer=setInterval(function(){born+=4.3;died+=1.9;if(bc)bc.textContent=Math.floor(born);if(dc)dc.textContent=Math.floor(died)},1000);
 window.scrollTo(0,0);
 }
 function renderCompare(){var h='<div class="hero" style="padding-top:26px"><h1 style="font-size:30px">人物對照</h1><p>同時代的兩個人，並排比較一生。對照以年齡對齊，不以年份對齊。</p></div>';
@@ -325,7 +366,7 @@ PEOPLE.forEach(function(p){h+='<div class="card"><h3>'+p.name+' <span class="sma
 h+='<div class="card"><h2>總說明</h2><p class="small">摩西的絕對年代有早說（約主前 1446 年）與晚說（約主前 13 世紀）兩說並存；大衛出生年約主前 1040 年為推算；彼得、保羅的殉道年份與方式為傳統說法；奧古斯丁受浸為 387 年復活節、396 年繼任主教；倪柝聲生於汕頭、1952 年 4 月 10 日被捕、1972 年 5 月 30 日離世於安徽白茅嶺。</p><p class="small">聖經引文以和合本為主。歷史人物的傳記細節以公開傳記與教會史為準，細節記載不一之處只寫各方一致的部分。</p></div>';
 app.innerHTML=h;window.scrollTo(0,0);
 }
-function route(){stopPlay();var h=location.hash||"#/";if(h.indexOf("#/p/")===0){var id=h.slice(4).split("/")[0];if(byId(id)){state.id=id;state.age=0;state.shown={};state.showAll=false;renderPerson();if(window.__autoPlay){window.__autoPlay=0;startPlay();renderPerson()}return}}if(h.indexOf("#/compare/")===0){var parts=h.slice(10).split("/");if(byId(parts[0])&&byId(parts[1])){renderComparePair(parts[0],parts[1]);return}}if(h==="#/compare"){renderCompare();return}if(h==="#/sources"){renderSources();return}state.id=null;renderHome()}
+function route(){stopPlay();if(window.__homeTimer){clearInterval(window.__homeTimer);window.__homeTimer=null}var ov=document.querySelector(".drawoverlay");if(ov)ov.remove();var h=location.hash||"#/";if(h.indexOf("#/p/")===0){var id=h.slice(4).split("/")[0];if(byId(id)){state.id=id;state.age=0;state.shown={};state.showAll=false;renderPerson();if(window.__autoPlay){window.__autoPlay=0;startPlay();renderPerson()}return}}if(h.indexOf("#/compare/")===0){var parts=h.slice(10).split("/");if(byId(parts[0])&&byId(parts[1])){renderComparePair(parts[0],parts[1]);return}}if(h==="#/compare"){renderCompare();return}if(h==="#/sources"){renderSources();return}state.id=null;renderHome()}
 window.addEventListener("hashchange",route);route();
 </script>
 </body>
