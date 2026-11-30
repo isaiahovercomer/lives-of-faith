@@ -132,6 +132,12 @@ footer{border:1px dashed var(--line);border-radius:8px;margin-top:48px;padding:1
 .chip.sel{background:var(--ink);color:var(--card);border-color:var(--ink)}
 .review-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center;margin:14px 0}
 @media(max-width:560px){.review-grid{grid-template-columns:repeat(2,1fr)}}
+.next-strip{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 10px;scroll-snap-type:x mandatory}
+.next-card{flex:0 0 200px;scroll-snap-align:start;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px;cursor:pointer;color:var(--ink)}
+.next-card.on{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.next-card .nm{font-family:"Songti TC","Noto Serif TC",serif;font-size:20px}
+.next-card .mt{font-size:13px;color:var(--muted);margin-top:4px}
+.next-dots{text-align:center;letter-spacing:4px;color:var(--muted);font-size:14px}
 .review-grid b{display:block;font-family:"Songti TC","Noto Serif TC",serif;font-size:26px;color:var(--ink)}
 .review-grid span{font-size:12px;color:var(--muted)}
 .bar-row{display:grid;grid-template-columns:64px 1fr 44px;gap:8px;align-items:center;font-size:13px;margin:8px 0}
@@ -154,7 +160,7 @@ footer{border:1px dashed var(--line);border-radius:8px;margin-top:48px;padding:1
 <div class="wrap"><footer class="mono" id="site-foot"></footer></div>
 <script>
 "use strict";
-var VERSION="v10.0";
+var VERSION="v11.0";
 /* 資料標籤：經文 / 史料 / 推測 / 傳統說法 / 模擬 —— 不確定的不寫成定論 */
 var PEOPLE=[
 {id:"moses",name:"摩西",en:"Moses",era:"舊約",years:"約主前 15 世紀或 13 世紀（兩說並存）",lifespan:120,role:"先知 · 領袖",birth:"生於埃及，利未人的兒子",tagline:"從法老宮廷到曠野，從曠野到西乃山——一生三個四十年。",verse:"摩西這人極其謙和，勝過地上的眾人。",verseRef:"民數記 12:3",intro:"摩西生在法老下令殺害希伯來男嬰的年代，卻在法老的宮廷長大。他的絕對年代有兩說：按王上 6:1 推算約主前 1446 年（早說），按出埃及記 1:11 蘭塞城推算約主前 13 世紀（晚說）。本頁年齡按聖經明記的三個四十年展開，絕對年份只寫約數。",stages:[
@@ -207,7 +213,7 @@ pauses:[
 {age:17,q:"面對歌利亞，大衛沒有穿掃羅的盔甲，用的是自己牧羊時練熟的機弦。你手邊有什麼「不起眼卻練熟了」的東西？",note:"他用自己的方式上場。"},
 {age:23,q:"逃亡時兩次可以殺掃羅，大衛都住了手。報復的機會擺在眼前時，你會怎麼選？",note:"「我不敢伸手害耶和華的受膏者。」"},
 {age:50,q:"拿單說「你就是那人」的那一刻，大衛認了罪。你上一次認真認錯，是什麼時候？",note:"詩篇 51 篇就是那次認罪寫的。"},
-{age:70,q:"大衛一生有戰功、有詩篇，也有無法收回的錯。臨終時，他囑咐所羅門「遵守耶和華的道」。如果只留一句話，你會留什麼？",note:"約 70 歲，在位四十年。"}],
+{age:70,q:"大衛一生有戰功、有詩篇，也有無法收回的錯。臨終時，他囑咐所羅門「遵守耶和華的道」。你覺得，人到最後，最放心不下的會是什麼？",note:"約 70 歲，在位四十年。"}],
 decisions:[
 {age:23,title:"兩次不殺掃羅",choice:"在隱基底的洞裡、在西弗曠野的營中，大衛都有機會殺掃羅。他只割下掃羅外袍的一角，說：「我不敢伸手害耶和華的受膏者。」",alt:"另一條路：殺了追殺自己的人，立刻登基，結束逃亡。",outcome:"他多逃了幾年，卻保住了自己的手乾淨，也保住了日後作王的正當性。",ref:"撒母耳記上 24、26 章"},
 {age:38,title:"約櫃怎麼運",choice:"第一次用新牛車運約櫃，烏撒伸手扶約櫃被擊殺。大衛懼怕，後來照律法由利未人用槓抬著，歡歡喜喜迎進耶路撒冷。",alt:"另一條路：照自己的方便繼續用牛車。",outcome:"他學會了：敬拜神要照神的方法，不是照自己的方法。",ref:"撒母耳記下 6 章；歷代志上 15 章"},
@@ -235,7 +241,7 @@ pauses:[
 {age:31,q:"認信之後，彼得馬上又攔阻主上十字架，被罵「撒但，退去吧」。你有沒有過「前一刻很屬靈，下一刻就跌倒」的經驗？",note:"同一個人，同一章裡。"},
 {age:33,q:"雞叫以先三次不認主。主轉身看他的那一眼，你覺得是什麼眼神？",note:"他出去痛哭。"},
 {age:33,q:"主三次問「你愛我嗎」，三次託付「餵養我的羊」。你覺得被恢復需要幾次？一次夠嗎？",note:"不認三次，恢復也三次。"},
-{age:66,q:"彼得晚年寫信說：「務要牧養神的群羊。」如果你只能留一句話給下一代，會是什麼？",note:"約主後 64–68 年殉道（傳統）。"}],
+{age:66,q:"彼得晚年寫信說：「務要牧養神的群羊。」你覺得，他為什麼到最後還在掛念群羊？",note:"約主後 64–68 年殉道（傳統）。"}],
 decisions:[
 {age:30,title:"撇下漁網",choice:"耶穌一句「來跟從我」，彼得就撇下網跟從了。他本來可以繼續作加利利海的漁夫，一生衣食無憂。",alt:"另一條路：留在船上，等打魚收成。",outcome:"他成了「得人的漁夫」。跟從的代價是立刻的，果效卻是一生的。",ref:"馬太福音 4:18–20"},
 {age:40,title:"走進哥尼流的家",choice:"按猶太規矩，彼得本不該進外邦人的家。但他順服異象，去了。聖靈降在外邦人身上，福音的門打開了。",alt:"另一條路：守住界線，只向猶太人傳福音。",outcome:"召會從此不再是猶太人的召會。一次順服，改寫了福音的版圖。",ref:"使徒行傳 10 章"},
@@ -2982,7 +2988,7 @@ pauses:[
 {age:32,q:"他起初喝令復興聚會安靜，後來認出是神在作工。你有沒有差點攔阻一件好事，只因為它不合你的規矩？",note:"1860 年，伍斯特復興。"},
 {age:51,q:"失聲兩年不能講道，他改用寫作。你的「聲音」被拿走時，你還有什麼可以給人？",note:"約 1879 年，喉疾失聲。"},
 {age:61,q:"六十一歲還創辦差會。你覺得幾歲才算「可以退休不管事了」？",note:"1889 年，南非總差會。"},
-{age:88,q:"他一生講的只有一件事：基督活在你裡面。如果只留一句話，你會留哪一句？",note:"1917 年 1 月 18 日，威靈頓。"}],
+{age:88,q:"他一生講的只有一件事：基督活在你裡面。你覺得，一個人一輩子只講一件事，是窄了，還是深了？",note:"1917 年 1 月 18 日，威靈頓。"}],
 decisions:[
 {age:20,title:"回到南非邊疆服事",choice:"受按立後，他沒有留在歐洲作牧師，回到南非，服事奧蘭治河一帶的拓荒者，教區大到要騎馬走幾天。",alt:"另一條路：留在蘇格蘭或荷蘭，在文明的城市牧會。",outcome:"他一生都在南非，成了南非召會最有影響力的牧者。",ref:"維基百科 Andrew Murray (minister)"},
 {age:32,title:"復興中從攔阻到順服",choice:"伍斯特復興聚會上眾人同聲禱告，他起初喝令安靜，隨即認出是神在作工，收回成命，讓聚會繼續。",alt:"另一條路：堅持秩序，把聚會壓下來，維持自己的權威。",outcome:"復興繼續蔓延，他一生都以這次教訓提醒自己：不要攔阻神。",ref:"BiblicalTraining；Mannafest 傳記"},
@@ -4594,7 +4600,7 @@ pauses:[
 {age:18,q:"年輕的烏西雅定意尋求神，神就使他亨通。你年輕時尋求過什麼？亨通了之後，你還尋求嗎？",note:"撒迦利亞教訓他要敬畏神。"},
 {age:45,q:"他的名聲傳到埃及，軍隊三十多萬，器械精良。你有沒有「甚是強盛」的時候？那時候你最怕失去什麼？",note:"「他得了非常的幫助，甚是強盛。」"},
 {age:60,q:"強盛起來就心高氣傲，連祭司都攔不住他。你成功之後，有沒有覺得「連聖殿的規矩也不適用於我」？",note:"八十個祭司跟進去阻擋他。"},
-{age:68,q:"他死的時候，人只記得一句話：「他是長大痲瘋的。」如果一生只留一句話給後人，你希望是哪一句？",note:"葬在王陵的田間，不在王陵裡面。"}],
+{age:68,q:"他死的時候，人只記得一句話：「他是長大痲瘋的。」你覺得，人最後被記住的，會是功勞，還是結局？",note:"葬在王陵的田間，不在王陵裡面。"}],
 decisions:[
 {age:18,title:"定意尋求神",choice:"他定意尋求神，聽從撒迦利亞的教訓，敬畏神。",alt:"像父親亞瑪謝晚年那樣：亞瑪謝起初行正事，後來卻拜以東的神像。",outcome:"他尋求耶和華，神就使他亨通，國勢強盛。",ref:"代下 26:5；25:14"},
 {age:60,title:"擅入聖殿燒香",choice:"他進耶和華的殿，要在香壇上燒香，祭司阻擋他，他就向祭司發怒。",alt:"聽祭司的話退出來：燒香是亞倫子孫祭司的職分，不是王的事。",outcome:"他發怒的時候，額上就發出大痲瘋，直到死日獨居別宮。",ref:"代下 26:16–21"},
@@ -10830,7 +10836,7 @@ pauses:[
 {age:40,q:"他是亞細亞第一個信主的人——第一個，意思是當時身邊還沒有人跟他一樣。你信主的時候，身邊有人同行嗎？",note:"初結的果子，意即第一批收成。"},
 {age:45,q:"保羅還沒到過羅馬，卻在信裡一一問安，連以拜尼土的老底都記得。有人這樣記得你嗎？你這樣記得過誰嗎？",note:"羅馬書 16 章是一封很長的問安。"},
 {age:52,q:"逼迫來的時候，聚會只能在暗中進行。如果公開聚會要付代價，你還會去嗎？",note:"尼祿逼迫約在主後 64 年。（模擬場景）"},
-{age:65,q:"他一生只留下一句話：亞細亞初結的果子。如果一生只留一句話給後人，你希望是哪一句？",note:"聖經只記了他這一個身分。"}],
+{age:65,q:"他一生只留下一句話：亞細亞初結的果子。你覺得，一個身分，能不能就是一生？",note:"聖經只記了他這一個身分。"}],
 decisions:[
 {age:40,title:"聽見福音就信了（模擬）",choice:"在推喇奴學房聽見保羅講道，他信了，成了亞細亞第一個信主的人。",alt:"聽聽就算了：商人見多識廣，什麼道理都聽過一點。",outcome:"他成了初結的果子，保羅多年後寫信還記得他。（模擬）",ref:"羅馬書 16:5；使徒行傳 19:9–10"},
 {age:43,title:"把家打開作聚會之處（模擬）",choice:"他把自己的家打開，讓弟兄姊妹在其中聚會，也接待往來的同工。",alt:"把家留給自己：聚會的人多了，總有麻煩與風險。",outcome:"他的家成了召會的所在，保羅問安時先問他家中的召會。（模擬）",ref:"羅馬書 16:5（背景）"},
@@ -11069,7 +11075,7 @@ pauses:[
 {age:18,q:"他大約在青年時信了主。你信主的時候幾歲？那一年，你的人生轉了什麼彎？",note:"羅馬的召會在保羅去之前就已經存在了。（模擬場景）"},
 {age:37,q:"保羅問安時說「尼利亞和他姊妹」——他姊妹連名字都沒留下。你身邊有沒有這樣的人：默默服事，連名字都沒人記得？",note:"聖經記得他，也記得他身邊的人。"},
 {age:44,q:"尼祿逼迫來了，聚會變得危險。如果聚會要冒生命危險，你還去嗎？",note:"羅馬城大火之後，基督徒成了代罪羔羊。（模擬場景）"},
-{age:65,q:"他離世時什麼都沒留下，只有一句問安。如果一生只留一句話給後人，你希望那句話是什麼？",note:"一句問安，勝過許多自傳。"}],
+{age:65,q:"他離世時什麼都沒留下，只有一句問安。你覺得，一句問安，為什麼勝過許多自傳？",note:"一句問安，勝過許多自傳。"}],
 decisions:[
 {age:18,title:"在羅馬信主，加入家庭聚會（模擬）",choice:"聽見福音就信了，加入羅馬家中聚會的弟兄姊妹中間，過起聚會的生活。",alt:"留在原來的生活裡：羅馬城什麼都有，信主反倒要付代價。",outcome:"他成了保羅寫信問安的對象，名字留在羅馬書裡。",ref:"羅馬書 16:15"},
 {age:28,title:"在家中接待弟兄姊妹（模擬）",choice:"把家打開，接待來往的同工與弟兄姊妹，飯桌成了聚會的地方。",alt:"把家關起來：羅馬城人來人往，接待陌生人有風險。",outcome:"羅馬的召會就是在一個一個這樣的家裡長大的。",ref:"羅馬書 16:3–5"},
@@ -12471,7 +12477,7 @@ decisions:[
 {age:239,year:"239 歲",title:"法勒去世",text:"法勒生拉吳之後又活了二百零九年，共活了二百三十九歲，就死了。聖經沒有記他的葬地，只記下這個數字。",place:"美索不達米亞",ref:"創世記 11:19",kind:"經文"}]}],
 pauses:[
 {age:0,q:"法勒的名字意思是「分開」，一生就背著這個名字。你覺得名字會影響一個人的一生嗎？你的名字有什麼意思？",note:"聖經只記他的名字與壽數，名字本身就是他留下的信息。"},
-{age:30,q:"家譜裡他只有一句話：三十歲生拉吳。如果一生只留一句話給後人，你希望那句話寫什麼？",note:"一句話，也可以是一生的錨點。"},
+{age:30,q:"家譜裡他只有一句話：三十歲生拉吳。你覺得，一句話，也可以是一生的錨點嗎？",note:"一句話，也可以是一生的錨點。"},
 {age:50,q:"「在他日子，天下的人分開了。」你經歷過一次「分開」嗎？是人群散了，還是家裡散了？",note:"分開的原因聖經沒有明說，本頁不作定論。"},
 {age:100,q:"到了百歲，法勒成了族中的長者。你家裡有沒有一位百歲或高齡的長輩？你向他問過什麼？",note:"（模擬場景）長者的記憶，就是那個時代的歷史。"},
 {age:239,q:"他活了 239 歲，聖經只用兩節寫完他。長壽和被記住，哪一個更重要？",note:"壽數明記在創 11:19。"}],
@@ -14198,7 +14204,7 @@ pauses:[
 {age:0,q:"約珥一出生就是「撒母耳的兒子」，這個身分是光環還是重擔？你身上有沒有一個從父親來的標籤，你甩不掉也活不出來？",note:"他的名字意思是「耶和華是神」。"},
 {age:12,q:"他在拉瑪看父親巡行審判，看了十幾年。你小時候看父母做事，學到的是他們的優點，還是他們的盲點？",note:"（模擬場景）撒母耳每年巡行四城審判。"},
 {age:30,q:"父親把他派到最南邊的別是巴，離家很遠、沒人管。你有沒有在一個「沒人管」的地方，才發現自己原來的樣子？",note:"別是巴離拉瑪約一百公里。"},
-{age:38,q:"聖經對約珥一生的評價只有一句話：貪圖財利，收受賄賂。如果一生只留一句話給後人，你希望那句話寫什麼？",note:"撒母耳記上 8:3。"},
+{age:38,q:"聖經對約珥一生的評價只有一句話：貪圖財利，收受賄賂。你覺得，父親的榮耀，兒子守得住嗎？",note:"撒母耳記上 8:3。"},
 {age:40,q:"因為兩個兒子不行道，長老要求立王，整個國家的制度因此改變。一個人的失敗，真的能改寫一個民族的路嗎？",note:"以色列從士師時代進入王國時代。"}],
 decisions:[
 {age:30,title:"接受別是巴士師的任命",choice:"父親立他作士師，他就去了別是巴，坐在審判的座位上。",alt:"推辭任命：他知道自己沒有父親那樣的威望與敬虔。",outcome:"他成了以色列南方的士師，卻沒有行父親的道。",ref:"撒母耳記上 8:1–2"},
@@ -14691,7 +14697,7 @@ pauses:[
 {age:38,q:"大衛叫他回去，他卻說：你在哪裡，我也在哪裡。你有沒有跟過一個人，不是因為有利可圖，而是因為認他這個人？",note:"他到耶路撒冷才不久，就遇上叛亂。"},
 {age:38,q:"「或是死，或是活，僕人必在那裡。」你說過這麼重的話嗎？說過之後，你守住了嗎？",note:"這是他對大衛起的誓。"},
 {age:40,q:"大衛把三分之一的軍隊交給一個外邦人。你會把這麼重要的事，交給一個「外人」嗎？",note:"約押、亞比篩、以太，各領一隊。"},
-{age:50,q:"聖經沒有記以太的結局，只記他的忠心。如果一生只留一句話給後人，你希望是哪一句？",note:"他的結局未記，忠心卻被記下來。"}],
+{age:50,q:"聖經沒有記以太的結局，只記他的忠心。你覺得，結局沒被記下來，忠心還算數嗎？",note:"他的結局未記，忠心卻被記下來。"}],
 decisions:[
 {age:38,title:"不回去，選擇跟著逃亡的大衛",choice:"大衛叫他回耶路撒冷去，他卻起誓跟隨，帶著六百人過汲淪溪，往曠野去。",alt:"回去：他剛到耶路撒冷，沒有根基，回去投靠押沙龍更划算。",outcome:"他成了大衛最信任的將領之一，統領三分之一的軍隊。",ref:"撒母耳記下 15:19–22"},
 {age:40,title:"接受統領三分之一軍隊的任命",choice:"他接受大衛的任命，與約押、亞比篩並列，帶兵出戰。",alt:"推辭：他是外邦人，統領以色列軍隊，難免有人不服。",outcome:"他在以法蓮樹林裡打了勝仗，押沙龍的叛亂就此平定。",ref:"撒母耳記下 18:2、6–8"},
@@ -17163,7 +17169,7 @@ pauses:[
 {age:20,q:"他二十歲就開了自己的學房。你有沒有一樣手藝或學問，是你想開門教人的？（模擬場景）",note:"學房是當時城裡講學論道的地方。（模擬場景）"},
 {age:32,q:"保羅要借你的學房，天天在裡面講你沒聽過的道，你借不借？借出去的東西，還是你的嗎？",note:"保羅在會堂被毀謗，才轉到學房裡。"},
 {age:33,q:"兩年之久，亞西亞都聽見了主的道。你有沒有一個地方，是你天天去、別人天天聽見你的地方？",note:"徒 19:10。"},
-{age:55,q:"他只在聖經裡出現一次，名字卻留了下來。如果一生只留一句話給後人，你希望那句話是什麼？",note:"他的學房成了福音的據點。"}],
+{age:55,q:"他只在聖經裡出現一次，名字卻留了下來。你覺得，被記住一次，夠不夠？",note:"他的學房成了福音的據點。"}],
 decisions:[
 {age:32,title:"把學房借給保羅",choice:"保羅被會堂趕出來，他把學房借了出去，讓保羅帶著門徒在裡面天天辯論。",alt:"拒絕：保羅在會堂裡已經惹了麻煩，借學房給他，自己的名聲與生意都可能受累。",outcome:"兩年之久，亞西亞的人都聽見了主的道。",ref:"使徒行傳 19:8–10"},
 {age:20,title:"在以弗所開學房（模擬）",choice:"他學成之後沒有離開家鄉，在以弗所開了一間學房，收學生、講修辭。",alt:"到羅馬或雅典去：更大的城市有更多的學生與名聲。",outcome:"多年以後，正是這間留在以弗所的學房，成了福音的據點。",ref:"徒 19:9（背景）"},
@@ -17668,7 +17674,7 @@ pauses:[
 {age:45,q:"福音傳到羅馬，沒有人知道是誰第一個帶去的。你信主，是誰帶你去的？那個人現在在哪裡？",note:"福音很早就到了羅馬。（模擬場景）"},
 {age:49,q:"皇帝一道命令，她就得離開住了大半輩子的城。如果明天要你離開你的家、你的召會，你最捨不得什麼？",note:"革老丟約在主後 49 年驅逐猶太人離開羅馬。"},
 {age:57,q:"保羅沒見過她，卻記得她「多受勞苦」。有人這樣記得你的勞苦嗎？你記得過誰的勞苦？",note:"羅馬書 16 章是一封很長的問安。"},
-{age:60,q:"她一生只留下一句話：為你們多受勞苦。如果一生只留一句話給後人，你希望是哪一句？",note:"聖經只記了她這一個身分。"}],
+{age:60,q:"她一生只留下一句話：為你們多受勞苦。你覺得，勞苦被記下來，算不算一種獎賞？",note:"聖經只記了她這一個身分。"}],
 decisions:[
 {age:45,title:"聽見福音就信了（模擬）",choice:"在羅馬的聚會中聽見福音，她信了，從此把日子交給了主和弟兄姊妹。",alt:"聽聽就算了：羅馬什麼道理都有，不缺多一個神。",outcome:"她成了羅馬召會的一員，保羅多年後寫信還記得她的勞苦。（模擬）",ref:"羅馬書 16:6（背景）"},
 {age:49,title:"被逐時離開羅馬（模擬）",choice:"驅逐令下來，她收拾行囊離開羅馬，到外地去，等候可以回來的日子。",alt:"留下來躲藏：也有人冒險留下，但隨時可能被抓。",outcome:"她在外地住了幾年，革老丟死後才回到羅馬。（模擬）",ref:"使徒行傳 18:2（背景）"},
@@ -17692,7 +17698,7 @@ pauses:[
 {age:45,q:"羅馬召會沒有自己的會堂，只能在各人的家裡聚會。你的召會是在什麼地方聚會的？地方重要嗎？",note:"初代召會多在信徒家中聚會。（模擬場景）"},
 {age:57,q:"保羅稱他為「與我們同工的」——不是「幫忙的」，是「同工」。有人這樣稱呼過你嗎？你配得上這四個字嗎？",note:"保羅輕易不這樣稱呼人。"},
 {age:64,q:"逼迫來的時候，聚會只能在暗中進行。如果公開聚會要付代價，你還會去嗎？",note:"尼祿逼迫約在主後 64 年。（模擬場景）"},
-{age:65,q:"他一生只留下一句話：與我們同工的。如果一生只留一句話給後人，你希望是哪一句？",note:"聖經只記了他這一個身分。"}],
+{age:65,q:"他一生只留下一句話：與我們同工的。你覺得，「同工」這兩個字，重不重？",note:"聖經只記了他這一個身分。"}],
 decisions:[
 {age:45,title:"聽見福音就進到召會（模擬）",choice:"在羅馬的聚會中聽見福音，他信了，從此把日子交給召會的弟兄姊妹。",alt:"聽聽就算了：羅馬什麼道理都有，不缺多一個神。",outcome:"他成了羅馬召會的一員，後來被保羅稱為同工。（模擬）",ref:"羅馬書 16:9（背景）"},
 {age:50,title:"與往來的同工一同服事（模擬）",choice:"保羅的同工來到羅馬，他接待他們，與他們一同服事弟兄姊妹。",alt:"只顧自己的家：往來的人來來去去，何必多管。",outcome:"他與保羅的同工有了交情，保羅寫信時才會記得他。（模擬）",ref:"羅馬書 16:3–5、9（背景）"},
@@ -17716,7 +17722,7 @@ pauses:[
 {age:55,q:"他經過了一場試驗，聖經卻沒說是什麼試驗。你經過的試驗是什麼？有人知道你經過了嗎？",note:"「經過試驗」就是受過試煉仍站得住。"},
 {age:57,q:"保羅稱他為「在基督裡經過試驗的」——試驗不是他的羞恥，是他的勳章。你的試驗，有一天會變成勳章嗎？",note:"像金子過了火。"},
 {age:60,q:"他自己經過試驗，就懂得扶持正在受試的人。你受過的苦，有沒有變成你幫助別人的本錢？",note:"扶持初信的人。（模擬場景）"},
-{age:65,q:"他一生只留下一句話：在基督裡經過試驗的。如果一生只留一句話給後人，你希望是哪一句？",note:"聖經只記了他這一個身分。"}],
+{age:65,q:"他一生只留下一句話：在基督裡經過試驗的。你覺得，經過試驗，是不是比沒有試驗更可貴？",note:"聖經只記了他這一個身分。"}],
 decisions:[
 {age:45,title:"聽見福音就信了（模擬）",choice:"在羅馬的聚會中聽見福音，他信了，把買賣的事放下一邊，開始把時間花在弟兄姊妹身上。",alt:"聽聽就算了：走南闖北的人，什麼道理都聽過一點。",outcome:"他成了羅馬召會的一員，後來被保羅稱為經過試驗的。（模擬）",ref:"羅馬書 16:10（背景）"},
 {age:55,title:"患難中沒有離開（模擬）",choice:"患難臨到，他沒有離開召會，也沒有離開主，患難過後仍站在弟兄姊妹中間。",alt:"離開一陣子再說：等風頭過去，回來也不遲。",outcome:"人們看他仍在，這就是保羅所說的「經過試驗」。（模擬）",ref:"羅馬書 16:10（背景）"},
@@ -17740,7 +17746,7 @@ pauses:[
 {age:20,q:"姊妹二人一起長大，一起學紡織、料理家務。你和你的兄弟姊妹，一起做過什麼事？",note:"土非拿是姊姊，凡事帶頭。（模擬場景）"},
 {age:40,q:"姊妹二人一同信主——同一個家，同一天，信了同一個主。你的家人裡，有人和你一起信主嗎？",note:"從前一起操持家務，如今一起服事召會。（模擬場景）"},
 {age:55,q:"保羅稱她「在主裡勞苦」——勞苦不是白費，是被記得的。你的勞苦，有人記得嗎？",note:"她與妹妹的名字並列在同一節裡。"},
-{age:60,q:"她一生只留下一句話：在主裡勞苦。如果一生只留一句話給後人，你希望是哪一句？",note:"聖經只記了她這一個身分。"}],
+{age:60,q:"她一生只留下一句話：在主裡勞苦。你覺得，在主裡的勞苦，和一般的勞苦有什麼不同？",note:"聖經只記了她這一個身分。"}],
 decisions:[
 {age:40,title:"與妹妹一同信主（模擬）",choice:"在羅馬的聚會中聽見福音，姊妹二人一同信了，從此把日子交給主和召會。",alt:"各信各的：一個人信就夠了，何必兩個人都去。",outcome:"姊妹二人成了羅馬召會的服事者，保羅寫信時一次問候兩人。（模擬）",ref:"羅馬書 16:12（背景）"},
 {age:50,title:"服事婦女與孩童（模擬）",choice:"她照顧召會中的婦女與孩童，教年輕的婦人持家，陪孩子們認字。",alt:"只顧自己的家：服事人家的孩子，又累又沒有人謝。",outcome:"這些事沒有人寫下來，但保羅記得她在主裡勞苦。（模擬）",ref:"羅馬書 16:12（背景）"},
@@ -17764,7 +17770,7 @@ pauses:[
 {age:20,q:"她跟著姊姊學紡織、料理家務。你年輕時跟誰學過手藝？那個人教你的，你現在還在用嗎？",note:"羅馬平民婦女的日子。（模擬場景）"},
 {age:40,q:"姊妹二人一同信主——同一個家，同一天，信了同一個主。你的家人裡，有人和你一起信主嗎？",note:"從前一起操持家務，如今一起服事召會。（模擬場景）"},
 {age:55,q:"保羅稱她「在主裡勞苦」——勞苦不是白費，是被記得的。你的勞苦，有人記得嗎？",note:"她與姊姊的名字並列在同一節裡。"},
-{age:60,q:"她一生只留下一句話：在主裡勞苦。如果一生只留一句話給後人，你希望是哪一句？",note:"聖經只記了她這一個身分。"}],
+{age:60,q:"她一生只留下一句話：在主裡勞苦。你覺得，兩姐妹同一個評價，是巧合，還是她們真的走同一條路？",note:"聖經只記了她這一個身分。"}],
 decisions:[
 {age:40,title:"與姊姊一同信主（模擬）",choice:"在羅馬的聚會中聽見福音，姊妹二人一同信了，從此把日子交給主和召會。",alt:"各信各的：一個人信就夠了，何必兩個人都去。",outcome:"姊妹二人成了羅馬召會的服事者，保羅寫信時一次問候兩人。（模擬）",ref:"羅馬書 16:12（背景）"},
 {age:50,title:"專管接待外來的同工（模擬）",choice:"外地來的同工到了羅馬，她為他們預備住處與飲食，把家打開給客旅。",alt:"只顧自己的家：接待客旅又花錢又麻煩，何必呢。",outcome:"初代召會沒有旅館，客旅的安身之處就是弟兄姊妹的家；她的家成了其中一個。（模擬）",ref:"羅馬書 16:12（背景）"},
@@ -17788,7 +17794,7 @@ pauses:[
 {age:50,q:"她照顧生病的人，為坐監的人送飯——這些事又髒又累，沒有人看見。你做過沒有人看見的好事嗎？",note:"這就是保羅所說的「多受勞苦」。（模擬場景）"},
 {age:57,q:"在整章問安中，只有她一人同時得了「親愛的」與「多受勞苦」兩個稱呼。你希望別人用哪兩個詞來記得你？",note:"羅馬書 16 章是一封很長的問安。"},
 {age:64,q:"逼迫來的時候，她冒險去探望受逼迫的家庭。如果幫助別人要冒險，你還會去嗎？",note:"尼祿逼迫約在主後 64 年。（模擬場景）"},
-{age:65,q:"她一生只留下一句話：親愛的，多受勞苦。如果一生只留一句話給後人，你希望是哪一句？",note:"聖經只記了她這一個身分。"}],
+{age:65,q:"她一生只留下一句話：親愛的，多受勞苦。你覺得，「親愛的」這三個字，是保羅隨便寫的嗎？",note:"聖經只記了她這一個身分。"}],
 decisions:[
 {age:40,title:"聽見福音就信了（模擬）",choice:"在羅馬的聚會中聽見福音，她信了，把家打開，也把手伸出去，開始照顧需要幫助的人。",alt:"聽聽就算了：羅馬什麼道理都有，不缺多一個神。",outcome:"她成了羅馬召會的一員，後來被保羅稱為親愛的、多受勞苦的。（模擬）",ref:"羅馬書 16:12（背景）"},
 {age:50,title:"照顧病患與坐監的人（模擬）",choice:"她照顧生病的人，為坐監的弟兄姊妹送飯，做了許多年。",alt:"只顧自己的家：這些事又髒又累，沒有人看見。",outcome:"保羅記得她「多受勞苦」，在問安中特別提她。（模擬）",ref:"羅馬書 16:12（背景）"},
@@ -17812,7 +17818,7 @@ pauses:[
 {age:25,q:"按傳統說法，他的父親替耶穌背了十字架——被強迫的，卻成了全家蒙福的開始。你有沒有被強迫做過一件事，後來發現那是福氣？",note:"此說出自召會傳統，聖經未明記，不作定論。"},
 {age:52,q:"保羅稱他「在主裡蒙揀選的」——這話也可以用在每一個信主的人身上。你覺得自己是蒙揀選的嗎？為什麼？",note:"保羅單單這樣稱呼他。"},
 {age:55,q:"他的母親待保羅如同自己的母親。保羅在各地奔走，有這樣一位母親待他，是多大的安慰。你生命中有這樣的「母親」嗎？",note:"保羅說：他的母親就是我的母親。"},
-{age:65,q:"他一生只留下一句話：在主裡蒙揀選的。如果一生只留一句話給後人，你希望是哪一句？",note:"聖經只記了他這一個身分。"}],
+{age:65,q:"他一生只留下一句話：在主裡蒙揀選的。你覺得，蒙揀選，是起點，還是終點？",note:"聖經只記了他這一個身分。"}],
 decisions:[
 {age:30,title:"舉家遷往羅馬（模擬）",choice:"西門一家離開古利奈，遷往羅馬，在帝國的心臟安下家來。",alt:"留在古利奈：那裡是家鄉，親族、產業都在那裡。",outcome:"多年後保羅在羅馬書中問魯孚安，說明他那時已住在羅馬。（模擬）",ref:"羅馬書 16:13（背景）"},
 {age:45,title:"在羅馬的召會中聚會（模擬）",choice:"他進到羅馬的召會，與弟兄姊妹一同擘餅、禱告，他的母親也在召會中照顧年輕的同工。",alt:"只顧自己的家：聚會的人多了，總有麻煩與風險。",outcome:"保羅寫信時記得他，也記得他的母親。（模擬）",ref:"羅馬書 16:13（背景）"},
@@ -17836,7 +17842,7 @@ pauses:[
 {age:40,q:"她的家成了聚會的地方，家裡的人也一同信了。你的家，有人因為你信主嗎？",note:"初代召會多在信徒家中聚會。（模擬場景）"},
 {age:50,q:"召會起了紛爭，她家裡的人天天看在眼裡。你在召會裡看過紛爭嗎？你當時做了什麼？",note:"有人說我是屬保羅的，有人說我是屬亞波羅的。"},
 {age:53,q:"她家裡的人把紛爭告訴了保羅——告狀，還是求救？你分得清這兩者的分別嗎？",note:"保羅在哥林多前書開頭就提這件事。"},
-{age:60,q:"她一生只留下一句話：她家裡的人報告了紛爭。如果一生只留一句話給後人，你希望是哪一句？",note:"聖經只記了她這一個身分。"}],
+{age:60,q:"她一生只留下一句話：她家裡的人報告了紛爭。你覺得，報告紛爭的人，是告狀，還是愛召會？",note:"聖經只記了她這一個身分。"}],
 decisions:[
 {age:40,title:"把家打開作聚會之處（模擬）",choice:"她信了主，把家打開，讓弟兄姊妹在其中聚會，家裡的人也一同信了。",alt:"把家留給自己：聚會的人多了，總有麻煩與花費。",outcome:"她的家成了哥林多召會聚會的地方之一，也成了後來消息的來源。（模擬）",ref:"哥林多前書 1:11（背景）"},
 {age:53,title:"讓家裡的人向保羅報告紛爭（模擬）",choice:"召會起了紛爭，她讓家裡的人到以弗所見保羅，把實情告訴他，求他寫信勸勉。",alt:"家醜不外揚：召會的事，關起門來自己解決。",outcome:"保羅寫了哥林多前書，開頭就勸弟兄姊妹不要分黨，要同心合意。（模擬）",ref:"哥林多前書 1:11"},
@@ -17885,7 +17891,7 @@ pauses:[
 {age:50,q:"保羅在哥林多住了一年半，許多人信了主。你信主，是誰帶你去的？那個人現在在哪裡？",note:"福音在哥林多傳開的時候。（模擬場景）"},
 {age:55,q:"他走了幾百里路到以弗所去探望保羅，只為補足召會的短缺。你上一次專程去探望一個人，是什麼時候？",note:"保羅說：他們補上了你們待我有不及之處。"},
 {age:56,q:"保羅的回信帶回哥林多，在聚會中當眾宣讀——信裡也提到了他的名字。當眾被點名表揚，你受得了嗎？",note:"三人是否把信帶回去，聖經未明記。"},
-{age:65,q:"他一生只留下一句話：他們補上了你們待我有不及之處。如果一生只留一句話給後人，你希望是哪一句？",note:"聖經只記了他這一個身分。"}],
+{age:65,q:"他一生只留下一句話：他們補上了你們待我有不及之處。你覺得，補上別人的不及，算不算一種服事？",note:"聖經只記了他這一個身分。"}],
 decisions:[
 {age:50,title:"保羅來時信了主（模擬）",choice:"保羅在哥林多傳講福音，他信了，進到召會，與弟兄姊妹一同聚會。",alt:"聽聽就算了：哥林多什麼道理都有，不缺多一個神。",outcome:"他成了哥林多召會的一員，後來與司提反家、亞該古一同去見保羅。（模擬）",ref:"使徒行傳 18:1–11（背景）"},
 {age:55,title:"遠赴以弗所探望保羅",choice:"他與司提反家、亞該古三人走了幾百里路，到以弗所見保羅，補足哥林多召會的短缺。",alt:"寫封信去就好：路遠又花錢，何必親自去。",outcome:"保羅說：他們使我和你們的心都得了安慰。",ref:"哥林多前書 16:17–18"},
@@ -18208,7 +18214,7 @@ pauses:[
 {age:40,q:"她自稱先知，人就聽她的。一個人自稱有從神來的話，你怎麼分辨是真是假？",note:"啟示錄 2:20。"},
 {age:45,q:"她的教導等於說：祭肉可以吃，宴樂可以享。你有沒有聽過一句話，讓你覺得「原來這樣也可以」？",note:"行會筵席是推雅推喇信徒每天的試探。"},
 {age:50,q:"主給了她悔改的機會。主給你的機會，你抓住了嗎？還是在等下一個？",note:"啟示錄 2:21。"},
-{age:60,q:"她的結局聖經沒有記載，只留下鑑戒。如果一生只留一句話給後人，你希望那句話是稱讚還是鑑戒？",note:"啟示錄 2:22–23。"}],
+{age:60,q:"她的結局聖經沒有記載，只留下鑑戒。你覺得，鑑戒和稱讚，哪一個更能叫人警醒？",note:"啟示錄 2:22–23。"}],
 decisions:[
 {age:40,title:"自稱先知，起來教導",choice:"她自稱是先知，在推雅推喇召會中教導人，影響了主的僕人。",alt:"安分守己：像推雅推喇召會其他人一樣，以愛心、信心、服事、忍耐服事主。",outcome:"主在書信中點名責備她，召會也因容讓她而受責備。",ref:"啟示錄 2:19–20"},
 {age:45,title:"教導人吃祭偶像之物、行姦淫",choice:"她教導主的僕人吃祭偶像之物、行姦淫，把行會筵席的放縱說成可以接受。",alt:"按真理教導：祭偶像之物與淫行都是主所恨惡的。",outcome:"她的教導成了推雅推喇召會受責備的原因。",ref:"啟示錄 2:20"},
@@ -18356,10 +18362,9 @@ function getPausePick(p,age){return ls("life-pause-pick-"+p.id+"-"+age)||""}
 function setPausePick(p,age,v){lsSet("life-pause-pick-"+p.id+"-"+age,v)}
 function choiceCounts(p){var n=0,m=0;p.decisions.forEach(function(d){var c=getChoice(p,d.age);if(c){n++;if(c==="his")m++}});return {made:n,match:m,total:p.decisions.length}}
 function pausePickCount(p){var n=0;p.pauses.forEach(function(ps){if(getPausePick(p,ps.age))n++});return n}
-function pauseNoteCount(p){var n=0;p.pauses.forEach(function(ps){if(ls("life-note-"+p.id+"-"+ps.age))n++});return n}
 function renderReview(p){
 var box=document.getElementById("review-card");if(!box)return;
-var cc=choiceCounts(p),pc=pausePickCount(p),nc=pauseNoteCount(p);
+var cc=choiceCounts(p),pc=pausePickCount(p);
 var fin=state.age>=p.lifespan;
 var show=fin||state.showAll;
 if(!show){box.innerHTML="";box.style.display="none";return}
@@ -18367,7 +18372,7 @@ box.style.display="";
 var evCount=p.stages.reduce(function(n,s){return n+s.events.length},0);
 var h='<h2>人生回顧</h2>';
 h+='<p class="muted">你陪 '+esc(p.name)+' 走完的一生，留在這裡。只存在你自己的手機或瀏覽器裡。</p>';
-h+='<div class="review-grid"><div><b>'+ageStr(p)+'</b><span>一生的長度</span></div><div><b>'+cc.made+' / '+cc.total+'</b><span>個抉擇你選了</span></div><div><b>'+(pc+nc)+'</b><span>個暫停點你留了回應</span></div><div><b>'+evCount+'</b><span>個事件</span></div></div>';
+h+='<div class="review-grid"><div><b>'+ageStr(p)+'</b><span>一生的長度</span></div><div><b>'+cc.made+' / '+cc.total+'</b><span>個抉擇你選了</span></div><div><b>'+pc+'</b><span>個暫停點你點了回應</span></div><div><b>'+evCount+'</b><span>個事件</span></div></div>';
 if(cc.total){
 if(cc.made===0)h+='<p>'+cc.total+' 個抉擇，你一個都還沒選。走到抉擇點時，點一個選項，這裡就會長出來。</p>';
 else{
@@ -18375,16 +18380,27 @@ h+='<p>'+cc.total+' 個抉擇裡，你選了 '+cc.made+' 個；其中 '+cc.match
 h+=p.decisions.map(function(d){var c=getChoice(p,d.age);var line=c?(c==="his"?'你選了：他走過的路（和他一樣）':'你選了：另一條路（和他不同）'):'還沒選';
 return '<p style="font-size:15px;margin:8px 0"><b>'+d.age+' 歲</b>　'+esc(d.title)+'<br><span class="muted">'+line+'</span></p>'}).join("");
 }}
-var notes=[];p.pauses.forEach(function(ps){var t=ls("life-note-"+p.id+"-"+ps.age);if(t)notes.push({age:ps.age,t:t})});
-if(notes.length){h+='<h3 style="margin-top:16px">你留下的字</h3>'+notes.map(function(n){return '<div class="saved">'+n.age+' 歲：'+esc(n.t)+'</div>'}).join("")}
-var finals=[];try{finals=JSON.parse(ls("life-final-"+p.id)||"[]")}catch(e){finals=[]}
-if(finals.length){h+='<h3 style="margin-top:16px">你留給他的一句話</h3>'+finals.map(function(t){return '<div class="saved">'+esc(t)+'</div>'}).join("")}
+var alts=p.decisions.filter(function(d){return getChoice(p,d.age)==="alt"});
+if(alts.length){h+='<h3 style="margin-top:16px">如果按你的選擇走——另一段人生（假設）</h3><p class="muted">下面這幾處，你選了和他不同的路。這不是歷史，只是「如果」：如果他當初這樣選，他的一生會從這裡轉彎。</p>'+alts.map(function(d){return '<p style="font-size:15px;margin:8px 0"><b>'+d.age+' 歲</b>　'+esc(d.title)+'<br><span class="muted">他走了：'+esc(d.choice)+'<br>你選了：'+esc(d.alt)+'</span></p>'}).join("")}
 h+='<p class="serif" style="font-size:17px;margin-top:16px">「'+esc(p.verse)+'」<br><span class="small">—— '+esc(p.verseRef)+'</span></p>';
-h+='<p>'+esc(p.name)+'走完了他的一生，你也走了一遍。</p>';
+h+='<p>'+esc(p.name)+'走完了他的一生，你也走了一遍。'+(alts.length?'你選了 '+alts.length+' 條另一條路，也走了一遍你自己的另一段人生。':'')+'</p>';
 h+='<div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap"><button class="btn" id="review-replay">↻ 再走一次他的一生</button><button class="btn ghost" id="review-clear">清除我的選擇</button></div>';
 box.innerHTML=h;
 var rp=document.getElementById("review-replay");if(rp)rp.onclick=function(){stopPlay();state.age=0;state.shown={};startPlay();renderPerson()};
 var rc=document.getElementById("review-clear");if(rc)rc.onclick=function(){if(rc.getAttribute("data-arm")){p.decisions.forEach(function(d){lsDel("life-choice-"+p.id+"-"+d.age)});p.pauses.forEach(function(ps){lsDel("life-pause-pick-"+p.id+"-"+ps.age)});renderPerson()}else{rc.setAttribute("data-arm","1");rc.textContent="確定清除？點一下就清掉"}};
+}
+function renderNext(p){
+var box=document.getElementById("next-card");if(!box)return;
+var fin=state.age>=p.lifespan;
+if(!fin&&!state.showAll){box.innerHTML="";box.style.display="none";if(window.__nextTimer){clearInterval(window.__nextTimer);window.__nextTimer=null}return}
+box.style.display="";
+if(!state._nextList){var pool=PEOPLE.filter(function(x){return x.id!==p.id});state._nextList=[];while(state._nextList.length<5&&pool.length){var ix=Math.floor(Math.random()*pool.length);state._nextList.push(pool.splice(ix,1)[0])}state._nextIdx=0}
+function draw(){var h='<h2>下一生</h2><p class="muted">這一生走完了，換一個人繼續走。點一張卡，就去走他的一生。</p><div class="next-strip">'+state._nextList.map(function(q,i){return '<button class="next-card'+(i===state._nextIdx?" on":"")+'" data-next="'+q.id+'"><div class="nm">'+esc(q.name)+'</div><div class="mt">'+esc(q.era)+' · '+ageStr(q)+'</div><div class="mt">'+esc(q.tagline)+'</div></button>'}).join("")+'</div><div class="next-dots">'+state._nextList.map(function(q,i){return i===state._nextIdx?"●":"○"}).join(" ")+'</div><div style="text-align:center;margin-top:12px"><button class="btn big" id="next-draw">🎲 再抽一生</button></div>';box.innerHTML=h;
+var cs=box.querySelectorAll("[data-next]");for(var i=0;i<cs.length;i++){cs[i].onclick=function(e){window.__autoPlay=1;location.hash="#/p/"+e.currentTarget.getAttribute("data-next")}}
+var nd=document.getElementById("next-draw");if(nd)nd.onclick=function(){var pool2=PEOPLE.filter(function(x){return x.id!==p.id});var q=pool2[Math.floor(Math.random()*pool2.length)];window.__autoPlay=1;location.hash="#/p/"+q.id}}
+draw();
+if(window.__nextTimer)clearInterval(window.__nextTimer);
+window.__nextTimer=setInterval(function(){if(!state._nextList)return;state._nextIdx=(state._nextIdx+1)%state._nextList.length;draw()},2600);
 }
 function tickUpdate(){var p=byId(state.id);if(!p)return;var st=currentStage(p);var prog=Math.round(state.age/p.lifespan*100);
 var an=document.getElementById("age-num");if(an)an.innerHTML=state.age.toFixed(0)+' <small>歲 / '+ageStr(p)+'</small>';
@@ -18397,17 +18413,16 @@ var lm=document.getElementById("lifemap");if(lm){var cells=lm.children;for(var i
 if(state._flat){for(var i=0;i<state._flat.length;i++){var f=state._flat[i];if(state._shownIdx[f.idx])continue;if(!(state.showAll||state.age>=f.ev.age))continue;state._shownIdx[f.idx]=1;
 var rb=document.getElementById("record-box");if(rb){var atTop=rb.scrollTop<=4;var t1=document.createElement("div");t1.innerHTML=state._evRow[f.idx];if(t1.firstChild)rb.insertBefore(t1.firstChild,rb.firstChild);if(atTop)rb.scrollTop=0}
 var blk=document.getElementById("stage-blk-"+f.si);if(blk)blk.style.display="";var cont=document.getElementById("stage-evs-"+f.si);if(cont){var t2=document.createElement("div");t2.innerHTML=state._evHTML[f.idx];if(t2.firstChild)cont.appendChild(t2.firstChild)}}}
-updateNow();syncCards();var wk=document.getElementById("walker");if(wk)wk.style.left=prog+'%';syncStage();var cc0=choiceCounts(p);var rsig=(state.age>=p.lifespan?"F":"")+(state.showAll?"A":"")+cc0.made+"-"+cc0.match+"-"+pausePickCount(p)+"-"+pauseNoteCount(p);if(rsig!==state._reviewSig){state._reviewSig=rsig;renderReview(p)}}
+updateNow();syncCards();var wk=document.getElementById("walker");if(wk)wk.style.left=prog+'%';syncStage();var cc0=choiceCounts(p);var rsig=(state.age>=p.lifespan?"F":"")+(state.showAll?"A":"")+cc0.made+"-"+cc0.match+"-"+pausePickCount(p);if(rsig!==state._reviewSig){state._reviewSig=rsig;renderReview(p)}}
 function currentStage(p){for(var i=p.stages.length-1;i>=0;i--){var st=p.stages[i];if(st.events.length&&state.age>=st.events[0].age)return st}return p.stages[0]}
 function stopPlay(){state.playing=false;if(state.timer){clearInterval(state.timer);state.timer=null}}
-function startPlay(){if(state.playing)return;var p=byId(state.id);if(!p)return;if(state.age>=p.lifespan){state.age=0;state.shown={}}state.playing=true;state.timer=setInterval(function(){var p2=byId(state.id);if(!p2){stopPlay();return}state.age=Math.min(p2.lifespan,state.age+p2.lifespan/900*state.speed);var ps=p2.pauses;for(var i=0;i<ps.length;i++){if(state.age>=ps[i].age&&!state.shown[ps[i].age]){state.shown[ps[i].age]=1;stopPlay();showPause(p2,ps[i]);renderPerson();return}}if(state.age>=p2.lifespan){stopPlay();renderPerson();return}tickUpdate()},100)}
-function showPause(p,ps){var key="life-note-"+p.id+"-"+ps.age;var old=ls(key)||"";var oldM=document.querySelectorAll(".modal-bg");for(var oi=0;oi<oldM.length;oi++)oldM[oi].remove();var bg=document.createElement("div");bg.className="modal-bg";bg.innerHTML='<div class="modal"><div class="toprow"><span>暫停片刻</span><span>'+ps.age+' 歲 · '+esc(p.name)+'</span></div><h3>'+esc(ps.q)+'</h3><div class="quote">'+esc(ps.note)+'</div><p class="muted" style="margin-top:12px">請用一行字寫下今年留在心裡的事。</p><textarea id="pause-note" rows="3" placeholder="留下一行字，給這個人，也給自己……">'+esc(old)+'</textarea><div style="display:flex;gap:8px;margin-top:12px"><button class="btn" id="pause-save">留下</button><button class="btn ghost" id="pause-go">繼續他的人生</button></div><p class="small" style="margin-top:14px">這裡依每個人的一生，停在屬於他的年歲，而不是固定的 5、15、30、50、70 歲。</p></div>';document.body.appendChild(bg);document.getElementById("pause-save").onclick=function(){lsSet(key,document.getElementById("pause-note").value);document.getElementById("pause-save").textContent="已存下";renderPerson()};document.getElementById("pause-go").onclick=function(){document.body.removeChild(bg);startPlay();renderPerson()};bg.onclick=function(e){if(e.target===bg)document.body.removeChild(bg)}}
+function startPlay(){if(state.playing)return;var p=byId(state.id);if(!p)return;if(state.age>=p.lifespan){state.age=0;state.shown={}}state.playing=true;state.timer=setInterval(function(){var p2=byId(state.id);if(!p2){stopPlay();return}state.age=Math.min(p2.lifespan,state.age+p2.lifespan/900*state.speed);if(state.age>=p2.lifespan){stopPlay();renderPerson();return}tickUpdate()},100)}
 function renderPerson(){var p=byId(state.id);if(!p)return;var st=currentStage(p);var prog=Math.round(state.age/p.lifespan*100);var h="";
 h+='<p style="margin:14px 0 0"><a href="#/">← 回人物列表</a></p>';
 var places={};p.stages.forEach(function(s){s.events.forEach(function(ev){places[ev.place]=1})});var placeCount=Object.keys(places).length;var evCount=p.stages.reduce(function(n,s){return n+s.events.length},0);
 h+='<div class="card cert"><div class="cert-band"><span>人物檔案</span><span>'+p.era+'</span></div><h2 style="font-size:40px;margin:8px 0 0">'+p.name+' <span class="small">'+esc(p.en)+'</span></h2><p class="serif" style="font-size:18px">'+esc(p.tagline)+'</p><p class="muted" style="font-size:15px">「'+esc(p.verse)+'」<br>—— '+esc(p.verseRef)+'</p><div class="fields"><div><b>出生</b>'+esc(p.birth)+'</div><div><b>年代</b>'+esc(p.years)+'</div><div><b>身分</b>'+esc(p.role)+'</div><div><b>壽數</b>'+ageStr(p)+'</div></div><p style="text-align:left;font-size:15px;margin-top:14px">'+esc(p.intro)+'</p></div>';
 h+='<div class="card"><div class="stats"><div><b>'+(p.lifespanEst?"約 ":"")+p.lifespan+'</b><span>歲 · 一生的長度</span></div><div><b>'+evCount+'</b><span>個事件</span></div><div><b>'+p.pauses.length+'</b><span>個暫停點</span></div><div><b>'+placeCount+'</b><span>個足跡地點</span></div></div></div>';
-h+='<div class="player"><div style="display:flex;justify-content:space-between;align-items:baseline"><span class="age" id="age-num">'+state.age.toFixed(0)+' <small>歲 / '+ageStr(p)+'</small></span><span class="muted" id="prog-text">'+esc(st.title)+' · '+prog+'%</span></div><div style="position:relative"><canvas id="walker" width="12" height="15" style="left:'+prog+'%"></canvas><div class="agebar"><i id="agebar-fill" style="width:'+prog+'%"></i></div></div><div class="muted" id="focus-line" style="margin-top:6px">今年的重心：'+esc(st.title)+'</div><input type="range" min="0" max="'+p.lifespan+'" step="0.5" value="'+state.age+'" id="scrub"><div class="row"><button class="btn" id="play-btn">'+(state.playing?"暫停":"▶ 播放他的一生")+'</button><span class="small">速度</span>'+[1,2,4,8,16].map(function(s){return '<button class="speed'+(state.speed===s?" on":"")+'" data-speed="'+s+'">'+s+'×</button>'}).join("")+'<span class="small">1× 約 90 秒走完一生</span><button class="btn small ghost" id="replay-btn">↻ 重跑一次</button><button class="btn small ghost" id="next-pause-btn">快轉到下一個暫停點 »</button><button class="btn small ghost" id="showall-btn">'+(state.showAll?"跑一生模式":"顯示全部時間軸")+'</button><button class="btn small ghost" id="leave-btn">✕ 離開</button></div></div>';
+h+='<div class="player"><div style="display:flex;justify-content:space-between;align-items:baseline"><span class="age" id="age-num">'+state.age.toFixed(0)+' <small>歲 / '+ageStr(p)+'</small></span><span class="muted" id="prog-text">'+esc(st.title)+' · '+prog+'%</span></div><div style="position:relative"><canvas id="walker" width="12" height="15" style="left:'+prog+'%"></canvas><div class="agebar"><i id="agebar-fill" style="width:'+prog+'%"></i></div></div><div class="muted" id="focus-line" style="margin-top:6px">今年的重心：'+esc(st.title)+'</div><input type="range" min="0" max="'+p.lifespan+'" step="0.5" value="'+state.age+'" id="scrub"><div class="row"><button class="btn" id="play-btn">'+(state.playing?"暫停":"▶ 播放他的一生")+'</button><span class="small">速度</span>'+[1,2,4,8,16].map(function(s){return '<button class="speed'+(state.speed===s?" on":"")+'" data-speed="'+s+'">'+s+'×</button>'}).join("")+'<span class="small">1× 約 90 秒走完一生</span><button class="btn small ghost" id="replay-btn">↻ 重跑一次</button><button class="btn small ghost" id="next-dec-btn">快轉到下一個抉擇點 »</button><button class="btn small ghost" id="showall-btn">'+(state.showAll?"跑一生模式":"顯示全部時間軸")+'</button><button class="btn small ghost" id="leave-btn">✕ 離開</button></div></div>';
 h+='<div class="card stage-card"><h3>人生小舞台</h3><p class="muted">小人照著現在走到的事件做動作，在同一個地方一直演下去。</p><canvas id="stage-canvas" width="192" height="120"></canvas><p class="stage-cap" id="stage-cap"></p></div>';
 var mapHtml='<div class="card"><h3>人生地圖</h3><p class="muted">一格是一年。走過的填綠色，現在這一年是酒紅框，還沒到的留白。</p><div class="lifemap" id="lifemap">';for(var yy=0;yy<p.lifespan;yy++){var cc=yy<Math.floor(state.age)?"done":(yy===Math.floor(state.age)?"now":"");mapHtml+='<i class="'+cc+'"></i>'}mapHtml+='</div><p class="small" id="map-note">已走 '+Math.floor(state.age)+' 年 · 還剩 '+(p.lifespan-Math.floor(state.age))+' 年</p></div>';
 state._evHTML={};state._evRow={};state._shownIdx={};state._flat=[];
@@ -18422,31 +18437,28 @@ h+='<div id="stage-blk-'+si+'"'+(cards?"":' style="display:none"')+'><div class=
 h+='</div>';
 h+=mapHtml;
 h+='<div class="card"><h2>人生暫停點</h2><p class="muted">播放到這些年歲時會自動停下來，問你一個問題。也可以直接點開。跑到哪、出現到哪。</p><p class="small" id="pause-empty">還沒走到第一個暫停點。</p>';
-p.pauses.forEach(function(ps){var saved=ls("life-note-"+p.id+"-"+ps.age);var pk=getPausePick(p,ps.age);var on=state.showAll||state.age>=ps.age;h+='<div class="card pause-card" data-pause="'+ps.age+'" style="margin:10px 0'+(on?"":";display:none")+'"><span class="pill">'+ps.age+' 歲</span><div class="q">'+esc(ps.q)+'</div>'+(saved?'<div class="saved">你留下的字：'+esc(saved)+'</div>':"")+'<div style="margin-top:8px"><span class="small muted">沒時間寫？點一個就好：</span><br><button class="chip'+(pk==="hit"?" sel":"")+'" data-pause-pick="hit" data-age="'+ps.age+'">打中我了</button><button class="chip'+(pk==="diff"?" sel":"")+'" data-pause-pick="diff" data-age="'+ps.age+'">和我想的不一樣</button><button class="chip'+(pk==="save"?" sel":"")+'" data-pause-pick="save" data-age="'+ps.age+'">先記下來</button></div></div>'});
+p.pauses.forEach(function(ps){var pk=getPausePick(p,ps.age);var on=state.showAll||state.age>=ps.age;h+='<div class="card pause-card" data-pause="'+ps.age+'" style="margin:10px 0'+(on?"":";display:none")+'"><span class="pill">'+ps.age+' 歲</span><div class="q">'+esc(ps.q)+'</div>'+'<div style="margin-top:8px"><span class="small muted">沒時間寫？點一個就好：</span><br><button class="chip'+(pk==="hit"?" sel":"")+'" data-pause-pick="hit" data-age="'+ps.age+'">打中我了</button><button class="chip'+(pk==="diff"?" sel":"")+'" data-pause-pick="diff" data-age="'+ps.age+'">和我想的不一樣</button><button class="chip'+(pk==="save"?" sel":"")+'" data-pause-pick="save" data-age="'+ps.age+'">先記下來</button></div></div>'});
 h+='</div>';
-h+='<div class="card"><h2>抉擇點</h2><p class="muted">只寫歷史上真實發生過的抉擇，不寫架空的平行人生。跑到哪、出現到哪。點一個選項，走走看；走完一生，會生成你的人生回顧。</p><p class="small" id="dec-empty">還沒走到第一個抉擇點。</p>';
-p.decisions.forEach(function(d){var on2=state.showAll||state.age>=d.age;var ch=getChoice(p,d.age);h+='<div class="dec" data-age="'+d.age+'"'+(on2?"":' style="display:none"')+'><span class="pill">'+d.age+' 歲</span><b>'+esc(d.title)+'</b><p>'+esc(d.choice)+'</p><p class="muted">另一條路：'+esc(d.alt)+'</p><p>結果：'+esc(d.outcome)+'</p><p class="muted" style="margin-top:10px">如果是你，你會怎麼選？不用寫，點一個就好。</p><button class="opt-btn'+(ch==="his"?" sel":"")+'" data-choice="his" data-age="'+d.age+'">走他走過的路</button><button class="opt-btn'+(ch==="alt"?" sel":"")+'" data-choice="alt" data-age="'+d.age+'">走另一條路</button><p class="small" data-choice-line="'+d.age+'">'+(ch?(ch==="his"?'你選了：他走過的路（和他一樣）':'你選了：另一條路（和他不同）'):'')+'</p><p class="small">'+esc(d.ref)+'</p></div>'});
+h+='<div class="card"><h2>抉擇點</h2><p class="muted">只寫歷史上真實發生過的抉擇。點一個選項，走走看；選另一條路，會在人生回顧裡長出一段標明「假設」的另一段人生。跑到哪、出現到哪。</p><p class="small" id="dec-empty">還沒走到第一個抉擇點。</p>';
+p.decisions.forEach(function(d){var on2=state.showAll||state.age>=d.age;var ch=getChoice(p,d.age);h+='<div class="dec" data-age="'+d.age+'"'+(on2?"":' style="display:none"')+'><span class="pill">'+d.age+' 歲</span><b>'+esc(d.title)+'</b><p>'+esc(d.choice)+'</p><p class="muted">另一條路：'+esc(d.alt)+'</p><p>結果：'+esc(d.outcome)+'</p><p class="muted" style="margin-top:10px">如果是你，你會怎麼選？不用寫，點一個就好。</p><button class="opt-btn'+(ch==="his"?" sel":"")+'" data-choice="his" data-age="'+d.age+'">走他走過的路</button><button class="opt-btn'+(ch==="alt"?" sel":"")+'" data-choice="alt" data-age="'+d.age+'">走另一條路</button><p class="small" data-choice-line="'+d.age+'">'+(ch?(ch==="his"?'你選了：他走過的路（和他一樣）':'你選了：另一條路（和他不同）'):'')+'</p><p class="small" data-alt-line="'+d.age+'">'+(ch==="alt"?'這條路他沒有走。如果他走了，他的一生會從這裡轉彎——走完一生，在人生回顧裡看你的另一段人生。':'')+'</p><p class="small">'+esc(d.ref)+'</p></div>'});
 h+='</div>';
 h+='<div class="card"><h2>對照一個人</h2><p class="muted">和同時代或同主題的人並排比較一生。對照以年齡對齊，不以年份對齊。</p><select id="cmp-sel">'+PEOPLE.filter(function(x){return x.id!==p.id}).map(function(x){return '<option value="'+x.id+'">'+x.name+'</option>'}).join("")+'</select><div id="cmp-out" style="margin-top:10px"></div></div>';
-h+='<div class="card"><h2>結尾 · 留一句話</h2><p class="muted">走完他的一生，留一句話給這個人，也留一句話給自己。只存在你自己的手機或瀏覽器裡。</p><textarea id="final-note" rows="3" placeholder="例如：摩西，謝謝你沒有放棄那四十年。"></textarea><div style="margin-top:10px"><button class="btn" id="final-save">存下這句話</button></div><div id="final-list"></div></div>';
 h+='<div class="card" id="review-card"></div>';
+h+='<div class="card" id="next-card"></div>';
 h+='<div class="card"><h2>資料來源與標示</h2><p>'+tag("經文")+' 聖經明記　'+tag("史料")+' 傳記、史料　'+tag("推測")+' 由年代倒推或未明記的年齡　'+tag("傳統說法")+' 召會傳統，非聖經明記　'+tag("模擬")+' 依時代、地理與生活條件模擬，非史料明記　壽數前加「約」者為推估數</p>'+p.sources.map(function(s){return '<p class="small">· '+esc(s)+'</p>'}).join("")+'</div>';
 app.innerHTML=h;
 startStage();
 renderReview(p);
+renderNext(p);
 document.getElementById("scrub").oninput=function(e){stopPlay();state.age=parseFloat(e.target.value);rebuildLists();tickUpdate()};
 document.getElementById("play-btn").onclick=function(){if(state.playing){stopPlay();renderPerson()}else{startPlay();renderPerson()}};
 document.getElementById("replay-btn").onclick=function(){stopPlay();state.age=0;state.shown={};startPlay();renderPerson()};
 document.getElementById("showall-btn").onclick=function(){state.showAll=!state.showAll;renderPerson()};
 document.getElementById("leave-btn").onclick=function(){location.hash="#/"};
-document.getElementById("next-pause-btn").onclick=function(){var nx=null;for(var k=0;k<p.pauses.length;k++){if(p.pauses[k].age>state.age){nx=p.pauses[k];break}}if(!nx){stopPlay();state.age=p.lifespan;renderPerson();return}state.age=nx.age;state.shown[nx.age]=1;showPause(p,nx);renderPerson()};
+document.getElementById("next-dec-btn").onclick=function(){var nx=null;for(var k=0;k<p.decisions.length;k++){if(p.decisions[k].age>state.age){nx=p.decisions[k];break}}if(!nx){stopPlay();state.age=p.lifespan;renderPerson();return}stopPlay();state.age=nx.age;renderPerson()};
 var sb=document.querySelectorAll("[data-speed]");for(var i=0;i<sb.length;i++){sb[i].onclick=function(e){state.speed=parseInt(e.target.getAttribute("data-speed"));renderPerson()}};
-var pc=document.querySelectorAll("[data-pause]");for(var j=0;j<pc.length;j++){pc[j].onclick=function(e){var age=parseFloat(e.currentTarget.getAttribute("data-pause"));for(var k=0;k<p.pauses.length;k++)if(p.pauses[k].age===age){state.shown[age]=1;showPause(p,p.pauses[k]);break}}};
-var cb=document.querySelectorAll("[data-choice]");for(var ci=0;ci<cb.length;ci++){cb[ci].onclick=function(e){var age=parseFloat(e.currentTarget.getAttribute("data-age"));var v=e.currentTarget.getAttribute("data-choice");setChoice(p,age,v);var btns=document.querySelectorAll('[data-choice][data-age="'+age+'"]');for(var bi=0;bi<btns.length;bi++){btns[bi].classList.toggle("sel",btns[bi].getAttribute("data-choice")===v)}var ln=document.querySelector('[data-choice-line="'+age+'"]');if(ln)ln.textContent=v==="his"?"你選了：他走過的路（和他一樣）":"你選了：另一條路（和他不同）";renderReview(p)}};
+var cb=document.querySelectorAll("[data-choice]");for(var ci=0;ci<cb.length;ci++){cb[ci].onclick=function(e){var age=parseFloat(e.currentTarget.getAttribute("data-age"));var v=e.currentTarget.getAttribute("data-choice");setChoice(p,age,v);var btns=document.querySelectorAll('[data-choice][data-age="'+age+'"]');for(var bi=0;bi<btns.length;bi++){btns[bi].classList.toggle("sel",btns[bi].getAttribute("data-choice")===v)}var ln=document.querySelector('[data-choice-line="'+age+'"]');if(ln)ln.textContent=v==="his"?"你選了：他走過的路（和他一樣）":"你選了：另一條路（和他不同）";var al=document.querySelector('[data-alt-line="'+age+'"]');if(al)al.textContent=v==="alt"?"這條路他沒有走。如果他走了，他的一生會從這裡轉彎——走完一生，在人生回顧裡看你的另一段人生。":"";renderReview(p)}};
 var pp=document.querySelectorAll("[data-pause-pick]");for(var pi=0;pi<pp.length;pi++){pp[pi].onclick=function(e){e.stopPropagation();var age=parseFloat(e.currentTarget.getAttribute("data-age"));var v=e.currentTarget.getAttribute("data-pause-pick");setPausePick(p,age,v);var chips=document.querySelectorAll('[data-pause-pick][data-age="'+age+'"]');for(var qi=0;qi<chips.length;qi++){chips[qi].classList.toggle("sel",chips[qi].getAttribute("data-pause-pick")===v)}renderReview(p)}};
-function renderFinal(){var list=[];try{list=JSON.parse(ls("life-final-"+p.id)||"[]")}catch(e){list=[]}document.getElementById("final-list").innerHTML=list.map(function(t){return '<div class="saved">'+esc(t)+'</div>'}).join("")}
-renderFinal();
-document.getElementById("final-save").onclick=function(){var v=document.getElementById("final-note").value.trim();if(!v)return;var list=[];try{list=JSON.parse(ls("life-final-"+p.id)||"[]")}catch(e){list=[]}list.push(v);lsSet("life-final-"+p.id,JSON.stringify(list));document.getElementById("final-note").value="";renderFinal();renderReview(p)};
 var sel=document.getElementById("cmp-sel");var pairPartner=null;PAIRS.forEach(function(pr){if(pr[0]===p.id)pairPartner=pr[1];if(pr[1]===p.id)pairPartner=pr[0]});sel.value=pairPartner||PEOPLE.filter(function(x){return x.id!==p.id})[0].id;
 function renderCmp(){var q=byId(sel.value);if(!q)return;var cols=function(pp){var s="";pp.stages.forEach(function(st){s+='<div class="stage"><h3 style="font-size:16px">'+esc(st.title)+'</h3></div>';st.events.forEach(function(ev){s+='<p style="font-size:14px;margin:8px 0"><b>'+ev.age+' 歲</b>　'+esc(ev.title)+'</p>'})});return s};document.getElementById("cmp-out").innerHTML='<div class="compare"><div class="col"><h3>'+p.name+'</h3>'+cols(p)+'</div><div class="col"><h3>'+q.name+'</h3>'+cols(q)+'</div></div>'}
 sel.onchange=renderCmp;renderCmp();updateNow();syncCards();
@@ -18455,7 +18467,7 @@ function renderHome(){var h="";
 var top5=PEOPLE.slice().sort(function(a,b){return b.lifespan-a.lifespan}).slice(0,5);
 h+='<div class="hero"><div class="hero-grid"><div><div class="mono kicker">你無法選擇生在哪個時代 · 也無法選擇生在哪個家</div><h1><a href="#/">一<span class="rd">生</span></a></h1><p>'+PEOPLE.length+' 個人的一生，按聖經與史料展開。抽一個人，把他的一生走到最後。</p><div class="live-counts"><div><b id="born-count">0</b><span>你打開這個頁面後出生的嬰兒</span></div><div><b id="died-count">0</b><span>同一段時間裡離世的人</span></div></div><p class="small">每秒約 4 人出生、約 2 人離世（約數）</p><div class="verse">「因為要緊的不是人怎樣看；人是看外貌，耶和華是看內心。」<br><span class="small">—— 撒母耳記上 16:7</span></div></div><div class="card hero-r"><h3>最長壽的人</h3>'+top5.map(function(pp){return '<div class="bar-row"><span>'+pp.name+'</span><span class="track"><i style="width:'+Math.round(pp.lifespan/top5[0].lifespan*100)+'%"></i></span><span>'+ageStr(pp)+'</span></div>'}).join("")+'<p class="small" style="margin-top:10px"><a href="#/sources">看全部 '+PEOPLE.length+' 位的壽數 →</a></p></div></div></div>';
 h+='<div class="card" style="text-align:center"><h2>抽一個人，走他的一生</h2><p class="muted">像出生一樣，無法選擇。抽中誰，就走誰的一生。</p><button class="btn big" id="draw-btn">🎲 隨機抽一生</button><p class="small" style="margin-top:10px">從 '+PEOPLE.length+' 位中抽 · 抽中後自動開始跑他的一生</p></div>';
-h+='<div class="card"><h2>怎麼走</h2><p style="font-size:15px">1 · 按「隨機抽一生」抽一個人　2 · 他的一生在約 90 秒裡展開，可以暫停、加速、拖動年齡；還沒走到的年份不會出現，走到哪、看到哪　3 · 到暫停點時停下來想一想，留一行字　4 · 走完後留一句話給他，也可以和另一個人並排對照。　5 · 播放時，下方「人生小舞台」有一個像素小人，照著現在走到的事件做動作；進度條上也有一個小人跟著走。　6 · 抉擇點不用寫字，點一個選項就好；暫停點沒時間寫，也可以點一個回應。走完一生，會生成你的人生回顧。</p><p class="small">每段內容都標示出處：經文、史料、推測、傳統說法、模擬。不確定的地方不寫成定論。</p></div>';
+h+='<div class="card"><h2>怎麼走</h2><p style="font-size:15px">1 · 按「隨機抽一生」抽一個人　2 · 他的一生在約 90 秒裡展開，可以暫停、加速、拖動年齡；還沒走到的年份不會出現，走到哪、看到哪　3 · 到抉擇點時點一個選項，走走看；選另一條路，會在人生回顧裡長出一段標明「假設」的另一段人生　4 · 走完一生，下一生輪播會帶你去下一個人；也可以和另一個人並排對照。　5 · 播放時，下方「人生小舞台」有一個像素小人，照著現在走到的事件做動作；進度條上也有一個小人跟著走。　6 · 全程不用寫字，都用點的就好；暫停點也可以點一個回應。走完一生，會生成你的人生回顧。</p><p class="small">每段內容都標示出處：經文、史料、推測、傳統說法、模擬。不確定的地方不寫成定論。</p></div>';
 h+='<p style="text-align:center;margin:20px 0 0"><a href="javascript:void(0)" id="show-all-link">查看全部 '+PEOPLE.length+' 位人物</a></p><div id="all-people" style="display:none">';
 ["舊約","新約","召會歷史"].forEach(function(era){h+='<h2 style="margin:26px 0 4px">'+era+'</h2><div class="grid">'+PEOPLE.filter(function(p){return p.era===era}).map(function(p){return '<button class="person" data-id="'+p.id+'"><span class="tag era">'+p.era+'</span><div class="name">'+p.name+'</div><div class="en">'+esc(p.en)+' · '+esc(p.years)+'</div><div class="life">一生活了 '+ageStr(p)+' · '+esc(p.birth)+'</div><div class="tagline">'+esc(p.tagline)+'</div></button>'}).join("")+'</div>'});
 h+='<div class="card"><h2>為什麼是這些人</h2><p style="font-size:15px">挑的原則只有一個：聖經敘述夠完整，或傳記、史料夠完整，不靠編造補一生。每一處都有出處可查；年代不確定的地方標為推測，不寫成定論。</p></div>';h+='</div>';
@@ -18479,10 +18491,10 @@ function renderSources(){var h='<div class="hero" style="padding-top:26px"><h1 s
 PEOPLE.forEach(function(p){h+='<div class="card"><h3>'+p.name+' <span class="small">'+esc(p.years)+'</span></h3>'+p.sources.map(function(s){return '<p class="small">· '+esc(s)+'</p>'}).join("")+'</div>'});
 var sorted=PEOPLE.slice().sort(function(a,b){return b.lifespan-a.lifespan});var mx=sorted[0],mn=sorted[sorted.length-1];
 h+='<div class="card"><h2>'+PEOPLE.length+' 個人的一生有多長</h2>'+sorted.map(function(pp){return '<div class="bar-row"><span>'+pp.name+'</span><span class="track"><i style="width:'+Math.round(pp.lifespan/mx.lifespan*100)+'%"></i></span><span>'+ageStr(pp)+'</span></div>'}).join("")+'<p class="small">'+mx.name+' '+ageStr(mx)+'最長，'+mn.name+' '+ageStr(mn)+'最短。</p></div>';
-h+='<div class="card"><h2>總說明</h2><p class="small">摩西的絕對年代有早說（約主前 1446 年）與晚說（約主前 13 世紀）兩說並存；大衛出生年約主前 1040 年為推算；彼得、保羅的殉道年份與方式為傳統說法；奧古斯丁受浸為 387 年復活節、396 年繼任主教；倪柝聲生於汕頭、1952 年 4 月 10 日被捕、1972 年 5 月 30 日離世於安徽白茅嶺。</p><p class="small">聖經引文以和合本為主。歷史人物的傳記細節以公開傳記與召會史為準，細節記載不一之處只寫各方一致的部分。</p></div>';
+h+='<div class="card"><h2>總說明</h2><p class="small">摩西的絕對年代有早說（約主前 1446 年）與晚說（約主前 13 世紀）兩說並存；大衛出生年約主前 1040 年為推算；彼得、保羅的殉道年份與方式為傳統說法；奧古斯丁受浸為 387 年復活節、396 年繼任主教；倪柝聲生於汕頭、1952 年 4 月 10 日被捕、1972 年 5 月 30 日離世於安徽白茅嶺。</p><p class="small">聖經引文以恢復本為主。歷史人物的傳記細節以公開傳記與召會史為準，細節記載不一之處只寫各方一致的部分。</p></div>';
 app.innerHTML=h;window.scrollTo(0,0);
 }
-function route(){stopPlay();stopStage();if(window.__homeTimer){clearInterval(window.__homeTimer);window.__homeTimer=null}var ov=document.querySelector(".drawoverlay");if(ov)ov.remove();var mbs=document.querySelectorAll(".modal-bg");for(var mi=0;mi<mbs.length;mi++)mbs[mi].remove();var h=location.hash||"#/";if(h.indexOf("#/p/")===0){var id=h.slice(4).split("/")[0];if(byId(id)){state.id=id;state.age=0;state.shown={};state.showAll=false;renderPerson();window.scrollTo(0,0);if(window.__autoPlay){window.__autoPlay=0;startPlay();renderPerson()}return}}if(h.indexOf("#/compare/")===0){var parts=h.slice(10).split("/");if(byId(parts[0])&&byId(parts[1])){renderComparePair(parts[0],parts[1]);return}}if(h==="#/compare"){renderCompare();return}if(h==="#/sources"){renderSources();return}state.id=null;renderHome()}
+function route(){stopPlay();stopStage();if(window.__nextTimer){clearInterval(window.__nextTimer);window.__nextTimer=null}state._nextList=null;state._nextIdx=0;if(window.__homeTimer){clearInterval(window.__homeTimer);window.__homeTimer=null}var ov=document.querySelector(".drawoverlay");if(ov)ov.remove();var mbs=document.querySelectorAll(".modal-bg");for(var mi=0;mi<mbs.length;mi++)mbs[mi].remove();var h=location.hash||"#/";if(h.indexOf("#/p/")===0){var id=h.slice(4).split("/")[0];if(byId(id)){state.id=id;state.age=0;state.shown={};state.showAll=false;renderPerson();window.scrollTo(0,0);if(window.__autoPlay){window.__autoPlay=0;startPlay();renderPerson()}return}}if(h.indexOf("#/compare/")===0){var parts=h.slice(10).split("/");if(byId(parts[0])&&byId(parts[1])){renderComparePair(parts[0],parts[1]);return}}if(h==="#/compare"){renderCompare();return}if(h==="#/sources"){renderSources();return}state.id=null;renderHome()}
 window.addEventListener("hashchange",route);route();
 </script>
 </body>
