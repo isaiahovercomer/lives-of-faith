@@ -85,6 +85,7 @@ input[type=text],textarea{width:100%;border:1px solid var(--accent);border-radiu
 .rec .r-body p{margin:2px 0;font-size:14px}
 .rec .meta{font-size:12px;color:var(--muted)}
 .rec.now{border-left:3px solid var(--accent);background:var(--card);padding-left:10px}
+.slide-in{animation:recIn .4s ease}
 .pause-card{cursor:pointer}
 .pause-card .q{font-family:"Songti TC","Noto Serif TC",serif;font-size:17px}
 .modal-bg{position:fixed;inset:0;background:rgba(18,32,41,.55);z-index:50;display:flex;align-items:center;justify-content:center;padding:18px}
@@ -3045,11 +3046,18 @@ function evHTML(p,ev,now,idx){var cls=now?"ev now":(state.age>=ev.age?"ev done":
 function updateNow(){var curIdx=null;if(state._flat){for(var i=0;i<state._flat.length;i++){if(state.showAll||state.age>=state._flat[i].ev.age)curIdx=state._flat[i].idx}}
 var olds=document.querySelectorAll("#app .ev.now, #app .rec.now");for(var j=0;j<olds.length;j++)olds[j].classList.remove("now");
 if(curIdx!==null){var nodes=document.querySelectorAll('#app [data-idx="'+curIdx+'"]');for(var k=0;k<nodes.length;k++)nodes[k].classList.add("now")}}
+function syncCards(){var anyP=false,anyD=false;
+var pcs=document.querySelectorAll("#app [data-pause]");
+for(var i=0;i<pcs.length;i++){var a=parseFloat(pcs[i].getAttribute("data-pause"));var on=state.showAll||state.age>=a;if(on)anyP=true;if(on&&pcs[i].style.display==="none"){pcs[i].style.display="";pcs[i].classList.add("slide-in")}else if(!on){pcs[i].style.display="none"}}
+var dcs=document.querySelectorAll("#app .dec[data-age]");
+for(var j=0;j<dcs.length;j++){var b=parseFloat(dcs[j].getAttribute("data-age"));var on2=state.showAll||state.age>=b;if(on2)anyD=true;if(on2&&dcs[j].style.display==="none"){dcs[j].style.display="";dcs[j].classList.add("slide-in")}else if(!on2){dcs[j].style.display="none"}}
+var pe=document.getElementById("pause-empty");if(pe)pe.style.display=anyP?"none":"";
+var de=document.getElementById("dec-empty");if(de)de.style.display=anyD?"none":""}
 function rebuildLists(){var p=byId(state.id);if(!p||!state._flat)return;state._shownIdx={};
 var rb=document.getElementById("record-box");
 var rows=state._flat.filter(function(f){return state.showAll||state.age>=f.ev.age});
 if(rb){rb.innerHTML=rows.map(function(f){state._shownIdx[f.idx]=1;return state._evRow[f.idx]}).reverse().join("")}
-p.stages.forEach(function(s,si){var blk=document.getElementById("stage-blk-"+si);var cont=document.getElementById("stage-evs-"+si);if(!blk||!cont)return;var cards=state._flat.filter(function(f){return f.si===si&&(state.showAll||state.age>=f.ev.age)}).map(function(f){return state._evHTML[f.idx]}).join("");cont.innerHTML=cards;blk.style.display=cards?"":"none"})}
+p.stages.forEach(function(s,si){var blk=document.getElementById("stage-blk-"+si);var cont=document.getElementById("stage-evs-"+si);if(!blk||!cont)return;var cards=state._flat.filter(function(f){return f.si===si&&(state.showAll||state.age>=f.ev.age)}).map(function(f){return state._evHTML[f.idx]}).join("");cont.innerHTML=cards;blk.style.display=cards?"":"none"});syncCards()}
 function tickUpdate(){var p=byId(state.id);if(!p)return;var st=currentStage(p);var prog=Math.round(state.age/p.lifespan*100);
 var an=document.getElementById("age-num");if(an)an.innerHTML=state.age.toFixed(0)+' <small>歲 / '+p.lifespan+' 歲</small>';
 var pt=document.getElementById("prog-text");if(pt)pt.textContent=st.title+' · '+prog+'%';
@@ -3061,7 +3069,7 @@ var lm=document.getElementById("lifemap");if(lm){var cells=lm.children;for(var i
 if(state._flat){for(var i=0;i<state._flat.length;i++){var f=state._flat[i];if(state._shownIdx[f.idx])continue;if(!(state.showAll||state.age>=f.ev.age))continue;state._shownIdx[f.idx]=1;
 var rb=document.getElementById("record-box");if(rb){var atTop=rb.scrollTop<=4;var t1=document.createElement("div");t1.innerHTML=state._evRow[f.idx];if(t1.firstChild)rb.insertBefore(t1.firstChild,rb.firstChild);if(atTop)rb.scrollTop=0}
 var blk=document.getElementById("stage-blk-"+f.si);if(blk)blk.style.display="";var cont=document.getElementById("stage-evs-"+f.si);if(cont){var t2=document.createElement("div");t2.innerHTML=state._evHTML[f.idx];if(t2.firstChild)cont.appendChild(t2.firstChild)}}}
-updateNow()}
+updateNow();syncCards()}
 function currentStage(p){for(var i=p.stages.length-1;i>=0;i--){var st=p.stages[i];if(st.events.length&&state.age>=st.events[0].age)return st}return p.stages[0]}
 function stopPlay(){state.playing=false;if(state.timer){clearInterval(state.timer);state.timer=null}}
 function startPlay(){if(state.playing)return;var p=byId(state.id);if(!p)return;if(state.age>=p.lifespan){state.age=0;state.shown={}}state.playing=true;state.timer=setInterval(function(){var p2=byId(state.id);if(!p2){stopPlay();return}state.age=Math.min(p2.lifespan,state.age+p2.lifespan/900*state.speed);var ps=p2.pauses;for(var i=0;i<ps.length;i++){if(state.age>=ps[i].age&&!state.shown[ps[i].age]){state.shown[ps[i].age]=1;stopPlay();showPause(p2,ps[i]);renderPerson();return}}if(state.age>=p2.lifespan){stopPlay();renderPerson();return}tickUpdate()},100)}
@@ -3084,11 +3092,11 @@ h+='<div id="chrono">';
 p.stages.forEach(function(s,si){var cards=state._flat.filter(function(f){return f.si===si&&(state.showAll||state.age>=f.ev.age)}).map(function(f){return state._evHTML[f.idx]}).join("");
 h+='<div id="stage-blk-'+si+'"'+(cards?"":' style="display:none"')+'><div class="stage"><h3>'+esc(s.title)+'</h3><div class="range">'+esc(s.range)+'</div></div><div id="stage-evs-'+si+'">'+cards+'</div></div>'});
 h+='</div>';
-h+='<div class="card"><h2>人生暫停點</h2><p class="muted">播放到這些年歲時會自動停下來，問你一個問題。也可以直接點開。</p>';
-p.pauses.forEach(function(ps){var saved=ls("life-note-"+p.id+"-"+ps.age);h+='<div class="card pause-card" data-pause="'+ps.age+'" style="margin:10px 0"><span class="pill">'+ps.age+' 歲</span><div class="q">'+esc(ps.q)+'</div>'+(saved?'<div class="saved">你留下的字：'+esc(saved)+'</div>':"")+'</div>'});
+h+='<div class="card"><h2>人生暫停點</h2><p class="muted">播放到這些年歲時會自動停下來，問你一個問題。也可以直接點開。跑到哪、出現到哪。</p><p class="small" id="pause-empty">還沒走到第一個暫停點。</p>';
+p.pauses.forEach(function(ps){var saved=ls("life-note-"+p.id+"-"+ps.age);var on=state.showAll||state.age>=ps.age;h+='<div class="card pause-card" data-pause="'+ps.age+'" style="margin:10px 0'+(on?"":";display:none")+'"><span class="pill">'+ps.age+' 歲</span><div class="q">'+esc(ps.q)+'</div>'+(saved?'<div class="saved">你留下的字：'+esc(saved)+'</div>':"")+'</div>'});
 h+='</div>';
-h+='<div class="card"><h2>抉擇點</h2><p class="muted">只寫歷史上真實發生過的抉擇，不寫架空的平行人生。</p>';
-p.decisions.forEach(function(d){h+='<div class="dec"><span class="pill">'+d.age+' 歲</span><b>'+esc(d.title)+'</b><p>'+esc(d.choice)+'</p><p class="muted">另一條路：'+esc(d.alt)+'</p><p>結果：'+esc(d.outcome)+'</p><p class="small">'+esc(d.ref)+'</p></div>'});
+h+='<div class="card"><h2>抉擇點</h2><p class="muted">只寫歷史上真實發生過的抉擇，不寫架空的平行人生。跑到哪、出現到哪。</p><p class="small" id="dec-empty">還沒走到第一個抉擇點。</p>';
+p.decisions.forEach(function(d){var on2=state.showAll||state.age>=d.age;h+='<div class="dec" data-age="'+d.age+'"'+(on2?"":' style="display:none"')+'><span class="pill">'+d.age+' 歲</span><b>'+esc(d.title)+'</b><p>'+esc(d.choice)+'</p><p class="muted">另一條路：'+esc(d.alt)+'</p><p>結果：'+esc(d.outcome)+'</p><p class="small">'+esc(d.ref)+'</p></div>'});
 h+='</div>';
 h+='<div class="card"><h2>對照一個人</h2><p class="muted">和同時代或同主題的人並排比較一生。對照以年齡對齊，不以年份對齊。</p><select id="cmp-sel">'+PEOPLE.filter(function(x){return x.id!==p.id}).map(function(x){return '<option value="'+x.id+'">'+x.name+'</option>'}).join("")+'</select><div id="cmp-out" style="margin-top:10px"></div></div>';
 h+='<div class="card"><h2>結尾 · 留一句話</h2><p class="muted">走完他的一生，留一句話給這個人，也留一句話給自己。只存在你自己的手機或瀏覽器裡。</p><textarea id="final-note" rows="3" placeholder="例如：摩西，謝謝你沒有放棄那四十年。"></textarea><div style="margin-top:10px"><button class="btn" id="final-save">存下這句話</button></div><div id="final-list"></div></div>';
@@ -3106,7 +3114,7 @@ renderFinal();
 document.getElementById("final-save").onclick=function(){var v=document.getElementById("final-note").value.trim();if(!v)return;var list=[];try{list=JSON.parse(ls("life-final-"+p.id)||"[]")}catch(e){list=[]}list.push(v);lsSet("life-final-"+p.id,JSON.stringify(list));document.getElementById("final-note").value="";renderFinal()};
 var sel=document.getElementById("cmp-sel");var pairPartner=null;PAIRS.forEach(function(pr){if(pr[0]===p.id)pairPartner=pr[1];if(pr[1]===p.id)pairPartner=pr[0]});sel.value=pairPartner||PEOPLE.filter(function(x){return x.id!==p.id})[0].id;
 function renderCmp(){var q=byId(sel.value);if(!q)return;var cols=function(pp){var s="";pp.stages.forEach(function(st){s+='<div class="stage"><h3 style="font-size:16px">'+esc(st.title)+'</h3></div>';st.events.forEach(function(ev){s+='<p style="font-size:14px;margin:8px 0"><b>'+ev.age+' 歲</b>　'+esc(ev.title)+'</p>'})});return s};document.getElementById("cmp-out").innerHTML='<div class="compare"><div class="col"><h3>'+p.name+'</h3>'+cols(p)+'</div><div class="col"><h3>'+q.name+'</h3>'+cols(q)+'</div></div>'}
-sel.onchange=renderCmp;renderCmp();updateNow();
+sel.onchange=renderCmp;renderCmp();updateNow();syncCards();
 }
 function renderHome(){var h="";
 h+='<div class="hero"><div class="mono kicker">你無法選擇生在哪個時代 · 也無法選擇生在哪個家</div><h1>一<span class="rd">生</span></h1><p>108 個人的一生，按聖經與史料展開。抽一個人，把他的一生走到最後。</p><p class="small"><b id="born-count" style="color:var(--ink);font-size:16px">0</b> 你打開這個頁面後出生的嬰兒<br><b id="died-count" style="color:var(--ink);font-size:16px">0</b> 同一段時間裡離世的人<br><span class="small">每秒約 4 人出生、約 2 人離世（約數）</span></p><div class="verse">「耶和華不像人看人，人是看外貌，耶和華是看內心。」<br><span class="small">—— 撒母耳記上 16:7</span></div></div>';
