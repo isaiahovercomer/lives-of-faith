@@ -6,33 +6,39 @@
 <title>一生 · 聖經人物與召會歷史人物</title>
 <meta name="description" content="摩西、大衛、彼得、保羅、奧古斯丁、倪柝聲——六個人的一生，按聖經與史料展開，可播放、可暫停、可對照。">
 <style>
-:root{--bg:#EBF0ED;--card:#F7FAF8;--ink:#122029;--muted:#5c6f66;--accent:#8C1D3C;--accent2:#6d142e;--teal:#0F6E68;--line:#d5e0d9;--soft:#DCEDEA;--green:#2B7A4E;--gold:#9C7020;--dark:#0E191F}
+:root{--bg:#EBF0ED;--card:#F7FAF8;--ink:#13212A;--muted:#5c6f66;--accent:#8C1D3C;--accent2:#6d142e;--teal:#14665C;--line:#d5e0d9;--soft:#DCEDEA;--mint:#E6F2EE;--pale:#DCE4E1;--green:#2B7A4E;--gold:#9C7020;--dark:#0E191F}
 [data-theme="dark"]{--bg:#122029;--card:#1a2b26;--ink:#e8efec;--muted:#9db3a8;--line:#2c423a;--soft:#1e3a34}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"PingFang TC","Microsoft JhengHei","Noto Sans TC",sans-serif;line-height:1.75;font-size:16px}
 h1,h2,h3,.serif{font-family:"Songti TC","Noto Serif TC","PMingLiU",Georgia,serif}
 a{color:var(--teal)}
-.wrap{max-width:720px;margin:0 auto;padding:0 18px 90px}
+.wrap{max-width:1024px;margin:0 auto;padding:0 18px 90px}
 .mono{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;letter-spacing:1px}
-header.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
-header.top .in{max-width:720px;margin:0 auto;padding:10px 18px;display:flex;align-items:baseline;gap:10px}
+header.top{background:var(--bg);border-bottom:1px solid var(--line)}
+header.top .in{max-width:1024px;margin:0 auto;padding:10px 18px;display:flex;align-items:baseline;gap:10px}
 header.top b{font-family:"Songti TC","Noto Serif TC",serif;font-size:20px;letter-spacing:2px}
 header.top b a{color:var(--ink);text-decoration:none}
 header.top span{color:var(--muted);font-size:12px}
 header.top nav{margin-left:auto;font-size:13px}
-header.top nav a{margin-left:12px;text-decoration:none;color:var(--muted)}
-.topmicro{max-width:720px;margin:0 auto;padding:8px 18px 0;color:var(--teal);font-size:12px}
-.hero{padding:30px 0 8px}
+header.top nav a{margin-left:8px;text-decoration:none;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:5px 12px;background:var(--card)}
+.topmicro{max-width:1024px;margin:0 auto;padding:8px 18px 0;color:var(--teal);font-size:12px}
+.hero{padding:36px 0 8px}
 .hero .kicker{color:var(--teal);font-size:12px;letter-spacing:2px}
-.hero h1{font-size:64px;line-height:1.15;margin:8px 0;letter-spacing:6px}
+.hero h1{font-size:96px;line-height:1.05;margin:8px 0;letter-spacing:6px}
+.hero h1 a{color:inherit;text-decoration:none}
 .hero h1 .rd{color:var(--accent)}
 .hero p{color:var(--muted);margin:6px 0;font-size:17px;line-height:1.7}
-.hero .verse{margin:18px 0 0;max-width:560px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px;font-family:"Songti TC","Noto Serif TC",serif;font-size:17px}
+.hero .verse{margin:18px 0 0;max-width:560px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 18px;font-family:"Songti TC","Noto Serif TC",serif;font-size:17px}
 @media(max-width:560px){.hero h1{font-size:48px}}
-.hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:16px;align-items:start}
+.hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:start}
 @media(max-width:640px){.hero-grid{grid-template-columns:1fr}}
-.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px;margin:16px 0}
+.hero-r{margin:0}
+.hero-r h3{font-size:20px}
+.live-counts{display:flex;gap:32px;margin:18px 0 4px}
+.live-counts b{display:block;font-family:"Songti TC","Noto Serif TC",serif;font-size:36px;line-height:1.1;color:var(--ink)}
+.live-counts span{font-size:13px;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px 24px;margin:24px 0}
 .card h2{margin:0 0 6px;font-size:21px}
 .card h3{margin:0 0 4px;font-size:18px}
 .muted{color:var(--muted);font-size:14px}
@@ -53,12 +59,14 @@ header.top nav a{margin-left:12px;text-decoration:none;color:var(--muted)}
 .person .life{font-size:14px;margin:6px 0}
 .person .tagline{font-size:14px;color:var(--muted)}
 .btn{display:inline-block;border:1px solid var(--accent);background:var(--accent);color:#fff;border-radius:6px;padding:12px 22px;font-size:16px;font-family:"Songti TC","Noto Serif TC",serif;cursor:pointer;text-decoration:none}
+.btn.big{height:56px;padding:0 28px;font-size:17px;display:inline-flex;align-items:center;justify-content:center}
 .btn.ghost{background:var(--card);color:var(--ink);border-color:var(--line)}
 .btn.small{padding:7px 14px;font-size:13px;font-family:inherit}
 .btn:disabled{opacity:.45;cursor:default}
-input[type=text],textarea{width:100%;border:1px solid var(--accent);border-radius:6px;padding:10px 12px;font-size:15px;font-family:inherit;background:#fff;color:var(--ink)}
+input[type=text]{width:100%;border:1px solid var(--accent);border-radius:6px;padding:10px 12px;font-size:15px;font-family:inherit;background:#fff;color:var(--ink)}
+textarea{width:100%;border:2px solid var(--accent);border-radius:6px;padding:10px 12px;font-size:15px;font-family:inherit;background:#fff;color:var(--ink)}
 [data-theme="dark"] input[type=text],[data-theme="dark"] textarea{background:#22332d;color:var(--ink)}
-.player{position:sticky;top:52px;z-index:15;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:14px 0}
+.player{position:sticky;top:0;z-index:15;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin:24px 0}
 .player .age{font-family:"Songti TC","Noto Serif TC",serif;font-size:48px;line-height:1.1}
 .player .age small{font-size:14px;color:var(--muted)}
 .player .agebar{height:2px;background:var(--line);margin-top:6px}
@@ -83,8 +91,9 @@ input[type=text],textarea{width:100%;border:1px solid var(--accent);border-radiu
 .ev p{margin:4px 0;font-size:15px}
 .ev .meta{font-size:13px;color:var(--muted)}
 .record-box{max-height:70vh;overflow-y:auto;border-top:1px solid var(--line);margin-top:8px}
-.rec{display:flex;gap:10px;padding:10px 4px;border-bottom:1px solid var(--line);animation:recIn .3s ease}
+.rec{display:flex;gap:10px;padding:12px 0;border-bottom:1px solid var(--line);animation:recIn .3s ease}
 @keyframes recIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.rec .age-badge{font-size:13px;color:var(--muted);min-width:45px;white-space:nowrap;padding-top:2px}
 .rec .r-body{flex:1;min-width:0}
 .rec .r-body b{font-size:15px}
 .rec .r-body p{margin:2px 0;font-size:14px}
@@ -94,7 +103,7 @@ input[type=text],textarea{width:100%;border:1px solid var(--accent);border-radiu
 .pause-card{cursor:pointer}
 .pause-card .q{font-family:"Songti TC","Noto Serif TC",serif;font-size:17px}
 .modal-bg{position:fixed;inset:0;background:rgba(18,32,41,.55);z-index:50;display:flex;align-items:center;justify-content:center;padding:18px}
-.modal{background:var(--card);border-radius:14px;max-width:560px;width:100%;padding:22px 22px 26px;max-height:86vh;overflow:auto}
+.modal{background:var(--card);border-radius:8px;max-width:560px;width:100%;padding:28px 28px 32px;max-height:86vh;overflow:auto}
 .modal h3{margin-top:0;font-size:28px}
 .modal .toprow{display:flex;justify-content:space-between;color:var(--accent);font-size:13px}
 .quote{border-left:4px solid var(--teal);background:var(--soft);padding:10px 14px;border-radius:0 6px 6px 0;font-size:14px;color:var(--muted)}
@@ -105,16 +114,26 @@ input[type=text],textarea{width:100%;border:1px solid var(--accent);border-radiu
 .compare .col h3{text-align:center}
 select{border:1px solid var(--line);border-radius:6px;padding:9px 10px;font-size:15px;background:var(--card);color:var(--ink);max-width:100%}
 .note{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:14px;color:var(--muted)}
-footer{border-top:1px solid var(--line);margin-top:36px;padding-top:18px;color:var(--muted);font-size:13px}
+footer{border:1px dashed var(--line);border-radius:8px;margin-top:48px;padding:16px 20px;color:var(--muted);font-size:13px}
 .pill{display:inline-block;background:var(--soft);border-radius:999px;padding:3px 10px;font-size:12px;color:var(--muted);margin-right:6px}
 .saved{font-size:14px;border-left:3px solid var(--teal);padding:6px 10px;margin:8px 0;background:var(--soft)}
 .lifemap{display:grid;grid-template-columns:repeat(auto-fill,minmax(11px,1fr));gap:3px;margin:10px 0}
-.lifemap i{display:block;aspect-ratio:1;border-radius:2px;background:#dfe7e1}
+.lifemap i{display:block;aspect-ratio:1;border-radius:2px;background:var(--pale)}
 .lifemap i.done{background:var(--green)}
 .lifemap i.now{background:var(--card);border:2px solid var(--accent)}
-.cert{border-top:6px solid var(--accent)}
+.cert{overflow:hidden}
+.cert-band{background:var(--accent);color:#fff;display:flex;justify-content:space-between;padding:10px 24px;margin:-20px -24px 14px;font-size:13px;letter-spacing:2px;border-radius:8px 8px 0 0}
 .cert .fields{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px;margin-top:12px;font-size:14px}
+.cert .fields div{border-top:1px dashed var(--line);padding-top:8px}
 .cert .fields b{display:block;font-size:12px;color:var(--muted);font-weight:400}
+.opt-btn{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:12px 14px;margin:8px 0 0;font-size:15px;font-weight:700;line-height:1.6;cursor:pointer;color:var(--ink)}
+.opt-btn.sel{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.chip{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:6px 12px;margin:6px 6px 0 0;font-size:13px;cursor:pointer;background:var(--card);color:var(--ink)}
+.chip.sel{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.review-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center;margin:14px 0}
+@media(max-width:560px){.review-grid{grid-template-columns:repeat(2,1fr)}}
+.review-grid b{display:block;font-family:"Songti TC","Noto Serif TC",serif;font-size:26px;color:var(--ink)}
+.review-grid span{font-size:12px;color:var(--muted)}
 .bar-row{display:grid;grid-template-columns:64px 1fr 44px;gap:8px;align-items:center;font-size:13px;margin:8px 0}
 .bar-row .track{height:10px;background:var(--line);border-radius:2px}
 .bar-row .track i{display:block;height:10px;background:var(--teal);border-radius:2px}
@@ -135,7 +154,7 @@ footer{border-top:1px solid var(--line);margin-top:36px;padding-top:18px;color:v
 <div class="wrap"><footer class="mono" id="site-foot"></footer></div>
 <script>
 "use strict";
-var VERSION="v8.0";
+var VERSION="v9.0";
 /* 資料標籤：經文 / 史料 / 推測 / 傳統說法 / 模擬 —— 不確定的不寫成定論 */
 var PEOPLE=[
 {id:"moses",name:"摩西",en:"Moses",era:"舊約",years:"約主前 15 世紀或 13 世紀（兩說並存）",lifespan:120,role:"先知 · 領袖",birth:"生於埃及，利未人的兒子",tagline:"從法老宮廷到曠野，從曠野到西乃山——一生三個四十年。",verse:"摩西為人極其謙和，勝過世上的眾人。",verseRef:"民數記 12:3",intro:"摩西生在法老下令殺害希伯來男嬰的年代，卻在法老的宮廷長大。他的絕對年代有兩說：按王上 6:1 推算約主前 1446 年（早說），按出埃及記 1:11 蘭塞城推算約主前 13 世紀（晚說）。本頁年齡按聖經明記的三個四十年展開，絕對年份只寫約數。",stages:[
@@ -18210,6 +18229,7 @@ function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").repl
 function byId(id){for(var i=0;i<PEOPLE.length;i++)if(PEOPLE[i].id===id)return PEOPLE[i];return null}
 function ls(k){try{return localStorage.getItem(k)}catch(e){return null}}
 function lsSet(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function lsDel(k){try{localStorage.removeItem(k)}catch(e){}}
 function tag(kind){return '<span class="tag kind-'+kind+'">'+kind+'</span>'}
 function evHTML(p,ev,now,idx){var cls=now?"ev now":(state.age>=ev.age?"ev done":"ev");return '<div class="'+cls+'" data-age="'+ev.age+'" data-idx="'+idx+'"><span class="age-badge">'+ev.age+' 歲</span> · <span class="muted">'+esc(ev.year)+'</span> '+tag(ev.kind)+'<h4>'+esc(ev.title)+'</h4><p>'+esc(ev.text)+'</p><div class="meta">'+esc(ev.place)+'　·　'+esc(ev.ref)+'</div></div>'}
 function updateNow(){var curIdx=null;if(state._flat){for(var i=0;i<state._flat.length;i++){if(state.showAll||state.age>=state._flat[i].ev.age)curIdx=state._flat[i].idx}}
@@ -18329,6 +18349,43 @@ function currentFlatIdx(){if(!state._flat||!state._flat.length)return -1;var idx
 function syncStage(){var p=byId(state.id);if(!p||!state._flat)return;var idx=currentFlatIdx();if(idx<0)return;if(idx===state._stageIdx&&document.getElementById("stage-canvas"))return;state._stageIdx=idx;var fl=state._flat[idx];state._stageAction=pixelActionFor(fl.ev);state._stageEv=fl.ev;var cap=document.getElementById("stage-cap");if(cap)cap.innerHTML="<b>"+fl.ev.age+" 歲 · "+esc(fl.ev.title)+"</b> <span class=\"pill\">"+PIXEL_ACT_LABEL[state._stageAction]+"</span>";drawStage()}
 function startStage(){stopStage();state._stageIdx=-1;state._stageFrame=0;syncStage();window.__stageTimer=setInterval(function(){state._stageFrame=(state._stageFrame||0)^1;drawStage();drawWalker()},350)}
 function stopStage(){if(window.__stageTimer){clearInterval(window.__stageTimer);window.__stageTimer=null}}
+/* v9 抉擇選項與人生回顧：選項與回應只存在瀏覽器本機，只在自己的裝置上 */
+function getChoice(p,age){return ls("life-choice-"+p.id+"-"+age)||""}
+function setChoice(p,age,v){lsSet("life-choice-"+p.id+"-"+age,v)}
+function getPausePick(p,age){return ls("life-pause-pick-"+p.id+"-"+age)||""}
+function setPausePick(p,age,v){lsSet("life-pause-pick-"+p.id+"-"+age,v)}
+function choiceCounts(p){var n=0,m=0;p.decisions.forEach(function(d){var c=getChoice(p,d.age);if(c){n++;if(c==="his")m++}});return {made:n,match:m,total:p.decisions.length}}
+function pausePickCount(p){var n=0;p.pauses.forEach(function(ps){if(getPausePick(p,ps.age))n++});return n}
+function pauseNoteCount(p){var n=0;p.pauses.forEach(function(ps){if(ls("life-note-"+p.id+"-"+ps.age))n++});return n}
+function renderReview(p){
+var box=document.getElementById("review-card");if(!box)return;
+var cc=choiceCounts(p),pc=pausePickCount(p),nc=pauseNoteCount(p);
+var fin=state.age>=p.lifespan;
+var show=fin||state.showAll;
+if(!show){box.innerHTML="";box.style.display="none";return}
+box.style.display="";
+var evCount=p.stages.reduce(function(n,s){return n+s.events.length},0);
+var h='<h2>人生回顧</h2>';
+h+='<p class="muted">你陪 '+esc(p.name)+' 走完的一生，留在這裡。只存在你自己的手機或瀏覽器裡。</p>';
+h+='<div class="review-grid"><div><b>'+ageStr(p)+'</b><span>一生的長度</span></div><div><b>'+cc.made+' / '+cc.total+'</b><span>個抉擇你選了</span></div><div><b>'+(pc+nc)+'</b><span>個暫停點你留了回應</span></div><div><b>'+evCount+'</b><span>個事件</span></div></div>';
+if(cc.total){
+if(cc.made===0)h+='<p>'+cc.total+' 個抉擇，你一個都還沒選。走到抉擇點時，點一個選項，這裡就會長出來。</p>';
+else{
+h+='<p>'+cc.total+' 個抉擇裡，你選了 '+cc.made+' 個；其中 '+cc.match+' 次和他選了同一條路'+(cc.match===cc.total?'——每一次都走他走過的路。':(cc.match===0?'——每一次都走了另一條路。':'。'))+'</p>';
+h+=p.decisions.map(function(d){var c=getChoice(p,d.age);var line=c?(c==="his"?'你選了：他走過的路（和他一樣）':'你選了：另一條路（和他不同）'):'還沒選';
+return '<p style="font-size:15px;margin:8px 0"><b>'+d.age+' 歲</b>　'+esc(d.title)+'<br><span class="muted">'+line+'</span></p>'}).join("");
+}}
+var notes=[];p.pauses.forEach(function(ps){var t=ls("life-note-"+p.id+"-"+ps.age);if(t)notes.push({age:ps.age,t:t})});
+if(notes.length){h+='<h3 style="margin-top:16px">你留下的字</h3>'+notes.map(function(n){return '<div class="saved">'+n.age+' 歲：'+esc(n.t)+'</div>'}).join("")}
+var finals=[];try{finals=JSON.parse(ls("life-final-"+p.id)||"[]")}catch(e){finals=[]}
+if(finals.length){h+='<h3 style="margin-top:16px">你留給他的一句話</h3>'+finals.map(function(t){return '<div class="saved">'+esc(t)+'</div>'}).join("")}
+h+='<p class="serif" style="font-size:17px;margin-top:16px">「'+esc(p.verse)+'」<br><span class="small">—— '+esc(p.verseRef)+'</span></p>';
+h+='<p>'+esc(p.name)+'走完了他的一生，你也走了一遍。</p>';
+h+='<div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap"><button class="btn" id="review-replay">↻ 再走一次他的一生</button><button class="btn ghost" id="review-clear">清除我的選擇</button></div>';
+box.innerHTML=h;
+var rp=document.getElementById("review-replay");if(rp)rp.onclick=function(){stopPlay();state.age=0;state.shown={};startPlay();renderPerson()};
+var rc=document.getElementById("review-clear");if(rc)rc.onclick=function(){if(rc.getAttribute("data-arm")){p.decisions.forEach(function(d){lsDel("life-choice-"+p.id+"-"+d.age)});p.pauses.forEach(function(ps){lsDel("life-pause-pick-"+p.id+"-"+ps.age)});renderPerson()}else{rc.setAttribute("data-arm","1");rc.textContent="確定清除？點一下就清掉"}};
+}
 function tickUpdate(){var p=byId(state.id);if(!p)return;var st=currentStage(p);var prog=Math.round(state.age/p.lifespan*100);
 var an=document.getElementById("age-num");if(an)an.innerHTML=state.age.toFixed(0)+' <small>歲 / '+ageStr(p)+'</small>';
 var pt=document.getElementById("prog-text");if(pt)pt.textContent=st.title+' · '+prog+'%';
@@ -18340,7 +18397,7 @@ var lm=document.getElementById("lifemap");if(lm){var cells=lm.children;for(var i
 if(state._flat){for(var i=0;i<state._flat.length;i++){var f=state._flat[i];if(state._shownIdx[f.idx])continue;if(!(state.showAll||state.age>=f.ev.age))continue;state._shownIdx[f.idx]=1;
 var rb=document.getElementById("record-box");if(rb){var atTop=rb.scrollTop<=4;var t1=document.createElement("div");t1.innerHTML=state._evRow[f.idx];if(t1.firstChild)rb.insertBefore(t1.firstChild,rb.firstChild);if(atTop)rb.scrollTop=0}
 var blk=document.getElementById("stage-blk-"+f.si);if(blk)blk.style.display="";var cont=document.getElementById("stage-evs-"+f.si);if(cont){var t2=document.createElement("div");t2.innerHTML=state._evHTML[f.idx];if(t2.firstChild)cont.appendChild(t2.firstChild)}}}
-updateNow();syncCards();var wk=document.getElementById("walker");if(wk)wk.style.left=prog+'%';syncStage()}
+updateNow();syncCards();var wk=document.getElementById("walker");if(wk)wk.style.left=prog+'%';syncStage();var cc0=choiceCounts(p);var rsig=(state.age>=p.lifespan?"F":"")+(state.showAll?"A":"")+cc0.made+"-"+cc0.match+"-"+pausePickCount(p)+"-"+pauseNoteCount(p);if(rsig!==state._reviewSig){state._reviewSig=rsig;renderReview(p)}}
 function currentStage(p){for(var i=p.stages.length-1;i>=0;i--){var st=p.stages[i];if(st.events.length&&state.age>=st.events[0].age)return st}return p.stages[0]}
 function stopPlay(){state.playing=false;if(state.timer){clearInterval(state.timer);state.timer=null}}
 function startPlay(){if(state.playing)return;var p=byId(state.id);if(!p)return;if(state.age>=p.lifespan){state.age=0;state.shown={}}state.playing=true;state.timer=setInterval(function(){var p2=byId(state.id);if(!p2){stopPlay();return}state.age=Math.min(p2.lifespan,state.age+p2.lifespan/900*state.speed);var ps=p2.pauses;for(var i=0;i<ps.length;i++){if(state.age>=ps[i].age&&!state.shown[ps[i].age]){state.shown[ps[i].age]=1;stopPlay();showPause(p2,ps[i]);renderPerson();return}}if(state.age>=p2.lifespan){stopPlay();renderPerson();return}tickUpdate()},100)}
@@ -18348,12 +18405,11 @@ function showPause(p,ps){var key="life-note-"+p.id+"-"+ps.age;var old=ls(key)||"
 function renderPerson(){var p=byId(state.id);if(!p)return;var st=currentStage(p);var prog=Math.round(state.age/p.lifespan*100);var h="";
 h+='<p style="margin:14px 0 0"><a href="#/">← 回人物列表</a></p>';
 var places={};p.stages.forEach(function(s){s.events.forEach(function(ev){places[ev.place]=1})});var placeCount=Object.keys(places).length;var evCount=p.stages.reduce(function(n,s){return n+s.events.length},0);
-h+='<div class="card cert"><div class="toprow" style="display:flex;justify-content:space-between;color:var(--accent);font-size:13px"><span>人物檔案</span><span>'+p.era+'</span></div><h2 style="font-size:32px;margin:8px 0 0">'+p.name+' <span class="small">'+esc(p.en)+'</span></h2><p class="serif" style="font-size:18px">'+esc(p.tagline)+'</p><p class="muted" style="font-size:15px">「'+esc(p.verse)+'」<br>—— '+esc(p.verseRef)+'</p><div class="fields"><div><b>出生</b>'+esc(p.birth)+'</div><div><b>年代</b>'+esc(p.years)+'</div><div><b>身分</b>'+esc(p.role)+'</div><div><b>壽數</b>'+ageStr(p)+'</div></div><p style="text-align:left;font-size:15px;margin-top:14px">'+esc(p.intro)+'</p></div>';
+h+='<div class="card cert"><div class="cert-band"><span>人物檔案</span><span>'+p.era+'</span></div><h2 style="font-size:40px;margin:8px 0 0">'+p.name+' <span class="small">'+esc(p.en)+'</span></h2><p class="serif" style="font-size:18px">'+esc(p.tagline)+'</p><p class="muted" style="font-size:15px">「'+esc(p.verse)+'」<br>—— '+esc(p.verseRef)+'</p><div class="fields"><div><b>出生</b>'+esc(p.birth)+'</div><div><b>年代</b>'+esc(p.years)+'</div><div><b>身分</b>'+esc(p.role)+'</div><div><b>壽數</b>'+ageStr(p)+'</div></div><p style="text-align:left;font-size:15px;margin-top:14px">'+esc(p.intro)+'</p></div>';
 h+='<div class="card"><div class="stats"><div><b>'+(p.lifespanEst?"約 ":"")+p.lifespan+'</b><span>歲 · 一生的長度</span></div><div><b>'+evCount+'</b><span>個事件</span></div><div><b>'+p.pauses.length+'</b><span>個暫停點</span></div><div><b>'+placeCount+'</b><span>個足跡地點</span></div></div></div>';
-h+='<div class="player"><div style="display:flex;justify-content:space-between;align-items:baseline"><span class="age" id="age-num">'+state.age.toFixed(0)+' <small>歲 / '+ageStr(p)+'</small></span><span class="muted" id="prog-text">'+esc(st.title)+' · '+prog+'%</span></div><div style="position:relative"><canvas id="walker" width="12" height="15" style="left:'+prog+'%"></canvas><div class="agebar"><i id="agebar-fill" style="width:'+prog+'%"></i></div></div><div class="muted" id="focus-line" style="margin-top:6px">今年的重心：'+esc(st.title)+'</div><input type="range" min="0" max="'+p.lifespan+'" step="0.5" value="'+state.age+'" id="scrub"><div class="row"><button class="btn" id="play-btn">'+(state.playing?"暫停":"▶ 播放他的一生")+'</button><span class="small">速度</span>'+[1,2,4,8,16].map(function(s){return '<button class="speed'+(state.speed===s?" on":"")+'" data-speed="'+s+'">'+s+'×</button>'}).join("")+'<span class="small">1× 約 90 秒走完一生</span><button class="btn small ghost" id="replay-btn">↻ 重跑一次</button><button class="btn small ghost" id="next-pause-btn">快轉到下一個暫停點 »</button><button class="btn small ghost" id="showall-btn">'+(state.showAll?"跑一生模式":"顯示全部時間軸")+'</button></div></div>';
+h+='<div class="player"><div style="display:flex;justify-content:space-between;align-items:baseline"><span class="age" id="age-num">'+state.age.toFixed(0)+' <small>歲 / '+ageStr(p)+'</small></span><span class="muted" id="prog-text">'+esc(st.title)+' · '+prog+'%</span></div><div style="position:relative"><canvas id="walker" width="12" height="15" style="left:'+prog+'%"></canvas><div class="agebar"><i id="agebar-fill" style="width:'+prog+'%"></i></div></div><div class="muted" id="focus-line" style="margin-top:6px">今年的重心：'+esc(st.title)+'</div><input type="range" min="0" max="'+p.lifespan+'" step="0.5" value="'+state.age+'" id="scrub"><div class="row"><button class="btn" id="play-btn">'+(state.playing?"暫停":"▶ 播放他的一生")+'</button><span class="small">速度</span>'+[1,2,4,8,16].map(function(s){return '<button class="speed'+(state.speed===s?" on":"")+'" data-speed="'+s+'">'+s+'×</button>'}).join("")+'<span class="small">1× 約 90 秒走完一生</span><button class="btn small ghost" id="replay-btn">↻ 重跑一次</button><button class="btn small ghost" id="next-pause-btn">快轉到下一個暫停點 »</button><button class="btn small ghost" id="showall-btn">'+(state.showAll?"跑一生模式":"顯示全部時間軸")+'</button><button class="btn small ghost" id="leave-btn">✕ 離開</button></div></div>';
 h+='<div class="card stage-card"><h3>人生小舞台</h3><p class="muted">小人照著現在走到的事件做動作，在同一個地方一直演下去。</p><canvas id="stage-canvas" width="192" height="120"></canvas><p class="stage-cap" id="stage-cap"></p></div>';
 var mapHtml='<div class="card"><h3>人生地圖</h3><p class="muted">一格是一年。走過的填綠色，現在這一年是酒紅框，還沒到的留白。</p><div class="lifemap" id="lifemap">';for(var yy=0;yy<p.lifespan;yy++){var cc=yy<Math.floor(state.age)?"done":(yy===Math.floor(state.age)?"now":"");mapHtml+='<i class="'+cc+'"></i>'}mapHtml+='</div><p class="small" id="map-note">已走 '+Math.floor(state.age)+' 年 · 還剩 '+(p.lifespan-Math.floor(state.age))+' 年</p></div>';
-h+=mapHtml;
 state._evHTML={};state._evRow={};state._shownIdx={};state._flat=[];
 p.stages.forEach(function(s,si){s.events.forEach(function(ev){var idx=state._flat.length;state._flat.push({ev:ev,si:si,idx:idx});
 state._evHTML[idx]=evHTML(p,ev,false,idx);
@@ -18364,35 +18420,42 @@ h+='<div id="chrono">';
 p.stages.forEach(function(s,si){var cards=state._flat.filter(function(f){return f.si===si&&(state.showAll||state.age>=f.ev.age)}).map(function(f){return state._evHTML[f.idx]}).join("");
 h+='<div id="stage-blk-'+si+'"'+(cards?"":' style="display:none"')+'><div class="stage"><h3>'+esc(s.title)+'</h3><div class="range">'+esc(s.range)+'</div></div><div id="stage-evs-'+si+'">'+cards+'</div></div>'});
 h+='</div>';
+h+=mapHtml;
 h+='<div class="card"><h2>人生暫停點</h2><p class="muted">播放到這些年歲時會自動停下來，問你一個問題。也可以直接點開。跑到哪、出現到哪。</p><p class="small" id="pause-empty">還沒走到第一個暫停點。</p>';
-p.pauses.forEach(function(ps){var saved=ls("life-note-"+p.id+"-"+ps.age);var on=state.showAll||state.age>=ps.age;h+='<div class="card pause-card" data-pause="'+ps.age+'" style="margin:10px 0'+(on?"":";display:none")+'"><span class="pill">'+ps.age+' 歲</span><div class="q">'+esc(ps.q)+'</div>'+(saved?'<div class="saved">你留下的字：'+esc(saved)+'</div>':"")+'</div>'});
+p.pauses.forEach(function(ps){var saved=ls("life-note-"+p.id+"-"+ps.age);var pk=getPausePick(p,ps.age);var on=state.showAll||state.age>=ps.age;h+='<div class="card pause-card" data-pause="'+ps.age+'" style="margin:10px 0'+(on?"":";display:none")+'"><span class="pill">'+ps.age+' 歲</span><div class="q">'+esc(ps.q)+'</div>'+(saved?'<div class="saved">你留下的字：'+esc(saved)+'</div>':"")+'<div style="margin-top:8px"><span class="small muted">沒時間寫？點一個就好：</span><br><button class="chip'+(pk==="hit"?" sel":"")+'" data-pause-pick="hit" data-age="'+ps.age+'">打中我了</button><button class="chip'+(pk==="diff"?" sel":"")+'" data-pause-pick="diff" data-age="'+ps.age+'">和我想的不一樣</button><button class="chip'+(pk==="save"?" sel":"")+'" data-pause-pick="save" data-age="'+ps.age+'">先記下來</button></div></div>'});
 h+='</div>';
-h+='<div class="card"><h2>抉擇點</h2><p class="muted">只寫歷史上真實發生過的抉擇，不寫架空的平行人生。跑到哪、出現到哪。</p><p class="small" id="dec-empty">還沒走到第一個抉擇點。</p>';
-p.decisions.forEach(function(d){var on2=state.showAll||state.age>=d.age;h+='<div class="dec" data-age="'+d.age+'"'+(on2?"":' style="display:none"')+'><span class="pill">'+d.age+' 歲</span><b>'+esc(d.title)+'</b><p>'+esc(d.choice)+'</p><p class="muted">另一條路：'+esc(d.alt)+'</p><p>結果：'+esc(d.outcome)+'</p><p class="small">'+esc(d.ref)+'</p></div>'});
+h+='<div class="card"><h2>抉擇點</h2><p class="muted">只寫歷史上真實發生過的抉擇，不寫架空的平行人生。跑到哪、出現到哪。點一個選項，走走看；走完一生，會生成你的人生回顧。</p><p class="small" id="dec-empty">還沒走到第一個抉擇點。</p>';
+p.decisions.forEach(function(d){var on2=state.showAll||state.age>=d.age;var ch=getChoice(p,d.age);h+='<div class="dec" data-age="'+d.age+'"'+(on2?"":' style="display:none"')+'><span class="pill">'+d.age+' 歲</span><b>'+esc(d.title)+'</b><p>'+esc(d.choice)+'</p><p class="muted">另一條路：'+esc(d.alt)+'</p><p>結果：'+esc(d.outcome)+'</p><p class="muted" style="margin-top:10px">如果是你，你會怎麼選？不用寫，點一個就好。</p><button class="opt-btn'+(ch==="his"?" sel":"")+'" data-choice="his" data-age="'+d.age+'">走他走過的路</button><button class="opt-btn'+(ch==="alt"?" sel":"")+'" data-choice="alt" data-age="'+d.age+'">走另一條路</button><p class="small" data-choice-line="'+d.age+'">'+(ch?(ch==="his"?'你選了：他走過的路（和他一樣）':'你選了：另一條路（和他不同）'):'')+'</p><p class="small">'+esc(d.ref)+'</p></div>'});
 h+='</div>';
 h+='<div class="card"><h2>對照一個人</h2><p class="muted">和同時代或同主題的人並排比較一生。對照以年齡對齊，不以年份對齊。</p><select id="cmp-sel">'+PEOPLE.filter(function(x){return x.id!==p.id}).map(function(x){return '<option value="'+x.id+'">'+x.name+'</option>'}).join("")+'</select><div id="cmp-out" style="margin-top:10px"></div></div>';
 h+='<div class="card"><h2>結尾 · 留一句話</h2><p class="muted">走完他的一生，留一句話給這個人，也留一句話給自己。只存在你自己的手機或瀏覽器裡。</p><textarea id="final-note" rows="3" placeholder="例如：摩西，謝謝你沒有放棄那四十年。"></textarea><div style="margin-top:10px"><button class="btn" id="final-save">存下這句話</button></div><div id="final-list"></div></div>';
+h+='<div class="card" id="review-card"></div>';
 h+='<div class="card"><h2>資料來源與標示</h2><p>'+tag("經文")+' 聖經明記　'+tag("史料")+' 傳記、史料　'+tag("推測")+' 由年代倒推或未明記的年齡　'+tag("傳統說法")+' 教會傳統，非聖經明記　'+tag("模擬")+' 依時代、地理與生活條件模擬，非史料明記　壽數前加「約」者為推估數</p>'+p.sources.map(function(s){return '<p class="small">· '+esc(s)+'</p>'}).join("")+'</div>';
 app.innerHTML=h;
 startStage();
+renderReview(p);
 document.getElementById("scrub").oninput=function(e){stopPlay();state.age=parseFloat(e.target.value);rebuildLists();tickUpdate()};
 document.getElementById("play-btn").onclick=function(){if(state.playing){stopPlay();renderPerson()}else{startPlay();renderPerson()}};
 document.getElementById("replay-btn").onclick=function(){stopPlay();state.age=0;state.shown={};startPlay();renderPerson()};
 document.getElementById("showall-btn").onclick=function(){state.showAll=!state.showAll;renderPerson()};
+document.getElementById("leave-btn").onclick=function(){location.hash="#/"};
 document.getElementById("next-pause-btn").onclick=function(){var nx=null;for(var k=0;k<p.pauses.length;k++){if(p.pauses[k].age>state.age){nx=p.pauses[k];break}}if(!nx){stopPlay();state.age=p.lifespan;renderPerson();return}state.age=nx.age;state.shown[nx.age]=1;showPause(p,nx);renderPerson()};
 var sb=document.querySelectorAll("[data-speed]");for(var i=0;i<sb.length;i++){sb[i].onclick=function(e){state.speed=parseInt(e.target.getAttribute("data-speed"));renderPerson()}};
 var pc=document.querySelectorAll("[data-pause]");for(var j=0;j<pc.length;j++){pc[j].onclick=function(e){var age=parseFloat(e.currentTarget.getAttribute("data-pause"));for(var k=0;k<p.pauses.length;k++)if(p.pauses[k].age===age){state.shown[age]=1;showPause(p,p.pauses[k]);break}}};
+var cb=document.querySelectorAll("[data-choice]");for(var ci=0;ci<cb.length;ci++){cb[ci].onclick=function(e){var age=parseFloat(e.currentTarget.getAttribute("data-age"));var v=e.currentTarget.getAttribute("data-choice");setChoice(p,age,v);var btns=document.querySelectorAll('[data-choice][data-age="'+age+'"]');for(var bi=0;bi<btns.length;bi++){btns[bi].classList.toggle("sel",btns[bi].getAttribute("data-choice")===v)}var ln=document.querySelector('[data-choice-line="'+age+'"]');if(ln)ln.textContent=v==="his"?"你選了：他走過的路（和他一樣）":"你選了：另一條路（和他不同）";renderReview(p)}};
+var pp=document.querySelectorAll("[data-pause-pick]");for(var pi=0;pi<pp.length;pi++){pp[pi].onclick=function(e){e.stopPropagation();var age=parseFloat(e.currentTarget.getAttribute("data-age"));var v=e.currentTarget.getAttribute("data-pause-pick");setPausePick(p,age,v);var chips=document.querySelectorAll('[data-pause-pick][data-age="'+age+'"]');for(var qi=0;qi<chips.length;qi++){chips[qi].classList.toggle("sel",chips[qi].getAttribute("data-pause-pick")===v)}renderReview(p)}};
 function renderFinal(){var list=[];try{list=JSON.parse(ls("life-final-"+p.id)||"[]")}catch(e){list=[]}document.getElementById("final-list").innerHTML=list.map(function(t){return '<div class="saved">'+esc(t)+'</div>'}).join("")}
 renderFinal();
-document.getElementById("final-save").onclick=function(){var v=document.getElementById("final-note").value.trim();if(!v)return;var list=[];try{list=JSON.parse(ls("life-final-"+p.id)||"[]")}catch(e){list=[]}list.push(v);lsSet("life-final-"+p.id,JSON.stringify(list));document.getElementById("final-note").value="";renderFinal()};
+document.getElementById("final-save").onclick=function(){var v=document.getElementById("final-note").value.trim();if(!v)return;var list=[];try{list=JSON.parse(ls("life-final-"+p.id)||"[]")}catch(e){list=[]}list.push(v);lsSet("life-final-"+p.id,JSON.stringify(list));document.getElementById("final-note").value="";renderFinal();renderReview(p)};
 var sel=document.getElementById("cmp-sel");var pairPartner=null;PAIRS.forEach(function(pr){if(pr[0]===p.id)pairPartner=pr[1];if(pr[1]===p.id)pairPartner=pr[0]});sel.value=pairPartner||PEOPLE.filter(function(x){return x.id!==p.id})[0].id;
 function renderCmp(){var q=byId(sel.value);if(!q)return;var cols=function(pp){var s="";pp.stages.forEach(function(st){s+='<div class="stage"><h3 style="font-size:16px">'+esc(st.title)+'</h3></div>';st.events.forEach(function(ev){s+='<p style="font-size:14px;margin:8px 0"><b>'+ev.age+' 歲</b>　'+esc(ev.title)+'</p>'})});return s};document.getElementById("cmp-out").innerHTML='<div class="compare"><div class="col"><h3>'+p.name+'</h3>'+cols(p)+'</div><div class="col"><h3>'+q.name+'</h3>'+cols(q)+'</div></div>'}
 sel.onchange=renderCmp;renderCmp();updateNow();syncCards();
 }
 function renderHome(){var h="";
-h+='<div class="hero"><div class="mono kicker">你無法選擇生在哪個時代 · 也無法選擇生在哪個家</div><h1>一<span class="rd">生</span></h1><p>'+PEOPLE.length+' 個人的一生，按聖經與史料展開。抽一個人，把他的一生走到最後。</p><p class="small"><b id="born-count" style="color:var(--ink);font-size:16px">0</b> 你打開這個頁面後出生的嬰兒<br><b id="died-count" style="color:var(--ink);font-size:16px">0</b> 同一段時間裡離世的人<br><span class="small">每秒約 4 人出生、約 2 人離世（約數）</span></p><div class="verse">「耶和華不像人看人，人是看外貌，耶和華是看內心。」<br><span class="small">—— 撒母耳記上 16:7</span></div></div>';
-h+='<div class="card" style="text-align:center"><h2>抽一個人，走他的一生</h2><p class="muted">像出生一樣，無法選擇。抽中誰，就走誰的一生。</p><button class="btn" id="draw-btn">🎲 隨機抽一生</button><p class="small" style="margin-top:10px">從 '+PEOPLE.length+' 位中抽 · 抽中後自動開始跑他的一生</p></div>';
-h+='<div class="card"><h2>怎麼走</h2><p style="font-size:15px">1 · 按「隨機抽一生」抽一個人　2 · 他的一生在約 90 秒裡展開，可以暫停、加速、拖動年齡；還沒走到的年份不會出現，走到哪、看到哪　3 · 到暫停點時停下來想一想，留一行字　4 · 走完後留一句話給他，也可以和另一個人並排對照。　5 · 播放時，下方「人生小舞台」有一個像素小人，照著現在走到的事件做動作；進度條上也有一個小人跟著走。</p><p class="small">每段內容都標示出處：經文、史料、推測、傳統說法、模擬。不確定的地方不寫成定論。</p></div>';
+var top5=PEOPLE.slice().sort(function(a,b){return b.lifespan-a.lifespan}).slice(0,5);
+h+='<div class="hero"><div class="hero-grid"><div><div class="mono kicker">你無法選擇生在哪個時代 · 也無法選擇生在哪個家</div><h1><a href="#/">一<span class="rd">生</span></a></h1><p>'+PEOPLE.length+' 個人的一生，按聖經與史料展開。抽一個人，把他的一生走到最後。</p><div class="live-counts"><div><b id="born-count">0</b><span>你打開這個頁面後出生的嬰兒</span></div><div><b id="died-count">0</b><span>同一段時間裡離世的人</span></div></div><p class="small">每秒約 4 人出生、約 2 人離世（約數）</p><div class="verse">「耶和華不像人看人，人是看外貌，耶和華是看內心。」<br><span class="small">—— 撒母耳記上 16:7</span></div></div><div class="card hero-r"><h3>最長壽的人</h3>'+top5.map(function(pp){return '<div class="bar-row"><span>'+pp.name+'</span><span class="track"><i style="width:'+Math.round(pp.lifespan/top5[0].lifespan*100)+'%"></i></span><span>'+ageStr(pp)+'</span></div>'}).join("")+'<p class="small" style="margin-top:10px"><a href="#/sources">看全部 '+PEOPLE.length+' 位的壽數 →</a></p></div></div></div>';
+h+='<div class="card" style="text-align:center"><h2>抽一個人，走他的一生</h2><p class="muted">像出生一樣，無法選擇。抽中誰，就走誰的一生。</p><button class="btn big" id="draw-btn">🎲 隨機抽一生</button><p class="small" style="margin-top:10px">從 '+PEOPLE.length+' 位中抽 · 抽中後自動開始跑他的一生</p></div>';
+h+='<div class="card"><h2>怎麼走</h2><p style="font-size:15px">1 · 按「隨機抽一生」抽一個人　2 · 他的一生在約 90 秒裡展開，可以暫停、加速、拖動年齡；還沒走到的年份不會出現，走到哪、看到哪　3 · 到暫停點時停下來想一想，留一行字　4 · 走完後留一句話給他，也可以和另一個人並排對照。　5 · 播放時，下方「人生小舞台」有一個像素小人，照著現在走到的事件做動作；進度條上也有一個小人跟著走。　6 · 抉擇點不用寫字，點一個選項就好；暫停點沒時間寫，也可以點一個回應。走完一生，會生成你的人生回顧。</p><p class="small">每段內容都標示出處：經文、史料、推測、傳統說法、模擬。不確定的地方不寫成定論。</p></div>';
 h+='<p style="text-align:center;margin:20px 0 0"><a href="javascript:void(0)" id="show-all-link">查看全部 '+PEOPLE.length+' 位人物</a></p><div id="all-people" style="display:none">';
 ["舊約","新約","召會歷史"].forEach(function(era){h+='<h2 style="margin:26px 0 4px">'+era+'</h2><div class="grid">'+PEOPLE.filter(function(p){return p.era===era}).map(function(p){return '<button class="person" data-id="'+p.id+'"><span class="tag era">'+p.era+'</span><div class="name">'+p.name+'</div><div class="en">'+esc(p.en)+' · '+esc(p.years)+'</div><div class="life">一生活了 '+ageStr(p)+' · '+esc(p.birth)+'</div><div class="tagline">'+esc(p.tagline)+'</div></button>'}).join("")+'</div>'});
 h+='<div class="card"><h2>為什麼是這些人</h2><p style="font-size:15px">挑的原則只有一個：聖經敘述夠完整，或傳記、史料夠完整，不靠編造補一生。每一處都有出處可查；年代不確定的地方標為推測，不寫成定論。</p></div>';h+='</div>';
