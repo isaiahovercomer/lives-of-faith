@@ -14286,7 +14286,7 @@ sources:["聖經：撒母耳記上 14:49、18:17–28、19:11–17、25:44；撒
 {age:15,year:"約 15 歲（推測）",title:"長得高大，合乎人眼中的王樣",text:"以利押長得身材高大、外貌出眾，是人眼中作王的材料。後來撒母耳一看見他，心裡就說：「耶和華的受膏者必定在他面前。」",place:"伯利恆",ref:"撒母耳記上 16:6–7",kind:"經文"}]},
 {title:"差點被膏立",range:"25–35 歲 · 伯利恆的獻祭",events:[
 {age:25,year:"約 25 歲（推測）",title:"撒母耳來到耶西家",text:"撒母耳奉差遣到伯利恆耶西家，要從他的兒子中膏立新王。耶西叫以利押從撒母耳面前經過——長子排在第一個。",place:"伯利恆",ref:"撒母耳記上 16:1–6",kind:"經文"},
-{age:25,year:"約 25 歲（推測）",title:"神說：我不揀選他",text:"撒母耳看見以利押，心裡以為他就是受膏者。耶和華卻說：「不要看他的外貌和他身材高大，我不揀選他，因為耶和華不像人看人，人是看外貌，耶和華是看內心。」",place:"伯利恆",ref:"撒母耳記上 16:7",kind:"經文"}]},
+{age:25,year:"約 25 歲（推測）",title:"神說：我不揀選他",text:"撒母耳看見以利押，心裡以為他就是受膏者。耶和華卻說：「不要看他的外貌和他身材高大，我不揀選他。因為要緊的不是人怎樣看；人是看外貌，耶和華是看內心。」",place:"伯利恆",ref:"撒母耳記上 16:7",kind:"經文"}]},
 {title:"關鍵轉折",range:"35–50 歲 · 以拉谷戰場",events:[
 {age:38,year:"約 38 歲（推測）",title:"隨掃羅出征，在軍中服役",text:"以利押與兩個弟弟亞比拿達、沙瑪一同隨掃羅出征，在以拉谷與非利士人對峙。歌利亞每天早晚出來罵陣，連續四十日。",place:"以拉谷",ref:"撒母耳記上 17:13、16",kind:"經文"},
 {age:38,year:"約 38 歲（推測）",title:"在陣前怒責大衛",text:"大衛奉父親之命來送餅、探望哥哥，聽見歌利亞罵陣，就問賞賜的事。以利押向他發怒說：「你下來做什麼呢？又將在曠野的那幾隻羊交託誰呢？我知道你的驕傲和你心裡的惡意，你下來特為要看爭戰。」",place:"以拉谷",ref:"撒母耳記上 17:28",kind:"經文"}]},
@@ -14295,7 +14295,7 @@ sources:["聖經：撒母耳記上 14:49、18:17–28、19:11–17、25:44；撒
 pauses:[
 {age:0,q:"以利押是長子，家業、尊榮按規矩都是他的。你是家裡的老大嗎？老大就一定得第一嗎？",note:"撒母耳記上 16:6；17:13。"},
 {age:15,q:"他長得高大出眾，撒母耳一見他就以為他是王。你有沒有因為「看起來像」，就被誤會過？或者誤會過別人？",note:"撒母耳記上 16:6–7。"},
-{age:25,q:"神說：「耶和華不像人看人，人是看外貌，耶和華是看內心。」你覺得自己的內心，經得起這樣的看嗎？",note:"撒母耳記上 16:7。"},
+{age:25,q:"神說：「因為要緊的不是人怎樣看；人是看外貌，耶和華是看內心。」你覺得自己的內心，經得起這樣的看嗎？",note:"撒母耳記上 16:7。"},
 {age:38,q:"他在戰場上罵弟弟驕傲、惡意，其實弟弟是來送餅探望他的。你有沒有把別人的好意，當成惡意罵回去？",note:"撒母耳記上 17:28。"},
 {age:60,q:"聖經最後一次提以利押，是透過他女兒的婚事。他的一生，最後只剩一個名字和一個女兒。你希望後人透過什麼記得你？",note:"歷代志下 11:18。"}],
 decisions:[
@@ -18453,7 +18453,7 @@ sel.onchange=renderCmp;renderCmp();updateNow();syncCards();
 }
 function renderHome(){var h="";
 var top5=PEOPLE.slice().sort(function(a,b){return b.lifespan-a.lifespan}).slice(0,5);
-h+='<div class="hero"><div class="hero-grid"><div><div class="mono kicker">你無法選擇生在哪個時代 · 也無法選擇生在哪個家</div><h1><a href="#/">一<span class="rd">生</span></a></h1><p>'+PEOPLE.length+' 個人的一生，按聖經與史料展開。抽一個人，把他的一生走到最後。</p><div class="live-counts"><div><b id="born-count">0</b><span>你打開這個頁面後出生的嬰兒</span></div><div><b id="died-count">0</b><span>同一段時間裡離世的人</span></div></div><p class="small">每秒約 4 人出生、約 2 人離世（約數）</p><div class="verse">「耶和華不像人看人，人是看外貌，耶和華是看內心。」<br><span class="small">—— 撒母耳記上 16:7</span></div></div><div class="card hero-r"><h3>最長壽的人</h3>'+top5.map(function(pp){return '<div class="bar-row"><span>'+pp.name+'</span><span class="track"><i style="width:'+Math.round(pp.lifespan/top5[0].lifespan*100)+'%"></i></span><span>'+ageStr(pp)+'</span></div>'}).join("")+'<p class="small" style="margin-top:10px"><a href="#/sources">看全部 '+PEOPLE.length+' 位的壽數 →</a></p></div></div></div>';
+h+='<div class="hero"><div class="hero-grid"><div><div class="mono kicker">你無法選擇生在哪個時代 · 也無法選擇生在哪個家</div><h1><a href="#/">一<span class="rd">生</span></a></h1><p>'+PEOPLE.length+' 個人的一生，按聖經與史料展開。抽一個人，把他的一生走到最後。</p><div class="live-counts"><div><b id="born-count">0</b><span>你打開這個頁面後出生的嬰兒</span></div><div><b id="died-count">0</b><span>同一段時間裡離世的人</span></div></div><p class="small">每秒約 4 人出生、約 2 人離世（約數）</p><div class="verse">「因為要緊的不是人怎樣看；人是看外貌，耶和華是看內心。」<br><span class="small">—— 撒母耳記上 16:7</span></div></div><div class="card hero-r"><h3>最長壽的人</h3>'+top5.map(function(pp){return '<div class="bar-row"><span>'+pp.name+'</span><span class="track"><i style="width:'+Math.round(pp.lifespan/top5[0].lifespan*100)+'%"></i></span><span>'+ageStr(pp)+'</span></div>'}).join("")+'<p class="small" style="margin-top:10px"><a href="#/sources">看全部 '+PEOPLE.length+' 位的壽數 →</a></p></div></div></div>';
 h+='<div class="card" style="text-align:center"><h2>抽一個人，走他的一生</h2><p class="muted">像出生一樣，無法選擇。抽中誰，就走誰的一生。</p><button class="btn big" id="draw-btn">🎲 隨機抽一生</button><p class="small" style="margin-top:10px">從 '+PEOPLE.length+' 位中抽 · 抽中後自動開始跑他的一生</p></div>';
 h+='<div class="card"><h2>怎麼走</h2><p style="font-size:15px">1 · 按「隨機抽一生」抽一個人　2 · 他的一生在約 90 秒裡展開，可以暫停、加速、拖動年齡；還沒走到的年份不會出現，走到哪、看到哪　3 · 到暫停點時停下來想一想，留一行字　4 · 走完後留一句話給他，也可以和另一個人並排對照。　5 · 播放時，下方「人生小舞台」有一個像素小人，照著現在走到的事件做動作；進度條上也有一個小人跟著走。　6 · 抉擇點不用寫字，點一個選項就好；暫停點沒時間寫，也可以點一個回應。走完一生，會生成你的人生回顧。</p><p class="small">每段內容都標示出處：經文、史料、推測、傳統說法、模擬。不確定的地方不寫成定論。</p></div>';
 h+='<p style="text-align:center;margin:20px 0 0"><a href="javascript:void(0)" id="show-all-link">查看全部 '+PEOPLE.length+' 位人物</a></p><div id="all-people" style="display:none">';
