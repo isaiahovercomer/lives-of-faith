@@ -63,6 +63,10 @@ input[type=text],textarea{width:100%;border:1px solid var(--accent);border-radiu
 .player .age small{font-size:14px;color:var(--muted)}
 .player .agebar{height:2px;background:var(--line);margin-top:6px}
 .player .agebar i{display:block;height:2px;background:var(--accent)}
+.stage-card canvas{width:100%;max-width:480px;height:auto;image-rendering:pixelated;display:block;margin:6px auto 0;background:#DCEDEA;border:1px solid var(--line);border-radius:10px}
+.stage-cap{text-align:center;margin:10px 0 0}
+.stage-cap b{font-size:15px}
+#walker{position:absolute;bottom:0;left:0%;transform:translateX(-50%);image-rendering:pixelated;width:18px;height:23px;pointer-events:none}
 .player input[type=range]{width:100%;accent-color:var(--accent)}
 .player .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}
 .speed{min-width:44px;padding:7px 10px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;font-size:13px}
@@ -131,7 +135,7 @@ footer{border-top:1px solid var(--line);margin-top:36px;padding-top:18px;color:v
 <div class="wrap"><footer class="mono" id="site-foot"></footer></div>
 <script>
 "use strict";
-var VERSION="v7.2";
+var VERSION="v8.0";
 /* 資料標籤：經文 / 史料 / 推測 / 傳統說法 / 模擬 —— 不確定的不寫成定論 */
 var PEOPLE=[
 {id:"moses",name:"摩西",en:"Moses",era:"舊約",years:"約主前 15 世紀或 13 世紀（兩說並存）",lifespan:120,role:"先知 · 領袖",birth:"生於埃及，利未人的兒子",tagline:"從法老宮廷到曠野，從曠野到西乃山——一生三個四十年。",verse:"摩西為人極其謙和，勝過世上的眾人。",verseRef:"民數記 12:3",intro:"摩西生在法老下令殺害希伯來男嬰的年代，卻在法老的宮廷長大。他的絕對年代有兩說：按王上 6:1 推算約主前 1446 年（早說），按出埃及記 1:11 蘭塞城推算約主前 13 世紀（晚說）。本頁年齡按聖經明記的三個四十年展開，絕對年份只寫約數。",stages:[
@@ -18224,6 +18228,107 @@ var rows=state._flat.filter(function(f){return state.showAll||state.age>=f.ev.ag
 if(rb){rb.innerHTML=rows.map(function(f){state._shownIdx[f.idx]=1;return state._evRow[f.idx]}).reverse().join("")}
 p.stages.forEach(function(s,si){var blk=document.getElementById("stage-blk-"+si);var cont=document.getElementById("stage-evs-"+si);if(!blk||!cont)return;var cards=state._flat.filter(function(f){return f.si===si&&(state.showAll||state.age>=f.ev.age)}).map(function(f){return state._evHTML[f.idx]}).join("");cont.innerHTML=cards;blk.style.display=cards?"":"none"});syncCards()}
 function ageStr(p){return (p.lifespanEst?"約 ":"")+p.lifespan+" 歲"}
+/* v8 人生小舞台：像素小人。照著現在走到的事件做動作（關鍵字配對），在同一個小舞台持續播放；進度條上另有一個小人跟著走。 */
+function px(c,x,y,w,h,col){c.fillStyle=col;c.fillRect(x,y,w,h)}
+var PIXEL_ACT_LABEL={stand:"站立",walk:"行走",read:"讀書",pray:"禱告",preach:"講道",shepherd:"牧羊",battle:"爭戰",prison:"坐監",write:"寫作",sick:"臥病",death:"離世",birth:"出生",king:"作王",marry:"成婚",travel:"遠行",baptize:"受浸",sing:"歌唱",build:"建造"};
+var PIXEL_RULES=[
+[/爭戰|打仗|征戰|攻打|殺敵|出征|交戰|戰死|戰勝|作戰|戰車|殺死|殺了|擊殺|斬殺|刺殺|殺害/,"battle"],
+[/死|離世|殉道|被殺|遇害|逝世|安息|卒/,"death"],
+[/生於|生在|出生|誕生|降生|生下|得子|生子/,"birth"],
+[/婚|娶|嫁|成親|迎娶|婚禮|成家/,"marry"],
+[/受浸|施浸|洗禮|浸禮|受洗/,"baptize"],
+[/登基|作王|即位|為王|稱王|加冕/,"king"],
+[/坐監|下監|在監|在獄|獄中|入監|監禁|入獄|下獄|被捕|囚禁|囚|坐牢|牢獄/,"prison"],
+[/病|患病|受傷|病重|病危/,"sick"],
+[/禱告|祈禱|禱|跪|代禱/,"pray"],
+[/講道|傳道|傳講|宣講|講論|佈道|宣教|傳福音|講解/,"preach"],
+[/寫|著書|作詩|寫信|著作|編寫/,"write"],
+[/讀|誦讀|研讀|讀經|讀書|學/,"read"],
+[/牧羊|放羊|牧放|牧人|牧養/,"shepherd"],
+[/建造|建殿|築|修造|建城|建牆/,"build"],
+[/歌|唱|讚美|敬拜|彈琴|吹角/,"sing"],
+[/逃|遷|出發|起行|起程|離開|前往|上路|遠行|流亡|往|回到|返回|歸回|漂流|紅海|渡河|過河|渡海/,"travel"],
+[/走|步行|行走|經過|路過/,"walk"]
+];
+function pixelActionFor(ev){var t1=ev.title||"",t2=ev.text||"";if(/被殺/.test(t1))return "death";for(var i=0;i<PIXEL_RULES.length;i++){if(PIXEL_RULES[i][0].test(t1))return PIXEL_RULES[i][1]}for(var i=0;i<PIXEL_RULES.length;i++){if(PIXEL_RULES[i][0].test(t2))return PIXEL_RULES[i][1]}return "stand"}
+function drawFig(c,x,feet,f,a){
+var SKIN="#E8C39A",HAIR="#122029",TUNIC="#0F6E68",WINE="#8C1D3C",GOLD="#C9A227",BROWN="#8A6D3B",GRAY="#C9CDD2",DARK="#122029";
+var bob=(a==="stand"||a==="sing")?(f?-1:0):0;var y=feet+bob;
+if(a==="sick"||a==="death"){
+px(c,x-24,y-8,8,8,SKIN);px(c,x-24,y-10,8,3,HAIR);px(c,x-22,y-5,1,1,DARK);
+px(c,x-16,y-6,28,6,TUNIC);px(c,x+12,y-6,10,6,SKIN);
+if(a==="sick"){px(c,x+2,y-6,20,6,"#DCEDEA");if(f)px(c,x-16,y-7,28,1,"#F7FAF8")}
+else{px(c,x+22,y-14,1,6,"#7A9B7E");px(c,x+20,y-16,5,3,"#F7FAF8");px(c,x+22,y-16,1,3,GOLD)}
+return}
+if(a==="pray"){
+px(c,x-8,y-4,16,4,TUNIC);
+px(c,x-6,y-26,12,22,TUNIC);px(c,x-6,y-16,12,2,WINE);
+px(c,x-4,y-36,8,10,SKIN);px(c,x-4,y-38,8,3,HAIR);
+px(c,x+5,y-32,3,5,SKIN);
+return}
+if(a==="write"){
+px(c,x-4,y-38,8,10,SKIN);px(c,x-4,y-40,8,3,HAIR);
+px(c,x-6,y-28,12,20,TUNIC);px(c,x-6,y-18,12,2,WINE);
+px(c,x+4,y-18,34,18,BROWN);px(c,x+4,y-18,34,2,"#A8874F");
+px(c,x+8,y-22,10,5,"#F7FAF8");px(c,x+10,y-26,1,5,"#F7FAF8");
+return}
+var legL,legR;
+if(a==="walk"||a==="travel"){if(f===0){legL=[x-6,y-10,3,10];legR=[x+3,y-9,3,9]}else{legL=[x-3,y-9,3,9];legR=[x+2,y-10,3,10]}}
+else{legL=[x-4,y-10,3,10];legR=[x+2,y-10,3,10]}
+px(c,legL[0],legL[1],legL[2],legL[3],SKIN);px(c,legR[0],legR[1],legR[2],legR[3],SKIN);
+px(c,legL[0],y-2,3,2,DARK);px(c,legR[0],y-2,3,2,DARK);
+px(c,x-6,y-34,12,24,TUNIC);px(c,x-6,y-24,12,2,WINE);
+px(c,x-4,y-44,8,10,SKIN);px(c,x-4,y-46,8,3,HAIR);px(c,x+2,y-39,1,1,DARK);
+if(a==="preach"){px(c,x+7,y-48,2,16,SKIN);px(c,x-14,y-32,8,2,SKIN)}
+else if(a==="read"){px(c,x+6,y-32,8,2,SKIN);px(c,x+6,y-28,8,2,SKIN);px(c,x+13,y-38,8,10,BROWN);px(c,x+14,y-37,6,8,"#F7FAF8")}
+else if(a==="shepherd"){px(c,x+6,y-32,8,2,SKIN);px(c,x-8,y-32,2,12,SKIN);px(c,x+12,y-56,2,56,BROWN);px(c,x+9,y-56,3,2,BROWN)}
+else if(a==="battle"){px(c,x+10,y-(f?50:56),3,12,GRAY);px(c,x+8,y-(f?38:44),7,3,GOLD);px(c,x-13,y-32,6,10,WINE);px(c,x-13,y-32,6,2,GOLD)}
+else if(a==="king"){px(c,x-4,y-49,8,3,GOLD);px(c,x-4,y-52,2,2,GOLD);px(c,x-1,y-53,2,2,GOLD);px(c,x+2,y-52,2,2,GOLD);px(c,x+6,y-32,8,2,SKIN);px(c,x+12,y-54,2,54,GOLD);px(c,x+11,y-57,4,4,GOLD);px(c,x-8,y-32,2,12,SKIN)}
+else if(a==="baptize"){px(c,x+7,y-48,2,16,SKIN);px(c,x-8,y-32,2,12,SKIN)}
+else if(a==="sing"){px(c,x-8,y-48,2,16,SKIN);px(c,x+7,y-48,2,16,SKIN);px(c,x-16,y-(f?50:48),2,2,DARK);px(c,x-15,y-(f?50:48),1,4,DARK);px(c,x+14,y-(f?54:52),2,2,DARK);px(c,x+15,y-(f?54:52),1,4,DARK)}
+else if(a==="build"){px(c,x+8,y-(f?54:58),2,12,BROWN);px(c,x+5,y-(f?50:54),8,4,GRAY);px(c,x-8,y-32,2,12,SKIN)}
+else if(a==="travel"){px(c,x+12,y-56,2,56,BROWN);px(c,x+6,y-32,8,2,SKIN);px(c,x-11,y-32,6,8,BROWN);px(c,x-8,y-32,2,12,SKIN)}
+else if(a==="walk"){if(f===0){px(c,x-8,y-32,2,12,SKIN);px(c,x+7,y-30,2,12,SKIN)}else{px(c,x-8,y-30,2,12,SKIN);px(c,x+7,y-32,2,12,SKIN)}}
+else{px(c,x-8,y-32,2,12,SKIN);px(c,x+7,y-32,2,12,SKIN)}
+}
+function drawPartner(c,x,feet,f){
+var SKIN="#E8C39A",HAIR="#122029",WINE="#8C1D3C";var y=feet+(f?-1:0);
+px(c,x-4,y-44,8,10,SKIN);px(c,x-4,y-46,8,3,HAIR);
+px(c,x-6,y-48,12,3,"#F7FAF8");px(c,x-6,y-45,2,10,"#F7FAF8");px(c,x+4,y-45,2,10,"#F7FAF8");
+px(c,x-6,y-34,12,34,WINE);
+px(c,x-8,y-32,2,10,SKIN);px(c,x+7,y-32,2,10,SKIN);
+}
+function drawCradle(c,x,feet,f){
+var BROWN="#8A6D3B",SKIN="#E8C39A";var dx=f?1:-1;
+px(c,x-18+dx,feet-12,36,3,BROWN);
+px(c,x-16+dx,feet-9,32,9,BROWN);
+px(c,x-14+dx,feet-9,28,2,"#A8874F");
+px(c,x-5+dx,feet-16,10,5,"#F7FAF8");
+px(c,x-3+dx,feet-19,6,4,SKIN);
+}
+function drawStage(){
+var cv=document.getElementById("stage-canvas");if(!cv)return;
+var c=cv.getContext("2d");var f=state._stageFrame||0;var a=state._stageAction||"stand";
+px(c,0,0,192,104,"#DCEDEA");
+px(c,168,10,10,10,"#E8D9A0");
+px(c,0,104,192,16,"#B7CDB4");
+px(c,20,100,1,4,"#7A9B7E");px(c,22,102,1,2,"#7A9B7E");px(c,170,101,1,3,"#7A9B7E");px(c,150,102,1,2,"#7A9B7E");
+if(a==="birth"){drawCradle(c,96,104,f);return}
+if(a==="build"){px(c,58,88,22,16,"#B98A5E");px(c,58,96,22,1,"#8A6D3B");px(c,69,88,1,16,"#8A6D3B")}
+if(a==="marry"){drawFig(c,82,104,f,"stand");drawPartner(c,112,104,f);return}
+if(a==="prison"){drawFig(c,96+(f?1:-1),104,f,"stand");px(c,56,28,4,76,"#9AA5A1");px(c,84,28,4,76,"#9AA5A1");px(c,112,28,4,76,"#9AA5A1");px(c,140,28,4,76,"#9AA5A1");px(c,40,28,116,4,"#9AA5A1");px(c,40,100,116,4,"#9AA5A1");return}
+drawFig(c,96,104,f,a);
+if(a==="baptize"){px(c,64,88,64,16,"#7FB3D5");px(c,68+(f?2:0),90,10,1,"#F7FAF8");px(c,96+(f?0:2),94,10,1,"#F7FAF8");px(c,80+(f?2:0),98,12,1,"#F7FAF8");px(c,104+(f?0:2),91,8,1,"#F7FAF8")}
+}
+function drawWalker(){var cv=document.getElementById("walker");if(!cv)return;var c=cv.getContext("2d");c.clearRect(0,0,12,15);var f=state._stageFrame||0;
+px(c,4,1,4,4,"#E8C39A");px(c,4,0,4,2,"#122029");
+px(c,3,5,6,5,"#0F6E68");
+if(f===0){px(c,3,10,2,4,"#122029");px(c,7,10,2,4,"#122029")}else{px(c,2,10,2,4,"#122029");px(c,8,10,2,4,"#122029")}
+px(c,9,6,2,3,"#E8C39A")}
+function currentFlatIdx(){if(!state._flat||!state._flat.length)return -1;var idx=0;for(var i=0;i<state._flat.length;i++){if(state._flat[i].ev.age<=state.age)idx=i;else break}return idx}
+function syncStage(){var p=byId(state.id);if(!p||!state._flat)return;var idx=currentFlatIdx();if(idx<0)return;if(idx===state._stageIdx&&document.getElementById("stage-canvas"))return;state._stageIdx=idx;var fl=state._flat[idx];state._stageAction=pixelActionFor(fl.ev);state._stageEv=fl.ev;var cap=document.getElementById("stage-cap");if(cap)cap.innerHTML="<b>"+fl.ev.age+" 歲 · "+esc(fl.ev.title)+"</b> <span class=\"pill\">"+PIXEL_ACT_LABEL[state._stageAction]+"</span>";drawStage()}
+function startStage(){stopStage();state._stageIdx=-1;state._stageFrame=0;syncStage();window.__stageTimer=setInterval(function(){state._stageFrame=(state._stageFrame||0)^1;drawStage();drawWalker()},350)}
+function stopStage(){if(window.__stageTimer){clearInterval(window.__stageTimer);window.__stageTimer=null}}
 function tickUpdate(){var p=byId(state.id);if(!p)return;var st=currentStage(p);var prog=Math.round(state.age/p.lifespan*100);
 var an=document.getElementById("age-num");if(an)an.innerHTML=state.age.toFixed(0)+' <small>歲 / '+ageStr(p)+'</small>';
 var pt=document.getElementById("prog-text");if(pt)pt.textContent=st.title+' · '+prog+'%';
@@ -18235,7 +18340,7 @@ var lm=document.getElementById("lifemap");if(lm){var cells=lm.children;for(var i
 if(state._flat){for(var i=0;i<state._flat.length;i++){var f=state._flat[i];if(state._shownIdx[f.idx])continue;if(!(state.showAll||state.age>=f.ev.age))continue;state._shownIdx[f.idx]=1;
 var rb=document.getElementById("record-box");if(rb){var atTop=rb.scrollTop<=4;var t1=document.createElement("div");t1.innerHTML=state._evRow[f.idx];if(t1.firstChild)rb.insertBefore(t1.firstChild,rb.firstChild);if(atTop)rb.scrollTop=0}
 var blk=document.getElementById("stage-blk-"+f.si);if(blk)blk.style.display="";var cont=document.getElementById("stage-evs-"+f.si);if(cont){var t2=document.createElement("div");t2.innerHTML=state._evHTML[f.idx];if(t2.firstChild)cont.appendChild(t2.firstChild)}}}
-updateNow();syncCards()}
+updateNow();syncCards();var wk=document.getElementById("walker");if(wk)wk.style.left=prog+'%';syncStage()}
 function currentStage(p){for(var i=p.stages.length-1;i>=0;i--){var st=p.stages[i];if(st.events.length&&state.age>=st.events[0].age)return st}return p.stages[0]}
 function stopPlay(){state.playing=false;if(state.timer){clearInterval(state.timer);state.timer=null}}
 function startPlay(){if(state.playing)return;var p=byId(state.id);if(!p)return;if(state.age>=p.lifespan){state.age=0;state.shown={}}state.playing=true;state.timer=setInterval(function(){var p2=byId(state.id);if(!p2){stopPlay();return}state.age=Math.min(p2.lifespan,state.age+p2.lifespan/900*state.speed);var ps=p2.pauses;for(var i=0;i<ps.length;i++){if(state.age>=ps[i].age&&!state.shown[ps[i].age]){state.shown[ps[i].age]=1;stopPlay();showPause(p2,ps[i]);renderPerson();return}}if(state.age>=p2.lifespan){stopPlay();renderPerson();return}tickUpdate()},100)}
@@ -18245,7 +18350,8 @@ h+='<p style="margin:14px 0 0"><a href="#/">← 回人物列表</a></p>';
 var places={};p.stages.forEach(function(s){s.events.forEach(function(ev){places[ev.place]=1})});var placeCount=Object.keys(places).length;var evCount=p.stages.reduce(function(n,s){return n+s.events.length},0);
 h+='<div class="card cert"><div class="toprow" style="display:flex;justify-content:space-between;color:var(--accent);font-size:13px"><span>人物檔案</span><span>'+p.era+'</span></div><h2 style="font-size:32px;margin:8px 0 0">'+p.name+' <span class="small">'+esc(p.en)+'</span></h2><p class="serif" style="font-size:18px">'+esc(p.tagline)+'</p><p class="muted" style="font-size:15px">「'+esc(p.verse)+'」<br>—— '+esc(p.verseRef)+'</p><div class="fields"><div><b>出生</b>'+esc(p.birth)+'</div><div><b>年代</b>'+esc(p.years)+'</div><div><b>身分</b>'+esc(p.role)+'</div><div><b>壽數</b>'+ageStr(p)+'</div></div><p style="text-align:left;font-size:15px;margin-top:14px">'+esc(p.intro)+'</p></div>';
 h+='<div class="card"><div class="stats"><div><b>'+(p.lifespanEst?"約 ":"")+p.lifespan+'</b><span>歲 · 一生的長度</span></div><div><b>'+evCount+'</b><span>個事件</span></div><div><b>'+p.pauses.length+'</b><span>個暫停點</span></div><div><b>'+placeCount+'</b><span>個足跡地點</span></div></div></div>';
-h+='<div class="player"><div style="display:flex;justify-content:space-between;align-items:baseline"><span class="age" id="age-num">'+state.age.toFixed(0)+' <small>歲 / '+ageStr(p)+'</small></span><span class="muted" id="prog-text">'+esc(st.title)+' · '+prog+'%</span></div><div class="agebar"><i id="agebar-fill" style="width:'+prog+'%"></i></div><div class="muted" id="focus-line" style="margin-top:6px">今年的重心：'+esc(st.title)+'</div><input type="range" min="0" max="'+p.lifespan+'" step="0.5" value="'+state.age+'" id="scrub"><div class="row"><button class="btn" id="play-btn">'+(state.playing?"暫停":"▶ 播放他的一生")+'</button><span class="small">速度</span>'+[1,2,4,8,16].map(function(s){return '<button class="speed'+(state.speed===s?" on":"")+'" data-speed="'+s+'">'+s+'×</button>'}).join("")+'<span class="small">1× 約 90 秒走完一生</span><button class="btn small ghost" id="replay-btn">↻ 重跑一次</button><button class="btn small ghost" id="next-pause-btn">快轉到下一個暫停點 »</button><button class="btn small ghost" id="showall-btn">'+(state.showAll?"跑一生模式":"顯示全部時間軸")+'</button></div></div>';
+h+='<div class="player"><div style="display:flex;justify-content:space-between;align-items:baseline"><span class="age" id="age-num">'+state.age.toFixed(0)+' <small>歲 / '+ageStr(p)+'</small></span><span class="muted" id="prog-text">'+esc(st.title)+' · '+prog+'%</span></div><div style="position:relative"><canvas id="walker" width="12" height="15" style="left:'+prog+'%"></canvas><div class="agebar"><i id="agebar-fill" style="width:'+prog+'%"></i></div></div><div class="muted" id="focus-line" style="margin-top:6px">今年的重心：'+esc(st.title)+'</div><input type="range" min="0" max="'+p.lifespan+'" step="0.5" value="'+state.age+'" id="scrub"><div class="row"><button class="btn" id="play-btn">'+(state.playing?"暫停":"▶ 播放他的一生")+'</button><span class="small">速度</span>'+[1,2,4,8,16].map(function(s){return '<button class="speed'+(state.speed===s?" on":"")+'" data-speed="'+s+'">'+s+'×</button>'}).join("")+'<span class="small">1× 約 90 秒走完一生</span><button class="btn small ghost" id="replay-btn">↻ 重跑一次</button><button class="btn small ghost" id="next-pause-btn">快轉到下一個暫停點 »</button><button class="btn small ghost" id="showall-btn">'+(state.showAll?"跑一生模式":"顯示全部時間軸")+'</button></div></div>';
+h+='<div class="card stage-card"><h3>人生小舞台</h3><p class="muted">小人照著現在走到的事件做動作，在同一個地方一直演下去。</p><canvas id="stage-canvas" width="192" height="120"></canvas><p class="stage-cap" id="stage-cap"></p></div>';
 var mapHtml='<div class="card"><h3>人生地圖</h3><p class="muted">一格是一年。走過的填綠色，現在這一年是酒紅框，還沒到的留白。</p><div class="lifemap" id="lifemap">';for(var yy=0;yy<p.lifespan;yy++){var cc=yy<Math.floor(state.age)?"done":(yy===Math.floor(state.age)?"now":"");mapHtml+='<i class="'+cc+'"></i>'}mapHtml+='</div><p class="small" id="map-note">已走 '+Math.floor(state.age)+' 年 · 還剩 '+(p.lifespan-Math.floor(state.age))+' 年</p></div>';
 h+=mapHtml;
 state._evHTML={};state._evRow={};state._shownIdx={};state._flat=[];
@@ -18268,6 +18374,7 @@ h+='<div class="card"><h2>對照一個人</h2><p class="muted">和同時代或�
 h+='<div class="card"><h2>結尾 · 留一句話</h2><p class="muted">走完他的一生，留一句話給這個人，也留一句話給自己。只存在你自己的手機或瀏覽器裡。</p><textarea id="final-note" rows="3" placeholder="例如：摩西，謝謝你沒有放棄那四十年。"></textarea><div style="margin-top:10px"><button class="btn" id="final-save">存下這句話</button></div><div id="final-list"></div></div>';
 h+='<div class="card"><h2>資料來源與標示</h2><p>'+tag("經文")+' 聖經明記　'+tag("史料")+' 傳記、史料　'+tag("推測")+' 由年代倒推或未明記的年齡　'+tag("傳統說法")+' 教會傳統，非聖經明記　'+tag("模擬")+' 依時代、地理與生活條件模擬，非史料明記　壽數前加「約」者為推估數</p>'+p.sources.map(function(s){return '<p class="small">· '+esc(s)+'</p>'}).join("")+'</div>';
 app.innerHTML=h;
+startStage();
 document.getElementById("scrub").oninput=function(e){stopPlay();state.age=parseFloat(e.target.value);rebuildLists();tickUpdate()};
 document.getElementById("play-btn").onclick=function(){if(state.playing){stopPlay();renderPerson()}else{startPlay();renderPerson()}};
 document.getElementById("replay-btn").onclick=function(){stopPlay();state.age=0;state.shown={};startPlay();renderPerson()};
@@ -18285,7 +18392,7 @@ sel.onchange=renderCmp;renderCmp();updateNow();syncCards();
 function renderHome(){var h="";
 h+='<div class="hero"><div class="mono kicker">你無法選擇生在哪個時代 · 也無法選擇生在哪個家</div><h1>一<span class="rd">生</span></h1><p>'+PEOPLE.length+' 個人的一生，按聖經與史料展開。抽一個人，把他的一生走到最後。</p><p class="small"><b id="born-count" style="color:var(--ink);font-size:16px">0</b> 你打開這個頁面後出生的嬰兒<br><b id="died-count" style="color:var(--ink);font-size:16px">0</b> 同一段時間裡離世的人<br><span class="small">每秒約 4 人出生、約 2 人離世（約數）</span></p><div class="verse">「耶和華不像人看人，人是看外貌，耶和華是看內心。」<br><span class="small">—— 撒母耳記上 16:7</span></div></div>';
 h+='<div class="card" style="text-align:center"><h2>抽一個人，走他的一生</h2><p class="muted">像出生一樣，無法選擇。抽中誰，就走誰的一生。</p><button class="btn" id="draw-btn">🎲 隨機抽一生</button><p class="small" style="margin-top:10px">從 '+PEOPLE.length+' 位中抽 · 抽中後自動開始跑他的一生</p></div>';
-h+='<div class="card"><h2>怎麼走</h2><p style="font-size:15px">1 · 按「隨機抽一生」抽一個人　2 · 他的一生在約 90 秒裡展開，可以暫停、加速、拖動年齡；還沒走到的年份不會出現，走到哪、看到哪　3 · 到暫停點時停下來想一想，留一行字　4 · 走完後留一句話給他，也可以和另一個人並排對照。</p><p class="small">每段內容都標示出處：經文、史料、推測、傳統說法、模擬。不確定的地方不寫成定論。</p></div>';
+h+='<div class="card"><h2>怎麼走</h2><p style="font-size:15px">1 · 按「隨機抽一生」抽一個人　2 · 他的一生在約 90 秒裡展開，可以暫停、加速、拖動年齡；還沒走到的年份不會出現，走到哪、看到哪　3 · 到暫停點時停下來想一想，留一行字　4 · 走完後留一句話給他，也可以和另一個人並排對照。　5 · 播放時，下方「人生小舞台」有一個像素小人，照著現在走到的事件做動作；進度條上也有一個小人跟著走。</p><p class="small">每段內容都標示出處：經文、史料、推測、傳統說法、模擬。不確定的地方不寫成定論。</p></div>';
 h+='<p style="text-align:center;margin:20px 0 0"><a href="javascript:void(0)" id="show-all-link">查看全部 '+PEOPLE.length+' 位人物</a></p><div id="all-people" style="display:none">';
 ["舊約","新約","召會歷史"].forEach(function(era){h+='<h2 style="margin:26px 0 4px">'+era+'</h2><div class="grid">'+PEOPLE.filter(function(p){return p.era===era}).map(function(p){return '<button class="person" data-id="'+p.id+'"><span class="tag era">'+p.era+'</span><div class="name">'+p.name+'</div><div class="en">'+esc(p.en)+' · '+esc(p.years)+'</div><div class="life">一生活了 '+ageStr(p)+' · '+esc(p.birth)+'</div><div class="tagline">'+esc(p.tagline)+'</div></button>'}).join("")+'</div>'});
 h+='<div class="card"><h2>為什麼是這些人</h2><p style="font-size:15px">挑的原則只有一個：聖經敘述夠完整，或傳記、史料夠完整，不靠編造補一生。每一處都有出處可查；年代不確定的地方標為推測，不寫成定論。</p></div>';h+='</div>';
@@ -18312,7 +18419,7 @@ h+='<div class="card"><h2>'+PEOPLE.length+' 個人的一生有多長</h2>'+sorte
 h+='<div class="card"><h2>總說明</h2><p class="small">摩西的絕對年代有早說（約主前 1446 年）與晚說（約主前 13 世紀）兩說並存；大衛出生年約主前 1040 年為推算；彼得、保羅的殉道年份與方式為傳統說法；奧古斯丁受浸為 387 年復活節、396 年繼任主教；倪柝聲生於汕頭、1952 年 4 月 10 日被捕、1972 年 5 月 30 日離世於安徽白茅嶺。</p><p class="small">聖經引文以和合本為主。歷史人物的傳記細節以公開傳記與教會史為準，細節記載不一之處只寫各方一致的部分。</p></div>';
 app.innerHTML=h;window.scrollTo(0,0);
 }
-function route(){stopPlay();if(window.__homeTimer){clearInterval(window.__homeTimer);window.__homeTimer=null}var ov=document.querySelector(".drawoverlay");if(ov)ov.remove();var mbs=document.querySelectorAll(".modal-bg");for(var mi=0;mi<mbs.length;mi++)mbs[mi].remove();var h=location.hash||"#/";if(h.indexOf("#/p/")===0){var id=h.slice(4).split("/")[0];if(byId(id)){state.id=id;state.age=0;state.shown={};state.showAll=false;renderPerson();window.scrollTo(0,0);if(window.__autoPlay){window.__autoPlay=0;startPlay();renderPerson()}return}}if(h.indexOf("#/compare/")===0){var parts=h.slice(10).split("/");if(byId(parts[0])&&byId(parts[1])){renderComparePair(parts[0],parts[1]);return}}if(h==="#/compare"){renderCompare();return}if(h==="#/sources"){renderSources();return}state.id=null;renderHome()}
+function route(){stopPlay();stopStage();if(window.__homeTimer){clearInterval(window.__homeTimer);window.__homeTimer=null}var ov=document.querySelector(".drawoverlay");if(ov)ov.remove();var mbs=document.querySelectorAll(".modal-bg");for(var mi=0;mi<mbs.length;mi++)mbs[mi].remove();var h=location.hash||"#/";if(h.indexOf("#/p/")===0){var id=h.slice(4).split("/")[0];if(byId(id)){state.id=id;state.age=0;state.shown={};state.showAll=false;renderPerson();window.scrollTo(0,0);if(window.__autoPlay){window.__autoPlay=0;startPlay();renderPerson()}return}}if(h.indexOf("#/compare/")===0){var parts=h.slice(10).split("/");if(byId(parts[0])&&byId(parts[1])){renderComparePair(parts[0],parts[1]);return}}if(h==="#/compare"){renderCompare();return}if(h==="#/sources"){renderSources();return}state.id=null;renderHome()}
 window.addEventListener("hashchange",route);route();
 </script>
 </body>
