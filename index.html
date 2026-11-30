@@ -77,6 +77,14 @@ input[type=text],textarea{width:100%;border:1px solid var(--accent);border-radiu
 .ev h4{margin:2px 0 4px;font-size:16px}
 .ev p{margin:4px 0;font-size:15px}
 .ev .meta{font-size:13px;color:var(--muted)}
+.record-box{max-height:70vh;overflow-y:auto;border-top:1px solid var(--line);margin-top:8px}
+.rec{display:flex;gap:10px;padding:10px 4px;border-bottom:1px solid var(--line);animation:recIn .3s ease}
+@keyframes recIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.rec .r-body{flex:1;min-width:0}
+.rec .r-body b{font-size:15px}
+.rec .r-body p{margin:2px 0;font-size:14px}
+.rec .meta{font-size:12px;color:var(--muted)}
+.rec.now{border-left:3px solid var(--accent);background:var(--card);padding-left:10px}
 .pause-card{cursor:pointer}
 .pause-card .q{font-family:"Songti TC","Noto Serif TC",serif;font-size:17px}
 .modal-bg{position:fixed;inset:0;background:rgba(18,32,41,.55);z-index:50;display:flex;align-items:center;justify-content:center;padding:18px}
@@ -3033,20 +3041,49 @@ function byId(id){for(var i=0;i<PEOPLE.length;i++)if(PEOPLE[i].id===id)return PE
 function ls(k){try{return localStorage.getItem(k)}catch(e){return null}}
 function lsSet(k,v){try{localStorage.setItem(k,v)}catch(e){}}
 function tag(kind){return '<span class="tag kind-'+kind+'">'+kind+'</span>'}
-function evHTML(p,ev,now){var cls=now?"ev now":(state.age>=ev.age?"ev done":"ev");return '<div class="'+cls+'"><span class="age-badge">'+ev.age+' 歲</span> · <span class="muted">'+esc(ev.year)+'</span> '+tag(ev.kind)+'<h4>'+esc(ev.title)+'</h4><p>'+esc(ev.text)+'</p><div class="meta">'+esc(ev.place)+'　·　'+esc(ev.ref)+'</div></div>'}
+function evHTML(p,ev,now,idx){var cls=now?"ev now":(state.age>=ev.age?"ev done":"ev");return '<div class="'+cls+'" data-age="'+ev.age+'" data-idx="'+idx+'"><span class="age-badge">'+ev.age+' 歲</span> · <span class="muted">'+esc(ev.year)+'</span> '+tag(ev.kind)+'<h4>'+esc(ev.title)+'</h4><p>'+esc(ev.text)+'</p><div class="meta">'+esc(ev.place)+'　·　'+esc(ev.ref)+'</div></div>'}
+function updateNow(){var curIdx=null;if(state._flat){for(var i=0;i<state._flat.length;i++){if(state.showAll||state.age>=state._flat[i].ev.age)curIdx=state._flat[i].idx}}
+var olds=document.querySelectorAll("#app .ev.now, #app .rec.now");for(var j=0;j<olds.length;j++)olds[j].classList.remove("now");
+if(curIdx!==null){var nodes=document.querySelectorAll('#app [data-idx="'+curIdx+'"]');for(var k=0;k<nodes.length;k++)nodes[k].classList.add("now")}}
+function rebuildLists(){var p=byId(state.id);if(!p||!state._flat)return;state._shownIdx={};
+var rb=document.getElementById("record-box");
+var rows=state._flat.filter(function(f){return state.showAll||state.age>=f.ev.age});
+if(rb){rb.innerHTML=rows.map(function(f){state._shownIdx[f.idx]=1;return state._evRow[f.idx]}).reverse().join("")}
+p.stages.forEach(function(s,si){var blk=document.getElementById("stage-blk-"+si);var cont=document.getElementById("stage-evs-"+si);if(!blk||!cont)return;var cards=state._flat.filter(function(f){return f.si===si&&(state.showAll||state.age>=f.ev.age)}).map(function(f){return state._evHTML[f.idx]}).join("");cont.innerHTML=cards;blk.style.display=cards?"":"none"})}
+function tickUpdate(){var p=byId(state.id);if(!p)return;var st=currentStage(p);var prog=Math.round(state.age/p.lifespan*100);
+var an=document.getElementById("age-num");if(an)an.innerHTML=state.age.toFixed(0)+' <small>歲 / '+p.lifespan+' 歲</small>';
+var pt=document.getElementById("prog-text");if(pt)pt.textContent=st.title+' · '+prog+'%';
+var af=document.getElementById("agebar-fill");if(af)af.style.width=prog+'%';
+var fl=document.getElementById("focus-line");if(fl)fl.textContent='今年的重心：'+st.title;
+var sc=document.getElementById("scrub");if(sc&&document.activeElement!==sc)sc.value=state.age;
+var mn=document.getElementById("map-note");if(mn)mn.textContent='已走 '+Math.floor(state.age)+' 年 · 還剩 '+(p.lifespan-Math.floor(state.age))+' 年';
+var lm=document.getElementById("lifemap");if(lm){var cells=lm.children;for(var i=0;i<cells.length;i++){cells[i].className=i<Math.floor(state.age)?"done":(i===Math.floor(state.age)?"now":"")}}
+if(state._flat){for(var i=0;i<state._flat.length;i++){var f=state._flat[i];if(state._shownIdx[f.idx])continue;if(!(state.showAll||state.age>=f.ev.age))continue;state._shownIdx[f.idx]=1;
+var rb=document.getElementById("record-box");if(rb){var atTop=rb.scrollTop<=4;var t1=document.createElement("div");t1.innerHTML=state._evRow[f.idx];if(t1.firstChild)rb.insertBefore(t1.firstChild,rb.firstChild);if(atTop)rb.scrollTop=0}
+var blk=document.getElementById("stage-blk-"+f.si);if(blk)blk.style.display="";var cont=document.getElementById("stage-evs-"+f.si);if(cont){var t2=document.createElement("div");t2.innerHTML=state._evHTML[f.idx];if(t2.firstChild)cont.appendChild(t2.firstChild)}}}
+updateNow()}
 function currentStage(p){for(var i=p.stages.length-1;i>=0;i--){var st=p.stages[i];if(st.events.length&&state.age>=st.events[0].age)return st}return p.stages[0]}
 function stopPlay(){state.playing=false;if(state.timer){clearInterval(state.timer);state.timer=null}}
-function startPlay(){if(state.playing)return;var p=byId(state.id);if(!p)return;if(state.age>=p.lifespan){state.age=0;state.shown={}}state.playing=true;state.timer=setInterval(function(){var p2=byId(state.id);if(!p2){stopPlay();return}state.age=Math.min(p2.lifespan,state.age+p2.lifespan/900*state.speed);var ps=p2.pauses;for(var i=0;i<ps.length;i++){if(state.age>=ps[i].age&&!state.shown[ps[i].age]){state.shown[ps[i].age]=1;stopPlay();showPause(p2,ps[i]);renderPerson();return}}if(state.age>=p2.lifespan){stopPlay()}renderPerson()},100)}
+function startPlay(){if(state.playing)return;var p=byId(state.id);if(!p)return;if(state.age>=p.lifespan){state.age=0;state.shown={}}state.playing=true;state.timer=setInterval(function(){var p2=byId(state.id);if(!p2){stopPlay();return}state.age=Math.min(p2.lifespan,state.age+p2.lifespan/900*state.speed);var ps=p2.pauses;for(var i=0;i<ps.length;i++){if(state.age>=ps[i].age&&!state.shown[ps[i].age]){state.shown[ps[i].age]=1;stopPlay();showPause(p2,ps[i]);renderPerson();return}}if(state.age>=p2.lifespan){stopPlay();renderPerson();return}tickUpdate()},100)}
 function showPause(p,ps){var key="life-note-"+p.id+"-"+ps.age;var old=ls(key)||"";var bg=document.createElement("div");bg.className="modal-bg";bg.innerHTML='<div class="modal"><div class="toprow"><span>暫停片刻</span><span>'+ps.age+' 歲 · '+esc(p.name)+'</span></div><h3>'+esc(ps.q)+'</h3><div class="quote">'+esc(ps.note)+'</div><p class="muted" style="margin-top:12px">請用一行字寫下今年留在心裡的事。</p><textarea id="pause-note" rows="3" placeholder="留下一行字，給這個人，也給自己……">'+esc(old)+'</textarea><div style="display:flex;gap:8px;margin-top:12px"><button class="btn" id="pause-save">留下</button><button class="btn ghost" id="pause-go">繼續他的人生</button></div><p class="small" style="margin-top:14px">這裡依每個人的一生，停在屬於他的年歲，而不是固定的 5、15、30、50、70 歲。</p></div>';document.body.appendChild(bg);document.getElementById("pause-save").onclick=function(){lsSet(key,document.getElementById("pause-note").value);document.getElementById("pause-save").textContent="已存下";renderPerson()};document.getElementById("pause-go").onclick=function(){document.body.removeChild(bg)};bg.onclick=function(e){if(e.target===bg)document.body.removeChild(bg)}}
 function renderPerson(){var p=byId(state.id);if(!p)return;var st=currentStage(p);var prog=Math.round(state.age/p.lifespan*100);var h="";
 h+='<p style="margin:14px 0 0"><a href="#/">← 回人物列表</a></p>';
 var places={};p.stages.forEach(function(s){s.events.forEach(function(ev){places[ev.place]=1})});var placeCount=Object.keys(places).length;var evCount=p.stages.reduce(function(n,s){return n+s.events.length},0);
 h+='<div class="card cert"><div class="toprow" style="display:flex;justify-content:space-between;color:var(--accent);font-size:13px"><span>人物檔案</span><span>'+p.era+'</span></div><h2 style="font-size:32px;margin:8px 0 0">'+p.name+' <span class="small">'+esc(p.en)+'</span></h2><p class="serif" style="font-size:18px">'+esc(p.tagline)+'</p><p class="muted" style="font-size:15px">「'+esc(p.verse)+'」<br>—— '+esc(p.verseRef)+'</p><div class="fields"><div><b>出生</b>'+esc(p.birth)+'</div><div><b>年代</b>'+esc(p.years)+'</div><div><b>身分</b>'+esc(p.role)+'</div><div><b>壽數</b>'+p.lifespan+' 歲</div></div><p style="text-align:left;font-size:15px;margin-top:14px">'+esc(p.intro)+'</p></div>';
 h+='<div class="card"><div class="stats"><div><b>'+p.lifespan+'</b><span>歲 · 一生的長度</span></div><div><b>'+evCount+'</b><span>個事件</span></div><div><b>'+p.pauses.length+'</b><span>個暫停點</span></div><div><b>'+placeCount+'</b><span>個足跡地點</span></div></div></div>';
-h+='<div class="player"><div style="display:flex;justify-content:space-between;align-items:baseline"><span class="age">'+state.age.toFixed(0)+' <small>歲 / '+p.lifespan+' 歲</small></span><span class="muted">'+esc(st.title)+' · '+prog+'%</span></div><div class="agebar"><i style="width:'+prog+'%"></i></div><div class="muted" style="margin-top:6px">今年的重心：'+esc(st.title)+'</div><input type="range" min="0" max="'+p.lifespan+'" step="0.5" value="'+state.age+'" id="scrub"><div class="row"><button class="btn" id="play-btn">'+(state.playing?"暫停":"▶ 播放他的一生")+'</button><span class="small">速度</span>'+[1,4,16].map(function(s){return '<button class="speed'+(state.speed===s?" on":"")+'" data-speed="'+s+'">'+s+'×</button>'}).join("")+'<span class="small">1× 約 90 秒走完一生</span><button class="btn small ghost" id="replay-btn">↻ 重跑一次</button><button class="btn small ghost" id="next-pause-btn">快轉到下一個暫停點 »</button><button class="btn small ghost" id="showall-btn">'+(state.showAll?"跑一生模式":"顯示全部時間軸")+'</button></div></div>';
-var mapHtml='<div class="card"><h3>人生地圖</h3><p class="muted">一格是一年。走過的填綠色，現在這一年是酒紅框，還沒到的留白。</p><div class="lifemap">';for(var yy=0;yy<p.lifespan;yy++){var cc=yy<Math.floor(state.age)?"done":(yy===Math.floor(state.age)?"now":"");mapHtml+='<i class="'+cc+'"></i>'}mapHtml+='</div><p class="small">已走 '+Math.floor(state.age)+' 年 · 還剩 '+(p.lifespan-Math.floor(state.age))+' 年</p></div>';
+h+='<div class="player"><div style="display:flex;justify-content:space-between;align-items:baseline"><span class="age" id="age-num">'+state.age.toFixed(0)+' <small>歲 / '+p.lifespan+' 歲</small></span><span class="muted" id="prog-text">'+esc(st.title)+' · '+prog+'%</span></div><div class="agebar"><i id="agebar-fill" style="width:'+prog+'%"></i></div><div class="muted" id="focus-line" style="margin-top:6px">今年的重心：'+esc(st.title)+'</div><input type="range" min="0" max="'+p.lifespan+'" step="0.5" value="'+state.age+'" id="scrub"><div class="row"><button class="btn" id="play-btn">'+(state.playing?"暫停":"▶ 播放他的一生")+'</button><span class="small">速度</span>'+[1,2,4,8,16].map(function(s){return '<button class="speed'+(state.speed===s?" on":"")+'" data-speed="'+s+'">'+s+'×</button>'}).join("")+'<span class="small">1× 約 90 秒走完一生</span><button class="btn small ghost" id="replay-btn">↻ 重跑一次</button><button class="btn small ghost" id="next-pause-btn">快轉到下一個暫停點 »</button><button class="btn small ghost" id="showall-btn">'+(state.showAll?"跑一生模式":"顯示全部時間軸")+'</button></div></div>';
+var mapHtml='<div class="card"><h3>人生地圖</h3><p class="muted">一格是一年。走過的填綠色，現在這一年是酒紅框，還沒到的留白。</p><div class="lifemap" id="lifemap">';for(var yy=0;yy<p.lifespan;yy++){var cc=yy<Math.floor(state.age)?"done":(yy===Math.floor(state.age)?"now":"");mapHtml+='<i class="'+cc+'"></i>'}mapHtml+='</div><p class="small" id="map-note">已走 '+Math.floor(state.age)+' 年 · 還剩 '+(p.lifespan-Math.floor(state.age))+' 年</p></div>';
 h+=mapHtml;
-p.stages.forEach(function(s){h+='<div class="stage"><h3>'+esc(s.title)+'</h3><div class="range">'+esc(s.range)+'</div></div>';s.events.forEach(function(ev){if(!state.showAll&&state.age<ev.age){h+='<div class="ev" style="opacity:.6"><span class="age-badge">'+ev.age+' 歲</span> · <span class="muted">還沒走到這裡</span><h4>？</h4><p class="muted">把他的一生繼續跑下去，就會看到這一年發生了什麼。</p></div>';return}var now=false;for(var i=0;i<p.stages.length;i++){var evs=p.stages[i].events;for(var j=0;j<evs.length;j++){if(state.age>=evs[j].age){var nx=evs[j+1]||(p.stages[i+1]&&p.stages[i+1].events[0]);if(!nx||state.age<nx.age){now=(evs[j]===ev)}}}}h+=evHTML(p,ev,now)})});
+state._evHTML={};state._evRow={};state._shownIdx={};state._flat=[];
+p.stages.forEach(function(s,si){s.events.forEach(function(ev){var idx=state._flat.length;state._flat.push({ev:ev,si:si,idx:idx});
+state._evHTML[idx]=evHTML(p,ev,false,idx);
+state._evRow[idx]='<div class="rec" data-age="'+ev.age+'" data-idx="'+idx+'"><span class="age-badge" style="white-space:nowrap">'+ev.age+' 歲</span><div class="r-body"><b>'+esc(ev.title)+'</b><p style="margin:2px 0">'+esc(ev.text)+'</p><div class="meta">'+esc(ev.place)+'　·　'+esc(ev.ref)+' '+tag(ev.kind)+'</div></div></div>'})});
+var recRows=state._flat.filter(function(f){return state.showAll||state.age>=f.ev.age}).map(function(f){state._shownIdx[f.idx]=1;return state._evRow[f.idx]}).reverse().join("");
+h+='<div class="card"><h2>人生紀錄</h2><p class="muted">最新在最上面。走到哪、記到哪；還沒走到的年份不會出現。</p><div class="record-box" id="record-box">'+recRows+'</div></div>';
+h+='<div id="chrono">';
+p.stages.forEach(function(s,si){var cards=state._flat.filter(function(f){return f.si===si&&(state.showAll||state.age>=f.ev.age)}).map(function(f){return state._evHTML[f.idx]}).join("");
+h+='<div id="stage-blk-'+si+'"'+(cards?"":' style="display:none"')+'><div class="stage"><h3>'+esc(s.title)+'</h3><div class="range">'+esc(s.range)+'</div></div><div id="stage-evs-'+si+'">'+cards+'</div></div>'});
+h+='</div>';
 h+='<div class="card"><h2>人生暫停點</h2><p class="muted">播放到這些年歲時會自動停下來，問你一個問題。也可以直接點開。</p>';
 p.pauses.forEach(function(ps){var saved=ls("life-note-"+p.id+"-"+ps.age);h+='<div class="card pause-card" data-pause="'+ps.age+'" style="margin:10px 0"><span class="pill">'+ps.age+' 歲</span><div class="q">'+esc(ps.q)+'</div>'+(saved?'<div class="saved">你留下的字：'+esc(saved)+'</div>':"")+'</div>'});
 h+='</div>';
@@ -3057,7 +3094,7 @@ h+='<div class="card"><h2>對照一個人</h2><p class="muted">和同時代或�
 h+='<div class="card"><h2>結尾 · 留一句話</h2><p class="muted">走完他的一生，留一句話給這個人，也留一句話給自己。只存在你自己的手機或瀏覽器裡。</p><textarea id="final-note" rows="3" placeholder="例如：摩西，謝謝你沒有放棄那四十年。"></textarea><div style="margin-top:10px"><button class="btn" id="final-save">存下這句話</button></div><div id="final-list"></div></div>';
 h+='<div class="card"><h2>資料來源與標示</h2><p>'+tag("經文")+' 聖經明記　'+tag("史料")+' 傳記、史料　'+tag("推測")+' 由年代倒推或未明記的年齡　'+tag("傳統說法")+' 教會傳統，非聖經明記</p>'+p.sources.map(function(s){return '<p class="small">· '+esc(s)+'</p>'}).join("")+'</div>';
 app.innerHTML=h;
-document.getElementById("scrub").oninput=function(e){stopPlay();state.age=parseFloat(e.target.value);renderPerson()};
+document.getElementById("scrub").oninput=function(e){stopPlay();state.age=parseFloat(e.target.value);rebuildLists();tickUpdate()};
 document.getElementById("play-btn").onclick=function(){if(state.playing){stopPlay();renderPerson()}else{startPlay();renderPerson()}};
 document.getElementById("replay-btn").onclick=function(){stopPlay();state.age=0;state.shown={};startPlay();renderPerson()};
 document.getElementById("showall-btn").onclick=function(){state.showAll=!state.showAll;renderPerson()};
@@ -3069,13 +3106,12 @@ renderFinal();
 document.getElementById("final-save").onclick=function(){var v=document.getElementById("final-note").value.trim();if(!v)return;var list=[];try{list=JSON.parse(ls("life-final-"+p.id)||"[]")}catch(e){list=[]}list.push(v);lsSet("life-final-"+p.id,JSON.stringify(list));document.getElementById("final-note").value="";renderFinal()};
 var sel=document.getElementById("cmp-sel");var pairPartner=null;PAIRS.forEach(function(pr){if(pr[0]===p.id)pairPartner=pr[1];if(pr[1]===p.id)pairPartner=pr[0]});sel.value=pairPartner||PEOPLE.filter(function(x){return x.id!==p.id})[0].id;
 function renderCmp(){var q=byId(sel.value);if(!q)return;var cols=function(pp){var s="";pp.stages.forEach(function(st){s+='<div class="stage"><h3 style="font-size:16px">'+esc(st.title)+'</h3></div>';st.events.forEach(function(ev){s+='<p style="font-size:14px;margin:8px 0"><b>'+ev.age+' 歲</b>　'+esc(ev.title)+'</p>'})});return s};document.getElementById("cmp-out").innerHTML='<div class="compare"><div class="col"><h3>'+p.name+'</h3>'+cols(p)+'</div><div class="col"><h3>'+q.name+'</h3>'+cols(q)+'</div></div>'}
-sel.onchange=renderCmp;renderCmp();
-window.scrollTo(0,0);
+sel.onchange=renderCmp;renderCmp();updateNow();
 }
 function renderHome(){var h="";
 h+='<div class="hero"><div class="mono kicker">你無法選擇生在哪個時代 · 也無法選擇生在哪個家</div><h1>一<span class="rd">生</span></h1><p>108 個人的一生，按聖經與史料展開。抽一個人，把他的一生走到最後。</p><p class="small"><b id="born-count" style="color:var(--ink);font-size:16px">0</b> 你打開這個頁面後出生的嬰兒<br><b id="died-count" style="color:var(--ink);font-size:16px">0</b> 同一段時間裡離世的人<br><span class="small">每秒約 4 人出生、約 2 人離世（約數）</span></p><div class="verse">「耶和華不像人看人，人是看外貌，耶和華是看內心。」<br><span class="small">—— 撒母耳記上 16:7</span></div></div>';
 h+='<div class="card" style="text-align:center"><h2>抽一個人，走他的一生</h2><p class="muted">像出生一樣，無法選擇。抽中誰，就走誰的一生。</p><button class="btn" id="draw-btn">🎲 隨機抽一生</button><p class="small" style="margin-top:10px">從 108 位中抽 · 抽中後自動開始跑他的一生</p></div>';
-h+='<div class="card"><h2>怎麼走</h2><p style="font-size:15px">1 · 按「隨機抽一生」抽一個人　2 · 他的一生在約 90 秒裡展開，可以暫停、加速、拖動年齡；還沒走到的年份先鎖住　3 · 到暫停點時停下來想一想，留一行字　4 · 走完後留一句話給他，也可以和另一個人並排對照。</p><p class="small">每段內容都標示出處：經文、史料、推測、傳統說法。不確定的地方不寫成定論。</p></div>';
+h+='<div class="card"><h2>怎麼走</h2><p style="font-size:15px">1 · 按「隨機抽一生」抽一個人　2 · 他的一生在約 90 秒裡展開，可以暫停、加速、拖動年齡；還沒走到的年份不會出現，走到哪、看到哪　3 · 到暫停點時停下來想一想，留一行字　4 · 走完後留一句話給他，也可以和另一個人並排對照。</p><p class="small">每段內容都標示出處：經文、史料、推測、傳統說法。不確定的地方不寫成定論。</p></div>';
 h+='<p style="text-align:center;margin:20px 0 0"><a href="javascript:void(0)" id="show-all-link">查看全部 108 位人物</a></p><div id="all-people" style="display:none">';
 ["舊約","新約","召會歷史"].forEach(function(era){h+='<h2 style="margin:26px 0 4px">'+era+'</h2><div class="grid">'+PEOPLE.filter(function(p){return p.era===era}).map(function(p){return '<button class="person" data-id="'+p.id+'"><span class="tag era">'+p.era+'</span><div class="name">'+p.name+'</div><div class="en">'+esc(p.en)+' · '+esc(p.years)+'</div><div class="life">一生活了 '+p.lifespan+' 歲 · '+esc(p.birth)+'</div><div class="tagline">'+esc(p.tagline)+'</div></button>'}).join("")+'</div>'});
 h+='<div class="card"><h2>為什麼是這些人</h2><p style="font-size:15px">挑的原則只有一個：聖經敘述夠完整，或傳記、史料夠完整，不靠編造補一生。每一處都有出處可查；年代不確定的地方標為推測，不寫成定論。</p></div>';h+='</div>';
@@ -3102,7 +3138,7 @@ h+='<div class="card"><h2>108 個人的一生有多長</h2>'+sorted.map(function
 h+='<div class="card"><h2>總說明</h2><p class="small">摩西的絕對年代有早說（約主前 1446 年）與晚說（約主前 13 世紀）兩說並存；大衛出生年約主前 1040 年為推算；彼得、保羅的殉道年份與方式為傳統說法；奧古斯丁受浸為 387 年復活節、396 年繼任主教；倪柝聲生於汕頭、1952 年 4 月 10 日被捕、1972 年 5 月 30 日離世於安徽白茅嶺。</p><p class="small">聖經引文以和合本為主。歷史人物的傳記細節以公開傳記與教會史為準，細節記載不一之處只寫各方一致的部分。</p></div>';
 app.innerHTML=h;window.scrollTo(0,0);
 }
-function route(){stopPlay();if(window.__homeTimer){clearInterval(window.__homeTimer);window.__homeTimer=null}var ov=document.querySelector(".drawoverlay");if(ov)ov.remove();var h=location.hash||"#/";if(h.indexOf("#/p/")===0){var id=h.slice(4).split("/")[0];if(byId(id)){state.id=id;state.age=0;state.shown={};state.showAll=false;renderPerson();if(window.__autoPlay){window.__autoPlay=0;startPlay();renderPerson()}return}}if(h.indexOf("#/compare/")===0){var parts=h.slice(10).split("/");if(byId(parts[0])&&byId(parts[1])){renderComparePair(parts[0],parts[1]);return}}if(h==="#/compare"){renderCompare();return}if(h==="#/sources"){renderSources();return}state.id=null;renderHome()}
+function route(){stopPlay();if(window.__homeTimer){clearInterval(window.__homeTimer);window.__homeTimer=null}var ov=document.querySelector(".drawoverlay");if(ov)ov.remove();var h=location.hash||"#/";if(h.indexOf("#/p/")===0){var id=h.slice(4).split("/")[0];if(byId(id)){state.id=id;state.age=0;state.shown={};state.showAll=false;renderPerson();window.scrollTo(0,0);if(window.__autoPlay){window.__autoPlay=0;startPlay();renderPerson()}return}}if(h.indexOf("#/compare/")===0){var parts=h.slice(10).split("/");if(byId(parts[0])&&byId(parts[1])){renderComparePair(parts[0],parts[1]);return}}if(h==="#/compare"){renderCompare();return}if(h==="#/sources"){renderSources();return}state.id=null;renderHome()}
 window.addEventListener("hashchange",route);route();
 </script>
 </body>
