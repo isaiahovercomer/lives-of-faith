@@ -54,3 +54,7 @@
 ## 技術
 
 單一 `index.html`（無外部依賴），暖色典雅、手機優先。你的選擇（抉擇選項、暫停點回應）只存在瀏覽器 localStorage，不上傳。
+
+## 檢查
+
+使用 Node.js 與已安裝的 Google Chrome 執行 `node tests/audit-check.cjs`，檢查指定用字、輪播、儲存失敗提示及控制項標籤。GitHub Actions 也會在 push 和 pull request 時執行。
