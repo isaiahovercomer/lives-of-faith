@@ -5,10 +5,12 @@ const {execFileSync} = require('node:child_process');
 const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
 const checks = [];
 function check(name, ok) { checks.push([name, !!ok]); }
-check('指定用字', !/什麼|借著|借着|藉着/.test(html));
+const sources = html + fs.readFileSync(path.join(__dirname, '..', 'app.js'), 'utf8') + fs.readFileSync(path.join(__dirname, '..', 'people.js'), 'utf8');
+check('指定用字', !/什麼|借著|借着|藉着/.test(sources));
 check('暫停點說明', !html.includes('播放到這些年歲時會自動停下來'));
 const script = `<script>
 (async function(){
+await window.appReady;
 const results=[]; function check(name,ok){results.push((ok?'PASS ':'FAIL ')+name)}
 history.replaceState(null,'','#/p/moses'); route();
 const scrub=document.getElementById('scrub');
@@ -33,6 +35,7 @@ check('回應儲存失敗不顯示已選', !pause.classList.contains('sel'));
 history.replaceState(null,'','#/compare'); route();
 check('對照選擇器名稱', ['ca','cb'].every(id=>{const el=document.getElementById(id);return !!(el.getAttribute('aria-label')||el.labels.length)}));
 history.replaceState(null,'','#/'); route();
+document.getElementById('show-all-link').click();
 check('首頁說明模擬', document.body.textContent.includes('部分人物') && document.body.textContent.includes('模擬'));
 document.body.setAttribute('data-audit-result',results.join('|'));
 })();
@@ -40,7 +43,10 @@ document.body.setAttribute('data-audit-result',results.join('|'));
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'faith-audit-'));
 try {
   const file = path.join(tmp, 'test.html');
-  fs.writeFileSync(file, html.replace('</body>', script + '</body>'));
+  fs.copyFileSync(path.join(__dirname, '..', 'people.js'), path.join(tmp, 'people.js'));
+  fs.copyFileSync(path.join(__dirname, '..', 'app.js'), path.join(tmp, 'app.js'));
+  const testHtml = html.replace(/<script>\s*window\.appReady=[\s\S]*?<\/script>/, '<script>' + fs.readFileSync(path.join(__dirname, '..', 'people.js'), 'utf8') + '</script><script>' + fs.readFileSync(path.join(__dirname, '..', 'app.js'), 'utf8') + '</script><script>window.appReady = Promise.resolve();</script>');
+  fs.writeFileSync(file, testHtml.replace('</body>', script + '</body>'));
   const out = execFileSync('google-chrome', ['--headless','--no-sandbox','--disable-gpu','--disable-dev-shm-usage','--virtual-time-budget=8000','--dump-dom', 'file://' + file], {encoding:'utf8', maxBuffer: 20*1024*1024, stdio:['ignore','pipe','ignore']});
   const match=out.match(/data-audit-result="([^"]+)"/);
   if (!match) throw Error('瀏覽器測試未完成');
