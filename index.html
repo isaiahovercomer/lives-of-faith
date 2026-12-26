@@ -2,13 +2,16 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="preload" href="people-index.json" as="fetch" crossorigin>
 <link rel="icon" href="data:,">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>一生 · 聖經人物與召會歷史人物</title>
 <meta name="description" content="摩西、大衛、彼得、保羅、奧古斯丁、倪柝聲——六個人的一生，按聖經與史料展開，可播放、可暫停、可對照。">
 <style>
-:root{--bg:#EBF0ED;--card:#F7FAF8;--ink:#13212A;--muted:#5c6f66;--accent:#8C1D3C;--accent2:#6d142e;--teal:#14665C;--line:#d5e0d9;--soft:#DCEDEA;--mint:#E6F2EE;--pale:#DCE4E1;--green:#2B7A4E;--gold:#9C7020;--dark:#0E191F}
-[data-theme="dark"]{--bg:#122029;--card:#1a2b26;--ink:#e8efec;--muted:#9db3a8;--line:#2c423a;--soft:#1e3a34}
+:root{--bg:#EBF0ED;--card:#F7FAF8;--ink:#13212A;--muted:#455a50;--accent:#8C1D3C;--accent2:#6d142e;--teal:#14665C;--line:#d5e0d9;--soft:#DCEDEA;--mint:#E6F2EE;--pale:#DCE4E1;--green:#2B7A4E;--gold:#79520b;--dark:#0E191F}
+[data-theme="dark"]{--bg:#122029;--card:#1a2b26;--ink:#e8efec;--muted:#b9ccc2;--line:#2c423a;--soft:#1e3a34;--teal:#85cfc2;--accent:#d47691;--accent2:#a34864}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"PingFang TC","Microsoft JhengHei","Noto Sans TC",sans-serif;line-height:1.75;font-size:16px}
@@ -46,10 +49,10 @@ header.top nav a{margin-left:8px;text-decoration:none;color:var(--muted);border:
 .small{font-size:13px;color:var(--muted)}
 .tag{display:inline-block;font-size:12px;border:1px solid var(--line);border-radius:6px;padding:2px 10px;margin:2px 4px 2px 0;color:var(--muted);background:var(--card)}
 .tag.era{color:#fff;background:var(--accent);border-color:var(--accent)}
-.tag.kind-經文{background:#e6f0e9;color:var(--green);border-color:#c4d9c9}
-.tag.kind-史料{background:var(--soft);color:var(--teal);border-color:#bcdcd6}
+.tag.kind-經文{background:#e6f0e9;color:#235e3d;border-color:#c4d9c9}
+.tag.kind-史料{background:#DCEDEA;color:#14594f;border-color:#bcdcd6}
 .tag.kind-推測{background:#f7efdc;color:var(--gold);border-color:#e5d3a8}
-.tag.kind-傳統說法{background:#f7e3e6;color:var(--accent);border-color:#e3bcc4}
+.tag.kind-傳統說法{background:#f7e3e6;color:#8C1D3C;border-color:#e3bcc4}
 .tag.kind-模擬{background:#efe9f7;color:#6b5b95;border-color:#d5cbe8}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 @media(max-width:560px){.grid{grid-template-columns:1fr}}
@@ -177,6 +180,10 @@ input[type=text],textarea,select{min-height:44px}
 footer{border-style:solid;background:var(--card)}
 @media(max-width:640px){header.top .in{align-items:center}header.top span{flex:1}header.top nav{width:100%;margin:4px 0 0}header.top nav a{flex:1;white-space:nowrap}header.top nav .btn{flex:1;white-space:nowrap}header.top nav{flex-wrap:wrap}#lang-btn{min-width:64px}.topmicro{line-height:1.6}.hero{padding-top:28px}.live-counts{gap:20px}.card{padding:20px}.cert-band{margin:-20px -20px 14px;padding:10px 20px}.player .row .btn{flex:1 1 auto}.modal{padding:24px 20px}.bar-row{grid-template-columns:minmax(0,64px) minmax(0,1fr) 48px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+button{min-width:44px}button:active:not(:disabled){transform:translateY(1px)}
+.grid,.hero-grid,.compare{min-width:0}.grid>* ,.hero-grid>*,.compare>*{min-width:0}
+.drawoverlay .cols{flex-wrap:wrap;justify-content:center;gap:12px}
+[data-theme="dark"] .tag.era,[data-theme="dark"] .btn:not(.ghost){background:#85304b;border-color:#85304b;color:#fff}
 </style>
 </head>
 <body>
@@ -186,15 +193,27 @@ footer{border-style:solid;background:var(--card)}
 <div class="wrap"><footer class="mono"><span id="site-foot"></span> · <a href="https://isaiah-hub.pages.dev/" style="color:inherit;text-decoration:underline">網頁總覽</a></footer></div>
 <script>
 window.appReady=(async function(){
-  function loadScript(src){return new Promise(function(resolve,reject){var script=document.createElement('script');script.src=src;script.onload=resolve;script.onerror=reject;document.body.appendChild(script)})}
+  function loadScript(src){return new Promise(function(resolve,reject){var script=document.createElement('script');script.src=src;script.async=true;script.onload=resolve;script.onerror=reject;document.body.appendChild(script)})}
+  async function fullData(){
+    try {
+      if(location.protocol==='file:' || typeof DecompressionStream==='undefined') throw new Error('Fallback');
+      var response=await fetch('people.json.gz');
+      if(!response.ok || !response.body) throw new Error('Data unavailable');
+      return JSON.parse(await new Response(response.body.pipeThrough(new DecompressionStream('gzip'))).text());
+    } catch(error) { await loadScript('people.js'); return window.PEOPLE; }
+  }
   try {
-    if(location.protocol==='file:' || typeof DecompressionStream==='undefined') throw new Error('Fallback');
-    var response=await fetch('people.json.gz');
-    if(!response.ok) throw new Error('Data unavailable');
-    window.PEOPLE=JSON.parse(await new Response(response.body.pipeThrough(new DecompressionStream('gzip'))).text());
-  } catch(error) { await loadScript('people.js'); }
+    var index=await fetch('people-index.json');
+    if(!index.ok) throw new Error('Index unavailable');
+    window.PEOPLE=await index.json();
+  } catch(error) { window.PEOPLE=await fullData(); window.peopleComplete=true; }
+  window.fullDataReady=window.peopleComplete?Promise.resolve():fullData().then(function(data){window.PEOPLE=data;window.peopleComplete=true});
+  // Attach a handler immediately; routes show the error if the data is needed.
+  window.fullDataReady.catch(function(){});
   await loadScript('app.js');
-})().catch(function(){document.getElementById('app').textContent='資料載入失敗，請重新整理。 / Unable to load data. Please reload.'});
+  if('serviceWorker' in navigator && location.protocol!=='file:') navigator.serviceWorker.register('./sw.js').catch(function(error){console.warn('Service worker:',error)});
+  await window.fullDataReady;
+})().catch(function(){var app=document.getElementById('app'); if(app && !app.hasChildNodes()) app.textContent='資料載入失敗，請重新整理。 / Unable to load data. Please reload.'});
 </script>
 
 </body>
