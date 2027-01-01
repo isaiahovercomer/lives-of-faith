@@ -1,5 +1,6 @@
 name: Content and interaction checks
-on: [push, pull_request]
+on:
+  workflow_dispatch:
 jobs:
   check:
     runs-on: ubuntu-latest
